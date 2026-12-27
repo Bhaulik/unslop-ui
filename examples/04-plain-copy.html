@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Keepsake — Write plain copy</title>
+  <link rel="stylesheet" href="runtime.css" />
+  <style>
+    .app { height: 100%; display: grid; grid-template-columns: 224px 1fr; }
+    .side { padding: 20px 14px; display: flex; flex-direction: column; }
+    .brand { font-size: 14px; font-weight: 650; padding: 4px 10px 18px; letter-spacing: -0.02em; }
+    .nav { display: flex; align-items: center; gap: 9px; padding: 8px 10px; border-radius: 7px; font-size: 13px; text-decoration: none; margin-bottom: 2px; }
+    .main { display: flex; flex-direction: column; height: 100%; }
+
+    /* BEFORE: Cringe AI marketing copy inside an app */
+    .before { background: #0c1020; color: #f8fafc; font-family: Inter, sans-serif; }
+    .before .side { background: #11172e; border-right: 1px solid #1e293b; }
+    .before .brand { color: #e0e7ff; }
+    .before .nav { color: #a5b4fc; font-size: 12.5px; }
+    .before .nav.on { background: linear-gradient(90deg, #7c3aed, #2563eb); color: #fff; font-weight: 600; }
+    .before .main { padding: 28px 34px; }
+    .before h1 { margin: 0 0 8px; font-size: 32px; font-weight: 800; letter-spacing: -0.03em; background: linear-gradient(90deg, #c4b5fd, #93c5fd); -webkit-background-clip: text; color: transparent; }
+    .before .lead { margin: 0 0 18px; font-size: 14px; line-height: 1.5; color: #94a3b8; max-width: 520px; }
+    .before .cta { display: inline-block; background: linear-gradient(90deg, #7c3aed, #2563eb); color: #fff; border: 0; border-radius: 999px; padding: 10px 20px; font: inherit; font-size: 13px; font-weight: 600; margin-bottom: 24px; }
+    .before .tbl { border-top: 1px solid #1e293b; }
+    .before .frow { display: flex; justify-content: space-between; padding: 13px 4px; border-bottom: 1px solid #1e293b; font-size: 13.5px; color: #e2e8f0; }
+    .before .frow span:last-child { color: #64748b; }
+
+    /* AFTER: Crisp, literal file manager */
+    .after { background: #fff; color: #111318; font-family: var(--font-ui); }
+    .after .side { background: #f7f8fa; border-right: 1px solid #e6e8ec; }
+    .after .brand { color: #111318; display: flex; align-items: center; gap: 8px; }
+    .after .mark { width: 18px; height: 18px; border-radius: 5px; background: #111318; color: #fff; display: grid; place-items: center; font-size: 11px; font-weight: 700; }
+    .after .nav { color: #4b5563; font-weight: 450; }
+    .after .nav.on { background: #e9ecf1; color: #111318; font-weight: 550; }
+    .after .nav svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.7; }
+    .after .quota { margin-top: auto; padding: 12px 10px 4px; border-top: 1px solid #e6e8ec; }
+    .after .q-lbl { font-size: 12px; color: #4b5563; display: flex; justify-content: space-between; margin-bottom: 7px; font-variant-numeric: tabular-nums; }
+    .after .bar { height: 5px; background: #e5e7eb; border-radius: 999px; overflow: hidden; }
+    .after .bar i { display: block; width: 28%; height: 100%; background: #111318; border-radius: 999px; }
+
+    .after .topbar { height: 64px; padding: 0 32px; border-bottom: 1px solid #eef0f3; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .after .topbar h1 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
+    .after .tools { display: flex; align-items: center; gap: 10px; }
+    .after .search { height: 34px; width: 220px; padding: 0 11px; border: 1px solid #e2e5ea; border-radius: 7px; font-size: 13px; color: #6b7280; display: flex; align-items: center; background: #fafbfc; }
+    .after .cta { height: 34px; padding: 0 14px; background: #111318; color: #fff; border: 0; border-radius: 7px; font: inherit; font-size: 13px; font-weight: 500; }
+
+    .after .list-wrap { padding: 12px 32px 24px; flex: 1; }
+    .after .th, .after .frow { display: grid; grid-template-columns: 1fr 120px 84px; align-items: center; padding: 0 8px; }
+    .after .th { height: 36px; font-size: 12px; font-weight: 500; color: #6b7280; border-bottom: 1px solid #eef0f3; }
+    .after .th span:last-child, .after .frow .sz { text-align: right; }
+    .after .frow { height: 54px; border-bottom: 1px solid #f1f3f5; font-size: 13.5px; }
+    .after .fname { display: flex; align-items: center; gap: 11px; font-weight: 500; color: #111318; }
+    .after .ficon { width: 28px; height: 28px; border-radius: 6px; background: #f3f4f6; border: 1px solid #e5e7eb; display: grid; place-items: center; font-family: var(--font-mono); font-size: 9.5px; font-weight: 600; color: #4b5563; }
+    .after .dt { font-size: 13px; color: #6b7280; font-variant-numeric: tabular-nums; }
+    .after .sz { font-family: var(--font-mono); font-size: 12.5px; color: #6b7280; font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <section class="pane before">
+      <div class="app before">
+        <aside class="side">
+          <div class="brand">✨ Keepsake AI</div>
+          <a class="nav on" href="#">🚀 Your files, finally free</a>
+          <a class="nav" href="#">💫 Room to breathe</a>
+          <a class="nav" href="#">🌙 Sleep well tonight</a>
+          <a class="nav" href="#">🤝 Better together, not apart</a>
+        </aside>
+        <main class="main">
+          <h1>Goodbye, clutter!</h1>
+          <p class="lead">Let’s go! Upload your files and unlock a seamless, frictionless cloud storage experience — not another messy drive.</p>
+          <button class="cta">Get started</button>
+          <div class="tbl">
+            <div class="frow"><span>Q1-forecast.xlsx</span><span>2.4 MB</span></div>
+            <div class="frow"><span>Clinic-lease.pdf</span><span>880 KB</span></div>
+            <div class="frow"><span>Brand-guidelines.fig</span><span>14.6 MB</span></div>
+            <div class="frow"><span>Team-offsite.zip</span><span>42.1 MB</span></div>
+            <div class="frow"><span>Invoice-2041.pdf</span><span>310 KB</span></div>
+          </div>
+        </main>
+      </div>
+    </section>
+
+    <section class="pane after">
+      <div class="app after">
+        <aside class="side">
+          <div class="brand"><span class="mark">K</span>Keepsake</div>
+          <a class="nav on" href="#"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Files</a>
+          <a class="nav" href="#"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19c1-3 3-4.5 6-4.5s5 1.5 6 4.5"/></svg>Shared folders</a>
+          <a class="nav" href="#"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Backups</a>
+          <a class="nav" href="#"><svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2m-9 0 1 14h8l1-14"/></svg>Trash</a>
+          <div class="quota">
+            <div class="q-lbl"><span>Storage</span><span>28.4 / 100 GB</span></div>
+            <div class="bar"><i></i></div>
+          </div>
+        </aside>
+        <main class="main">
+          <header class="topbar">
+            <h1>Files</h1>
+            <div class="tools">
+              <div class="search">Search files…</div>
+              <button class="cta">Upload files</button>
+            </div>
+          </header>
+          <div class="list-wrap">
+            <div class="th"><span>Name</span><span>Modified</span><span>Size</span></div>
+            <div class="frow"><div class="fname"><span class="ficon">XLS</span>Q1-forecast.xlsx</div><span class="dt">Today, 10:14</span><span class="sz">2.4 MB</span></div>
+            <div class="frow"><div class="fname"><span class="ficon">PDF</span>Clinic-lease.pdf</div><span class="dt">Yesterday</span><span class="sz">880 KB</span></div>
+            <div class="frow"><div class="fname"><span class="ficon">FIG</span>Brand-guidelines.fig</div><span class="dt">Mar 10</span><span class="sz">14.6 MB</span></div>
+            <div class="frow"><div class="fname"><span class="ficon">ZIP</span>Team-offsite.zip</div><span class="dt">Mar 08</span><span class="sz">42.1 MB</span></div>
+            <div class="frow"><div class="fname"><span class="ficon">PDF</span>Invoice-2041.pdf</div><span class="dt">Mar 04</span><span class="sz">310 KB</span></div>
+            <div class="frow"><div class="fname"><span class="ficon">MD</span>Onboarding-notes.md</div><span class="dt">Mar 02</span><span class="sz">18 KB</span></div>
+            <div class="frow"><div class="fname"><span class="ficon">PDF</span>Receipt-March.pdf</div><span class="dt">Mar 01</span><span class="sz">142 KB</span></div>
+          </div>
+        </main>
+      </div>
+    </section>
+
+    <div class="wipe"></div>
+    <div class="caption">Before</div>
+  </div>
+  <script src="runtime.js"></script>
+</body>
+</html>

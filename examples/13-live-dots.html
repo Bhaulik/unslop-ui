@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Switchboard — No fake live dots</title>
+  <link rel="stylesheet" href="runtime.css" />
+  <style>
+    .app { height: 100%; display: flex; flex-direction: column; font-family: var(--font-ui); background: #f8f9fb; }
+    .topbar { height: 54px; padding: 0 34px; background: #fff; border-bottom: 1px solid #e5e7eb; display: flex; align-items: center; justify-content: space-between; }
+    .tb-l { display: flex; align-items: center; gap: 26px; }
+    .brand { font-size: 14.5px; font-weight: 650; letter-spacing: -0.02em; color: #111318; }
+    .links { display: flex; gap: 18px; font-size: 13px; color: #6b7280; }
+    .links .on { color: #111318; font-weight: 550; }
+    .new-btn { height: 32px; padding: 0 13px; border-radius: 7px; border: 0; background: #111318; color: #fff; font: inherit; font-size: 12.5px; font-weight: 500; }
+
+    .body { flex: 1; padding: 26px 34px; display: flex; flex-direction: column; }
+    .hdr { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px; }
+    h1 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; color: #111318; }
+    .date { font-size: 13px; color: #6b7280; }
+
+    .sheet { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; overflow: hidden; flex: 1; display: flex; flex-direction: column; }
+    .row { flex: 1; display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 0 22px; border-bottom: 1px solid #f0f1f4; }
+    .row:last-child { border-bottom: 0; }
+    .left { display: flex; align-items: center; gap: 12px; }
+    .title { font-size: 14.5px; font-weight: 550; color: #111318; letter-spacing: -0.01em; }
+    .meta { font-size: 12.5px; color: #6b7280; margin-top: 2px; }
+
+    /* BEFORE: Glowing green live dots and status pills slapped onto future meetings too */
+    .before .dot { width: 9px; height: 9px; border-radius: 999px; background: #22c55e; box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.22); flex-shrink: 0; }
+    .before .pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: #dcfce7; color: #15803d; font-size: 11.5px; font-weight: 650; }
+    .before .pill i { width: 6px; height: 6px; border-radius: 999px; background: #22c55e; }
+    .before .join { background: #16a34a; color: #fff; border: 0; border-radius: 7px; padding: 7px 14px; font: inherit; font-size: 12.5px; font-weight: 600; }
+
+    /* AFTER: Only the single actually-live call has a quiet green dot; upcoming calls are plain text */
+    .after .row.live { background: #fafdfb; }
+    .after .dot-live { width: 8px; height: 8px; border-radius: 999px; background: #16a34a; box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.16); flex-shrink: 0; }
+    .after .live-txt { color: #15803d; font-weight: 500; }
+    .after .join { background: #111318; color: #fff; border: 0; border-radius: 7px; padding: 8px 15px; font: inherit; font-size: 13px; font-weight: 500; }
+    .after .when { font-size: 13px; color: #6b7280; font-variant-numeric: tabular-nums; }
+    .after .people { font-size: 12.5px; color: #9ca3af; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <section class="pane before">
+      <div class="app before">
+        <header class="topbar">
+          <div class="tb-l"><span class="brand">Switchboard</span><div class="links"><span class="on">Calls</span><span>Recordings</span><span>People</span></div></div>
+          <button class="new-btn">New call</button>
+        </header>
+        <div class="body">
+          <div class="hdr"><h1>Calls</h1><span class="date">Thursday, March 12</span></div>
+          <div class="sheet">
+            <div class="row"><div class="left"><span class="dot"></span><div><div class="title">Design critique</div><div class="meta">Started 4 minutes ago · 4 participants</div></div></div><button class="join">Join now</button></div>
+            <div class="row"><div class="left"><span class="dot"></span><div><div class="title">Q2 budget planning</div><div class="meta">Tomorrow at 9:00 AM · 6 participants</div></div></div><span class="pill"><i></i>LIVE</span></div>
+            <div class="row"><div class="left"><span class="dot"></span><div><div class="title">Frontend hiring sync</div><div class="meta">Monday at 2:30 PM · 3 participants</div></div></div><span class="pill"><i></i>ACTIVE</span></div>
+            <div class="row"><div class="left"><span class="dot"></span><div><div class="title">Customer interview — Harbor</div><div class="meta">Tuesday at 11:00 AM · 2 participants</div></div></div><span class="pill"><i></i>ONLINE</span></div>
+            <div class="row"><div class="left"><span class="dot"></span><div><div class="title">Release readiness check</div><div class="meta">Wednesday at 4:00 PM · 5 participants</div></div></div><span class="pill"><i></i>READY</span></div>
+            <div class="row"><div class="left"><span class="dot"></span><div><div class="title">Year in review</div><div class="meta">Jan 22 at 11:00 AM · 14 participants</div></div></div><span class="pill"><i></i>LIVE</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pane after">
+      <div class="app after">
+        <header class="topbar">
+          <div class="tb-l"><span class="brand">Switchboard</span><div class="links"><span class="on">Calls</span><span>Recordings</span><span>People</span></div></div>
+          <button class="new-btn">New call</button>
+        </header>
+        <div class="body">
+          <div class="hdr"><h1>Calls</h1><span class="date">Thursday, March 12</span></div>
+          <div class="sheet">
+            <div class="row live"><div class="left"><span class="dot-live"></span><div><div class="title">Design critique</div><div class="meta live-txt">In progress · Started 4 minutes ago · 4 people</div></div></div><button class="join">Join call</button></div>
+            <div class="row"><div><div class="title">Q2 budget planning</div><div class="meta">6 people · Conference room B</div></div><span class="when">Tomorrow, 9:00 AM</span></div>
+            <div class="row"><div><div class="title">Frontend hiring sync</div><div class="meta">3 people · Maya, Owen, Priya</div></div><span class="when">Mon, 2:30 PM</span></div>
+            <div class="row"><div><div class="title">Customer interview — Harbor</div><div class="meta">2 people · Notes linked</div></div><span class="when">Tue, 11:00 AM</span></div>
+            <div class="row"><div><div class="title">Release readiness check</div><div class="meta">5 people · Engineering</div></div><span class="when">Wed, 4:00 PM</span></div>
+            <div class="row"><div><div class="title">Year in review</div><div class="meta">14 people · All hands</div></div><span class="when">Jan 22, 11:00 AM</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wipe"></div>
+    <div class="caption">Before</div>
+  </div>
+  <script src="runtime.js"></script>
+</body>
+</html>

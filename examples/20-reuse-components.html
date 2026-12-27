@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>BistroDesk — Reuse components</title>
+  <link rel="stylesheet" href="runtime.css" />
+  <style>
+    .app { height: 100%; display: grid; grid-template-columns: 224px 1fr; font-family: var(--font-ui); background: #fff; }
+    .side { background: #f7f8fa; border-right: 1px solid #e5e7eb; padding: 22px 14px; display: flex; flex-direction: column; gap: 3px; }
+    .brand { font-size: 14.5px; font-weight: 650; letter-spacing: -0.02em; color: #111318; padding: 4px 10px 18px; }
+    .snav { padding: 8px 10px; border-radius: 7px; font-size: 13px; color: #4b5563; }
+    .snav.on { background: #e9ecf1; color: #111318; font-weight: 550; }
+    .main { padding: 34px 48px; display: flex; flex-direction: column; }
+    .col { max-width: 580px; width: 100%; flex: 1; display: flex; flex-direction: column; }
+    h1 { margin: 0 0 6px; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; color: #111318; }
+    .lead { margin: 0 0 24px; font-size: 13.5px; color: #6b7280; }
+    .list { border-top: 1px solid #e5e7eb; flex: 1; display: flex; flex-direction: column; }
+    .row { flex: 1; display: flex; justify-content: space-between; align-items: center; gap: 20px; border-bottom: 1px solid #f0f1f4; }
+    .row:last-child { border-bottom: 0; }
+    .name { font-size: 14.5px; font-weight: 550; color: #111318; }
+    .desc { font-size: 12.5px; color: #6b7280; margin-top: 2px; }
+
+    /* BEFORE: 5 different control types for 5 identical boolean preferences */
+    .before .tog-blue { width: 44px; height: 24px; border-radius: 999px; background: #2563eb; position: relative; }
+    .before .tog-blue i { position: absolute; right: 3px; top: 3px; width: 18px; height: 18px; border-radius: 999px; background: #fff; }
+    .before .sel { height: 34px; width: 92px; padding: 0 10px; border: 1px solid #d1d5db; border-radius: 7px; font-size: 13px; color: #111827; display: flex; align-items: center; justify-content: space-between; background: #fff; }
+    .before .seg { display: inline-flex; background: #f3f4f6; padding: 3px; border-radius: 8px; font-size: 12px; }
+    .before .seg span { padding: 4px 11px; border-radius: 6px; color: #6b7280; }
+    .before .seg span.on { background: #fff; color: #111827; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+    .before .chk { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #374151; }
+    .before .chk b { width: 18px; height: 18px; border-radius: 4px; background: #7c3aed; color: #fff; display: grid; place-items: center; font-size: 11px; }
+    .before .rad { display: flex; gap: 12px; font-size: 12.5px; color: #374151; }
+    .before .rad span { display: inline-flex; align-items: center; gap: 5px; }
+    .before .rad i { width: 14px; height: 14px; border-radius: 999px; border: 1.5px solid #9ca3af; }
+    .before .rad i.on { border-color: #111827; box-shadow: inset 0 0 0 3px #fff; background: #111827; }
+
+    /* AFTER: One consistent, tactile switch component reused across all 5 boolean settings */
+    .after .sw { width: 42px; height: 24px; border-radius: 999px; background: #111318; position: relative; flex-shrink: 0; }
+    .after .sw i { position: absolute; right: 3px; top: 3px; width: 18px; height: 18px; border-radius: 999px; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,0.18); }
+    .after .sw.off { background: #dcdfe6; }
+    .after .sw.off i { right: auto; left: 3px; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <section class="pane before">
+      <div class="app before">
+        <aside class="side">
+          <div class="brand">BistroDesk</div>
+          <div class="snav">General</div>
+          <div class="snav">Floor plan</div>
+          <div class="snav on">Notifications</div>
+          <div class="snav">Staff</div>
+          <div class="snav">Payouts</div>
+        </aside>
+        <main class="main">
+          <div class="col">
+            <h1>Notifications</h1>
+            <p class="lead">Choose which dining room alerts are sent to your team.</p>
+            <div class="list">
+              <div class="row"><div><div class="name">New reservations</div><div class="desc">When a guest books a table online</div></div><div class="tog-blue"><i></i></div></div>
+              <div class="row"><div><div class="name">Cancellations</div><div class="desc">When a party cancels within 24 hours</div></div><div class="sel"><span>Yes</span><span>▾</span></div></div>
+              <div class="row"><div><div class="name">Guest reviews</div><div class="desc">When feedback is posted after service</div></div><div class="seg"><span class="on">On</span><span>Off</span></div></div>
+              <div class="row"><div><div class="name">Daily cover summary</div><div class="desc">Evening recap at 11:00 PM</div></div><div class="chk"><b>✓</b>Enabled</div></div>
+              <div class="row"><div><div class="name">Bank payouts</div><div class="desc">When settled funds reach your account</div></div><div class="rad"><span><i class="on"></i>On</span><span><i></i>Off</span></div></div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </section>
+
+    <section class="pane after">
+      <div class="app after">
+        <aside class="side">
+          <div class="brand">BistroDesk</div>
+          <div class="snav">General</div>
+          <div class="snav">Floor plan</div>
+          <div class="snav on">Notifications</div>
+          <div class="snav">Staff</div>
+          <div class="snav">Payouts</div>
+        </aside>
+        <main class="main">
+          <div class="col">
+            <h1>Notifications</h1>
+            <p class="lead">Choose which dining room alerts are sent to your team.</p>
+            <div class="list">
+              <div class="row"><div><div class="name">New reservations</div><div class="desc">When a guest books a table online</div></div><div class="sw"><i></i></div></div>
+              <div class="row"><div><div class="name">Cancellations</div><div class="desc">When a party cancels within 24 hours</div></div><div class="sw"><i></i></div></div>
+              <div class="row"><div><div class="name">Guest reviews</div><div class="desc">When feedback is posted after service</div></div><div class="sw off"><i></i></div></div>
+              <div class="row"><div><div class="name">Daily cover summary</div><div class="desc">Evening recap at 11:00 PM</div></div><div class="sw"><i></i></div></div>
+              <div class="row"><div><div class="name">Bank payouts</div><div class="desc">When settled funds reach your account</div></div><div class="sw"><i></i></div></div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </section>
+
+    <div class="wipe"></div>
+    <div class="caption">Before</div>
+  </div>
+  <script src="runtime.js"></script>
+</body>
+</html>

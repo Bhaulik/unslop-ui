@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Fieldwork Goods — Study real apps</title>
+  <link rel="stylesheet" href="runtime.css" />
+  <style>
+    /* BEFORE: Invented AI checkout wizard with neon card, fake urgency, weird step bubbles */
+    .app.before { height: 100%; background: linear-gradient(135deg, #eef2ff 0%, #fae8ff 100%); display: grid; place-items: center; font-family: Inter, sans-serif; }
+    .before .card { width: 520px; background: #fff; border-radius: 22px; padding: 26px 28px; box-shadow: 0 20px 50px rgba(99, 102, 241, 0.18); }
+    .before .urgency { background: linear-gradient(90deg, #7c3aed, #ec4899); color: #fff; font-size: 12px; font-weight: 600; text-align: center; padding: 7px; border-radius: 10px; margin-bottom: 16px; }
+    .before .steps { display: flex; justify-content: space-between; margin-bottom: 18px; font-size: 12px; color: #6366f1; font-weight: 600; }
+    .before .st { display: flex; align-items: center; gap: 6px; }
+    .before .st b { width: 22px; height: 22px; border-radius: 999px; background: #4f46e5; color: #fff; display: grid; place-items: center; font-size: 11px; }
+    .before .st.dim { color: #94a3b8; }
+    .before .st.dim b { background: #e2e8f0; color: #64748b; }
+    .before h1 { margin: 0 0 12px; font-size: 20px; color: #1e1b4b; }
+    .before label { display: block; font-size: 12px; font-weight: 600; color: #475569; margin: 10px 0 5px; }
+    .before input { width: 100%; padding: 10px 12px; border: 2px solid #e0e7ff; border-radius: 12px; font: inherit; font-size: 13.5px; }
+    .before .btn { width: 100%; margin-top: 18px; padding: 13px; border: 0; border-radius: 14px; background: linear-gradient(90deg, #6366f1, #a855f7); color: #fff; font: inherit; font-size: 14px; font-weight: 700; box-shadow: 0 10px 24px rgba(124, 58, 237, 0.35); }
+
+    /* AFTER: Authentic Stripe-grade 2-column checkout filling the full frame */
+    .app.after { height: 100%; width: 100%; display: grid; grid-template-columns: 516px 1fr; font-family: var(--font-ui); background: #fff; }
+    .after .pay-col { padding: 38px 48px; display: flex; flex-direction: column; }
+    .after .brand-row { display: flex; align-items: center; gap: 8px; margin-bottom: 24px; }
+    .after .logo { width: 22px; height: 22px; border-radius: 6px; background: #111318; color: #fff; font-size: 11px; font-weight: 700; display: grid; place-items: center; }
+    .after .brand { font-size: 14px; font-weight: 600; letter-spacing: -0.02em; color: #111318; }
+    .after .sec-lbl { font-size: 12.5px; font-weight: 500; color: #374151; margin: 0 0 6px; display: block; }
+    .after .inp {
+      width: 100%; height: 40px; padding: 0 12px; border: 1px solid #d5d9e2; border-radius: 7px;
+      font: inherit; font-size: 13.5px; color: #111318; background: #fff;
+      box-shadow: 0 1px 2px rgba(16, 24, 40, 0.03);
+    }
+    .after .grp { margin-bottom: 16px; }
+    .after .card-box { border: 1px solid #d5d9e2; border-radius: 7px; overflow: hidden; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.03); }
+    .after .card-top { height: 40px; padding: 0 12px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #e5e7eb; font-family: var(--font-mono); font-size: 13px; color: #111318; }
+    .after .card-bot { display: grid; grid-template-columns: 1fr 1fr; height: 40px; }
+    .after .card-bot div { padding: 0 12px; display: flex; align-items: center; font-family: var(--font-mono); font-size: 13px; color: #111318; }
+    .after .card-bot div:first-child { border-right: 1px solid #e5e7eb; }
+    .after .visa { font-family: var(--font-ui); font-size: 10px; font-weight: 700; letter-spacing: 0.04em; color: #1d4ed8; background: #eff6ff; padding: 2px 6px; border-radius: 4px; }
+    .after .pay-btn {
+      margin-top: 8px; width: 100%; height: 44px; background: #111318; color: #fff; border: 0; border-radius: 8px;
+      font: inherit; font-size: 14px; font-weight: 550; font-variant-numeric: tabular-nums;
+    }
+    .after .safe { margin-top: 12px; text-align: center; font-size: 12px; color: #6b7280; }
+
+    .after .sum-col { background: #f6f7f9; border-left: 1px solid #e6e8ec; padding: 38px 42px; display: flex; flex-direction: column; }
+    .after .sum-hd { font-size: 12.5px; font-weight: 500; color: #6b7280; margin-bottom: 6px; }
+    .after .sum-tot { font-size: 32px; font-weight: 600; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: #111318; margin-bottom: 26px; }
+    .after .item { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid #e6e8ec; }
+    .after .thumb { width: 48px; height: 48px; border-radius: 8px; background: #fff; border: 1px solid #e2e5ea; display: grid; place-items: center; flex-shrink: 0; }
+    .after .iname { font-size: 14px; font-weight: 550; color: #111318; }
+    .after .isub { font-size: 12.5px; color: #6b7280; margin-top: 2px; }
+    .after .iprice { margin-left: auto; font-family: var(--font-mono); font-size: 13.5px; font-variant-numeric: tabular-nums; color: #111318; }
+    .after .calc { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; font-size: 13.5px; color: #4b5563; }
+    .after .crow { display: flex; justify-content: space-between; }
+    .after .crow span:last-child { font-family: var(--font-mono); font-variant-numeric: tabular-nums; color: #111318; }
+    .after .crow.final { padding-top: 12px; margin-top: 6px; border-top: 1px solid #dcdfe6; font-weight: 600; color: #111318; font-size: 14.5px; }
+    .after .ship-note { margin-top: auto; font-size: 12px; color: #6b7280; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <section class="pane before">
+      <div class="app before">
+        <div class="card">
+          <div class="urgency">🔥 Hurry! Your cart is reserved for 04:12</div>
+          <div class="steps">
+            <span class="st"><b>1</b> Info</span>
+            <span class="st"><b>2</b> Payment</span>
+            <span class="st dim"><b>3</b> Celebration!</span>
+          </div>
+          <h1>Checkout</h1>
+          <label>Email address</label>
+          <input value="sam@example.com" />
+          <label>Payment account code</label>
+          <input value="ACCT-000015" />
+          <label>Promo code (optional)</label>
+          <input placeholder="Enter magic code..." />
+          <button class="btn">Complete My Order ✨ ($186.00)</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="pane after">
+      <div class="app after">
+        <div class="pay-col">
+          <div class="brand-row"><span class="logo">F</span><span class="brand">Fieldwork Goods</span></div>
+          <div class="grp">
+            <label class="sec-lbl">Email</label>
+            <input class="inp" value="sam@example.com" />
+          </div>
+          <div class="grp">
+            <label class="sec-lbl">Card information</label>
+            <div class="card-box">
+              <div class="card-top"><span>4242 •••• •••• 4242</span><span class="visa">VISA</span></div>
+              <div class="card-bot"><div>08 / 29</div><div>424</div></div>
+            </div>
+          </div>
+          <div class="grp">
+            <label class="sec-lbl">Name on card</label>
+            <input class="inp" value="Sam Rivera" />
+          </div>
+          <div class="grp">
+            <label class="sec-lbl">Country or region</label>
+            <input class="inp" value="United States · 97205" />
+          </div>
+          <button class="pay-btn">Pay $186.00</button>
+          <div class="safe">Encrypted payment · Free returns within 30 days</div>
+        </div>
+
+        <div class="sum-col">
+          <div class="sum-hd">Pay Fieldwork Goods</div>
+          <div class="sum-tot">$186.00</div>
+          <div class="item">
+            <div class="thumb">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="1.5"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16M4 14h16"/></svg>
+            </div>
+            <div><div class="iname">Merino wool throw</div><div class="isub">Oatmeal · Qty 1</div></div>
+            <span class="iprice">$128.00</span>
+          </div>
+          <div class="item">
+            <div class="thumb">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="1.5"><path d="M6 8h10v7a4 4 0 0 1-4 4h-2a4 4 0 0 1-4-4V8z"/><path d="M16 10h2a2 2 0 0 1 0 4h-2"/></svg>
+            </div>
+            <div><div class="iname">Stoneware mug, set of 2</div><div class="isub">Speckled clay · Qty 1</div></div>
+            <span class="iprice">$58.00</span>
+          </div>
+          <div class="calc">
+            <div class="crow"><span>Subtotal</span><span>$186.00</span></div>
+            <div class="crow"><span>Shipping</span><span>Free</span></div>
+            <div class="crow"><span>Estimated tax</span><span>$0.00</span></div>
+            <div class="crow final"><span>Total due</span><span>$186.00</span></div>
+          </div>
+          <div class="ship-note">Ships from Portland in 2–4 business days.</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wipe"></div>
+    <div class="caption">Before</div>
+  </div>
+  <script src="runtime.js"></script>
+</body>
+</html>

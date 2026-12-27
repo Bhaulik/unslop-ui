@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+        @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-400.woff2") format("woff2"); font-weight: 400; font-display: block; }
+        @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-700.woff2") format("woff2"); font-weight: 700; font-display: block; }
+        #root { position: absolute; inset: 0; background: #0c0c0e; color: #f5f5f7; font-family: "Inter", sans-serif; overflow: hidden; }
+        .r07-head { position: absolute; left: 120px; right: 120px; top: 292px; }
+        .r07-state { position: relative; height: 44px; margin-bottom: 8px; }
+        .r07-state span { position: absolute; left: 0; top: 0; font-size: 34px; line-height: 44px; font-weight: 700; }
+        .r07-before { color: #8e8e93; }
+        .r07-after-label { color: #f5f5f7; opacity: 0; }
+        .r07-h2 { font-size: 56px; font-weight: 700; line-height: 1.1; letter-spacing: -0.035em; white-space: nowrap; color: #f5f5f7; }
+        .r07-stage { position: absolute; left: 120px; top: 452px; width: 840px; height: 1468px; }
+        .r07-screen { position: relative; width: 840px; height: 1468px; border-radius: 48px 48px 0 0; overflow: hidden; background: #ffffff; box-shadow: 0 0 0 2px #2c2c2e; }
+        .r07-img { position: absolute; left: 0; top: 0; width: 840px; height: 1486px; display: block; }
+        .r07-after { position: absolute; inset: 0; overflow: hidden; clip-path: inset(0 100% 0 0); }
+        .r07-blade { position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: #f5f5f7; opacity: 0; }
+      </style>
+      <div id="root" data-composition-id="rule-07" data-width="1080" data-height="1920">
+        <div id="r07-head" class="r07-head">
+          <div class="r07-state">
+            <span id="r07-pb" class="r07-before">Before</span>
+            <span id="r07-pa" class="r07-after-label">After</span>
+          </div>
+          <h2 class="r07-h2">Delete the eyebrow pill</h2>
+        </div>
+        <div class="r07-stage">
+          <div id="r07-phone" class="r07-screen">
+            <img class="r07-img" src="assets/mobile/07-eyebrows-before.png" alt="Before" />
+            <div id="r07-after" class="r07-after">
+              <img class="r07-img" src="assets/mobile/07-eyebrows-after.png" alt="After" />
+            </div>
+            <div id="r07-blade" class="r07-blade" data-layout-ignore></div>
+          </div>
+        </div>
+      </div>
+      <script>
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#r07-head", { opacity: 0.9, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" }, 0);
+        tl.fromTo("#r07-after", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.58, ease: "power3.inOut" }, 1.846);
+        tl.set("#r07-blade", { opacity: 1 }, 1.846);
+        tl.fromTo("#r07-blade", { x: 0 }, { x: 837, duration: 0.58, ease: "power3.inOut" }, 1.846);
+        tl.to("#r07-blade", { opacity: 0, duration: 0.12, ease: "power2.out" }, 2.426);
+        tl.to("#r07-pb", { opacity: 0, duration: 0.12, ease: "power2.out" }, 2.006);
+        tl.to("#r07-pa", { opacity: 1, duration: 0.16, ease: "power3.out" }, 2.126);
+        window.__timelines["rule-07"] = tl;
+        tl.seek(0);
+      </script>
+    </template>
+  </body>
+</html>

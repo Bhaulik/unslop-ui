@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Linden Studio — Use fewer font sizes</title>
+  <link rel="stylesheet" href="runtime.css" />
+  <style>
+    .app { height: 100%; background: #f5f4f0; display: grid; place-items: center; font-family: var(--font-ui); }
+    .sheet { width: 640px; background: #fff; border: 1px solid #e6e3dc; border-radius: 14px; overflow: hidden; box-shadow: 0 12px 36px rgba(24, 23, 20, 0.06); }
+
+    /* BEFORE: 9 clashing font sizes on a single booking card */
+    .before .inner { padding: 26px 32px 28px; font-family: Inter, sans-serif; color: #18181b; }
+    .before .s1 { font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: #71717a; }
+    .before .s2 { font-size: 40px; font-weight: 800; letter-spacing: -0.04em; margin: 4px 0 6px; line-height: 1.05; }
+    .before .s3 { font-size: 27px; font-weight: 600; color: #3f3f46; margin-bottom: 4px; }
+    .before .s4 { font-size: 21px; color: #71717a; margin-bottom: 12px; }
+    .before .s5 { font-size: 31px; font-weight: 700; color: #18181b; margin-bottom: 4px; }
+    .before .s6 { font-size: 17px; color: #52525b; margin-bottom: 4px; }
+    .before .s7 { font-size: 13px; color: #a1a1aa; font-style: italic; margin-bottom: 14px; }
+    .before .s8 { font-size: 48px; font-weight: 800; letter-spacing: -0.04em; margin-bottom: 14px; }
+    .before .s9 { width: 100%; height: 44px; border: 0; border-radius: 10px; background: #18181b; color: #fff; font: inherit; font-size: 16px; font-weight: 600; }
+
+    /* AFTER: Disciplined 3-step type scale (26px title, 15px body, 13px secondary) */
+    .after .top { padding: 22px 32px; border-bottom: 1px solid #efede8; display: flex; justify-content: space-between; align-items: center; }
+    .after .brand { font-size: 13px; font-weight: 600; color: #181714; }
+    .after .conf { font-size: 13px; color: #6f6a5f; font-family: var(--font-mono); }
+    .after .body { padding: 28px 32px; }
+    .after h1 { margin: 0 0 6px; font-size: 26px; font-weight: 600; letter-spacing: -0.025em; color: #181714; }
+    .after .sub { margin: 0 0 24px; font-size: 15px; color: #6f6a5f; }
+    .after .grid { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid #efede8; border-bottom: 1px solid #efede8; }
+    .after .cell { padding: 16px 0; }
+    .after .cell:nth-child(odd) { padding-right: 24px; border-right: 1px solid #efede8; }
+    .after .cell:nth-child(even) { padding-left: 24px; }
+    .after .cell:nth-child(3), .after .cell:nth-child(4) { border-top: 1px solid #efede8; }
+    .after .k { font-size: 13px; color: #716c61; margin-bottom: 4px; }
+    .after .v { font-size: 15px; font-weight: 550; color: #181714; }
+    .after .v-sub { font-size: 13px; color: #716c61; margin-top: 2px; }
+    .after .foot { padding: 20px 32px; background: #faf9f6; border-top: 1px solid #efede8; display: flex; justify-content: space-between; align-items: center; }
+    .after .note { font-size: 13px; color: #6f6a5f; }
+    .after .btns { display: flex; gap: 10px; }
+    .after .btn { height: 38px; padding: 0 16px; border-radius: 7px; font: inherit; font-size: 13px; font-weight: 500; }
+    .after .sec { background: #fff; color: #181714; border: 1px solid #d9d4c8; }
+    .after .pri { background: #181714; color: #fff; border: 0; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <section class="pane before">
+      <div class="app before">
+        <div class="sheet">
+          <div class="inner">
+            <div class="s1">BOOKING CONFIRMATION #LS-882</div>
+            <div class="s2">Haircut with Lena</div>
+            <div class="s3">Thursday, January 14</div>
+            <div class="s4">10:30 AM · 45 minutes</div>
+            <div class="s5">Linden Studio</div>
+            <div class="s6">27 Orchard Lane, Portland</div>
+            <div class="s7">Bring a reference photo if you have one</div>
+            <div class="s8">$48.00</div>
+            <button class="s9">Reschedule appointment</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pane after">
+      <div class="app after">
+        <div class="sheet">
+          <div class="top">
+            <span class="brand">Linden Studio</span>
+            <span class="conf">Booking #LS-882</span>
+          </div>
+          <div class="body">
+            <h1>Haircut with Lena</h1>
+            <p class="sub">Confirmed for Thursday, January 14 at 10:30 AM</p>
+            <div class="grid">
+              <div class="cell">
+                <div class="k">Date & time</div>
+                <div class="v">Thu, Jan 14 · 10:30 AM</div>
+                <div class="v-sub">45 minutes</div>
+              </div>
+              <div class="cell">
+                <div class="k">Stylist</div>
+                <div class="v">Lena Lindholm</div>
+                <div class="v-sub">Senior stylist</div>
+              </div>
+              <div class="cell">
+                <div class="k">Location</div>
+                <div class="v">27 Orchard Lane</div>
+                <div class="v-sub">Portland, OR</div>
+              </div>
+              <div class="cell">
+                <div class="k">Total</div>
+                <div class="v" style="font-variant-numeric:tabular-nums">$48.00</div>
+                <div class="v-sub">Pay at the studio</div>
+              </div>
+            </div>
+          </div>
+          <div class="foot">
+            <span class="note">Free cancellation up to 12 hours before.</span>
+            <div class="btns">
+              <button class="btn sec">Reschedule</button>
+              <button class="btn pri">Add to calendar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wipe"></div>
+    <div class="caption">Before</div>
+  </div>
+  <script src="runtime.js"></script>
+</body>
+</html>

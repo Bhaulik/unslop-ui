@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Harborline Footwear — Avoid unusual characters</title>
+  <link rel="stylesheet" href="runtime.css" />
+  <style>
+    .app { height: 100%; display: grid; grid-template-columns: 224px 1fr; font-family: var(--font-ui); background: #fff; }
+    .side { background: #f7f8fa; border-right: 1px solid #e5e7eb; padding: 24px 16px; display: flex; flex-direction: column; gap: 3px; }
+    .brand { font-size: 14.5px; font-weight: 650; letter-spacing: -0.02em; color: #111318; padding: 2px 10px 18px; }
+    .snav { padding: 8px 10px; border-radius: 7px; font-size: 13px; color: #4b5563; }
+    .snav.on { background: #e9ecf1; color: #111318; font-weight: 550; }
+    .main { padding: 34px 44px; display: flex; flex-direction: column; }
+    .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    h1 { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.025em; color: #111318; }
+    .cta { height: 36px; padding: 0 15px; border-radius: 7px; border: 0; background: #111318; color: #fff; font: inherit; font-size: 13px; font-weight: 500; }
+    .list { border-top: 1px solid #e5e7eb; flex: 1; display: flex; flex-direction: column; }
+    .item { flex: 1; display: flex; flex-direction: column; justify-content: center; border-bottom: 1px solid #f0f1f4; }
+    .item:last-child { border-bottom: 0; }
+    .q { font-size: 15px; font-weight: 550; color: #111318; margin-bottom: 4px; }
+    .a { font-size: 13.5px; color: #6b7280; line-height: 1.45; }
+
+    /* BEFORE: Ornamental Unicode symbols (§, ¶, ✦, •, curly quotes, em-dashes, ellipsis) */
+    .before .side { background: #141418; border-right-color: #26262e; }
+    .before .brand { color: #f4f4f5; }
+    .before .snav { color: #a1a1aa; }
+    .before .snav.on { background: #27272f; color: #fff; }
+    .before .main { background: #19191f; color: #f4f4f5; }
+    .before h1 { color: #fff; }
+    .before .cta { background: #fff; color: #141418; }
+    .before .list { border-top-color: #2c2c35; }
+    .before .item { border-bottom-color: #26262e; }
+    .before .q { color: #f4f4f5; }
+    .before .a { color: #a1a1aa; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <section class="pane before">
+      <div class="app before">
+        <aside class="side">
+          <div class="brand">✦ Harborline · Help</div>
+          <div class="snav">§ 01 — Shipping…</div>
+          <div class="snav on">§ 02 — Returns…</div>
+          <div class="snav">§ 03 — Sizing &amp; Fit…</div>
+          <div class="snav">§ 04 — Leather Care…</div>
+        </aside>
+        <main class="main">
+          <div class="head"><h1>¶ Returns — Policy &amp; FAQ…</h1><button class="cta">Begin Return →</button></div>
+          <div class="list">
+            <div class="item"><div class="q">§ 1 · “How to send it back…”</div><div class="a">Press «Return» next to your order — we’ll generate a prepaid label…</div></div>
+            <div class="item"><div class="q">§ 2 · “When you’ll get your money…”</div><div class="a">Back on your original card in 3 days — often sooner✦</div></div>
+            <div class="item"><div class="q">§ 3 · “Who pays for shipping?”</div><div class="a">We do — both ways • no restocking fee…</div></div>
+            <div class="item"><div class="q">§ 4 · “Exchanges — wrong size?”</div><div class="a">Pick your new size &amp; we ship immediately — zero wait…</div></div>
+            <div class="item"><div class="q">¶ Questions • Still stuck?</div><div class="a">Write to us — we’ll reply today…</div></div>
+          </div>
+        </main>
+      </div>
+    </section>
+
+    <section class="pane after">
+      <div class="app after">
+        <aside class="side">
+          <div class="brand">Harborline</div>
+          <div class="snav">Shipping</div>
+          <div class="snav on">Returns</div>
+          <div class="snav">Sizing and fit</div>
+          <div class="snav">Leather care</div>
+        </aside>
+        <main class="main">
+          <div class="head"><h1>Returns</h1><button class="cta">Start a return</button></div>
+          <div class="list">
+            <div class="item"><div class="q">How to send a pair back</div><div class="a">Open your order confirmation and select Return to print a prepaid label.</div></div>
+            <div class="item"><div class="q">When your refund arrives</div><div class="a">Refunds go back to your original card within 3 business days of drop-off.</div></div>
+            <div class="item"><div class="q">Return shipping</div><div class="a">Free both ways within 30 days, with no restocking fee.</div></div>
+            <div class="item"><div class="q">Exchanging for another size</div><div class="a">Choose a replacement size in the return flow and we ship it right away.</div></div>
+            <div class="item"><div class="q">Questions</div><div class="a">Email support@harborline.example and someone on our team will reply today.</div></div>
+          </div>
+        </main>
+      </div>
+    </section>
+
+    <div class="wipe"></div>
+    <div class="caption">Before</div>
+  </div>
+  <script src="runtime.js"></script>
+</body>
+</html>

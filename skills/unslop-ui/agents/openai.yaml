@@ -1,0 +1,5 @@
+interface:
+  display_name: Unslop UI
+  short_description: Clean AI-generated UI using the 10 unslop rules
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,119 @@
+@font-face {
+  font-family: "Geist";
+  src: url("fonts/Geist.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("fonts/GeistMono.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/Inter-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/Inter-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "EB Garamond";
+  src: url("fonts/EBGaramond-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "EB Garamond";
+  src: url("fonts/EBGaramond-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+
+:root {
+  --stage: #111214;
+  --ink: #141518;
+  --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  height: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background: var(--stage);
+  color: var(--ink);
+  font-family: var(--font-ui);
+}
+
+.stage {
+  width: 960px;
+  height: 640px;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+}
+
+.pane {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.pane.after { clip-path: inset(0 0 0 100%); }
+
+body[data-state="before"] .pane.after { clip-path: inset(0 0 0 100%); }
+body[data-state="after"] .pane.after { clip-path: inset(0 0 0 0); }
+body[data-state="after"] .pane.before { visibility: hidden; }
+
+.wipe {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgba(17, 24, 39, 0.85);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.5);
+  display: none;
+  z-index: 20;
+}
+body[data-play="1"] .wipe { display: block; }
+
+.caption {
+  position: absolute;
+  left: 16px;
+  bottom: 14px;
+  z-index: 21;
+  font: 500 11px/1 var(--font-ui);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #111318;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(17, 19, 24, 0.12);
+  border-radius: 6px;
+  padding: 6px 9px;
+}
+body[data-chrome="0"] .caption { display: none; }

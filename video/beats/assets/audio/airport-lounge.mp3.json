@@ -1,0 +1,2578 @@
+{
+  "version": 1,
+  "audio": "assets/audio/airport-lounge.mp3",
+  "beats": [
+    {
+      "time": 0.035,
+      "strength": 0.614
+    },
+    {
+      "time": 0.495,
+      "strength": 0.739
+    },
+    {
+      "time": 0.835,
+      "strength": 0.528
+    },
+    {
+      "time": 1.265,
+      "strength": 0.638
+    },
+    {
+      "time": 1.725,
+      "strength": 0.791
+    },
+    {
+      "time": 2.215,
+      "strength": 0.677
+    },
+    {
+      "time": 2.645,
+      "strength": 0.57
+    },
+    {
+      "time": 3.115,
+      "strength": 0.71
+    },
+    {
+      "time": 3.725,
+      "strength": 0.611
+    },
+    {
+      "time": 4.185,
+      "strength": 0.698
+    },
+    {
+      "time": 4.565,
+      "strength": 0.432
+    },
+    {
+      "time": 4.955,
+      "strength": 0.675
+    },
+    {
+      "time": 5.425,
+      "strength": 0.703
+    },
+    {
+      "time": 5.885,
+      "strength": 0.415
+    },
+    {
+      "time": 6.335,
+      "strength": 0.538
+    },
+    {
+      "time": 6.805,
+      "strength": 0.737
+    },
+    {
+      "time": 7.265,
+      "strength": 0.597
+    },
+    {
+      "time": 7.735,
+      "strength": 0.179
+    },
+    {
+      "time": 8.205,
+      "strength": 0.423
+    },
+    {
+      "time": 8.645,
+      "strength": 0.681
+    },
+    {
+      "time": 9.115,
+      "strength": 0.787
+    },
+    {
+      "time": 9.595,
+      "strength": 0.71
+    },
+    {
+      "time": 10.035,
+      "strength": 0.511
+    },
+    {
+      "time": 10.505,
+      "strength": 0.536
+    },
+    {
+      "time": 10.965,
+      "strength": 0.842
+    },
+    {
+      "time": 11.425,
+      "strength": 0.533
+    },
+    {
+      "time": 11.895,
+      "strength": 0.411
+    },
+    {
+      "time": 12.345,
+      "strength": 0.552
+    },
+    {
+      "time": 12.805,
+      "strength": 0.822
+    },
+    {
+      "time": 13.265,
+      "strength": 0.518
+    },
+    {
+      "time": 13.725,
+      "strength": 0.617
+    },
+    {
+      "time": 14.335,
+      "strength": 0.715
+    },
+    {
+      "time": 14.795,
+      "strength": 0.818
+    },
+    {
+      "time": 15.255,
+      "strength": 0.56
+    },
+    {
+      "time": 15.585,
+      "strength": 0.53
+    },
+    {
+      "time": 16.035,
+      "strength": 0.709
+    },
+    {
+      "time": 16.495,
+      "strength": 0.748
+    },
+    {
+      "time": 16.965,
+      "strength": 0.479
+    },
+    {
+      "time": 17.415,
+      "strength": 0.495
+    },
+    {
+      "time": 17.885,
+      "strength": 0.601
+    },
+    {
+      "time": 18.345,
+      "strength": 0.749
+    },
+    {
+      "time": 18.805,
+      "strength": 0.434
+    },
+    {
+      "time": 19.265,
+      "strength": 0.439
+    },
+    {
+      "time": 19.725,
+      "strength": 0.454
+    },
+    {
+      "time": 20.185,
+      "strength": 0.613
+    },
+    {
+      "time": 20.655,
+      "strength": 0.504
+    },
+    {
+      "time": 21.105,
+      "strength": 0.615
+    },
+    {
+      "time": 21.575,
+      "strength": 0.606
+    },
+    {
+      "time": 22.035,
+      "strength": 0.768
+    },
+    {
+      "time": 22.505,
+      "strength": 0.36
+    },
+    {
+      "time": 22.965,
+      "strength": 0.48
+    },
+    {
+      "time": 23.425,
+      "strength": 0.691
+    },
+    {
+      "time": 23.885,
+      "strength": 0.796
+    },
+    {
+      "time": 24.355,
+      "strength": 0.533
+    },
+    {
+      "time": 24.805,
+      "strength": 0.509
+    },
+    {
+      "time": 25.265,
+      "strength": 0.728
+    },
+    {
+      "time": 25.725,
+      "strength": 0.709
+    },
+    {
+      "time": 26.195,
+      "strength": 0.532
+    },
+    {
+      "time": 26.665,
+      "strength": 0.549
+    },
+    {
+      "time": 27.115,
+      "strength": 0.645
+    },
+    {
+      "time": 27.575,
+      "strength": 0.796
+    },
+    {
+      "time": 28.045,
+      "strength": 0.597
+    },
+    {
+      "time": 28.495,
+      "strength": 0.765
+    },
+    {
+      "time": 28.955,
+      "strength": 0.94
+    },
+    {
+      "time": 29.415,
+      "strength": 0.728
+    },
+    {
+      "time": 29.875,
+      "strength": 0.24
+    },
+    {
+      "time": 30.355,
+      "strength": 0.45
+    },
+    {
+      "time": 30.805,
+      "strength": 0.611
+    },
+    {
+      "time": 31.265,
+      "strength": 0.85
+    },
+    {
+      "time": 31.745,
+      "strength": 0.551
+    },
+    {
+      "time": 32.185,
+      "strength": 0.524
+    },
+    {
+      "time": 32.655,
+      "strength": 0.747
+    },
+    {
+      "time": 33.115,
+      "strength": 0.744
+    },
+    {
+      "time": 33.575,
+      "strength": 0.349
+    },
+    {
+      "time": 34.045,
+      "strength": 0.542
+    },
+    {
+      "time": 34.495,
+      "strength": 0.666
+    },
+    {
+      "time": 34.965,
+      "strength": 0.847
+    },
+    {
+      "time": 35.425,
+      "strength": 0.506
+    },
+    {
+      "time": 35.875,
+      "strength": 0.49
+    },
+    {
+      "time": 36.345,
+      "strength": 0.76
+    },
+    {
+      "time": 36.805,
+      "strength": 0.662
+    },
+    {
+      "time": 37.275,
+      "strength": 0.205
+    },
+    {
+      "time": 37.745,
+      "strength": 0.42
+    },
+    {
+      "time": 38.185,
+      "strength": 0.667
+    },
+    {
+      "time": 38.655,
+      "strength": 0.88
+    },
+    {
+      "time": 39.135,
+      "strength": 0.564
+    },
+    {
+      "time": 39.575,
+      "strength": 0.489
+    },
+    {
+      "time": 40.035,
+      "strength": 0.538
+    },
+    {
+      "time": 40.505,
+      "strength": 1
+    },
+    {
+      "time": 40.965,
+      "strength": 0.821
+    },
+    {
+      "time": 41.435,
+      "strength": 0.519
+    },
+    {
+      "time": 41.885,
+      "strength": 0.732
+    },
+    {
+      "time": 42.345,
+      "strength": 0.74
+    },
+    {
+      "time": 42.805,
+      "strength": 0.489
+    },
+    {
+      "time": 43.265,
+      "strength": 0.548
+    },
+    {
+      "time": 43.875,
+      "strength": 0.649
+    },
+    {
+      "time": 44.335,
+      "strength": 0.817
+    },
+    {
+      "time": 44.795,
+      "strength": 0.688
+    },
+    {
+      "time": 45.185,
+      "strength": 0.446
+    },
+    {
+      "time": 45.575,
+      "strength": 0.581
+    },
+    {
+      "time": 46.035,
+      "strength": 0.659
+    },
+    {
+      "time": 46.515,
+      "strength": 0.515
+    },
+    {
+      "time": 46.955,
+      "strength": 0.513
+    },
+    {
+      "time": 47.425,
+      "strength": 0.562
+    },
+    {
+      "time": 47.885,
+      "strength": 0.714
+    },
+    {
+      "time": 48.345,
+      "strength": 0.419
+    },
+    {
+      "time": 48.805,
+      "strength": 0.52
+    },
+    {
+      "time": 49.265,
+      "strength": 0.648
+    },
+    {
+      "time": 49.725,
+      "strength": 0.73
+    },
+    {
+      "time": 50.195,
+      "strength": 0.446
+    },
+    {
+      "time": 50.645,
+      "strength": 0.68
+    },
+    {
+      "time": 51.115,
+      "strength": 0.478
+    },
+    {
+      "time": 51.575,
+      "strength": 0.751
+    },
+    {
+      "time": 52.035,
+      "strength": 0.341
+    },
+    {
+      "time": 52.495,
+      "strength": 0.442
+    },
+    {
+      "time": 52.965,
+      "strength": 0.554
+    },
+    {
+      "time": 53.425,
+      "strength": 0.643
+    },
+    {
+      "time": 53.905,
+      "strength": 0.626
+    },
+    {
+      "time": 54.345,
+      "strength": 0.619
+    },
+    {
+      "time": 54.805,
+      "strength": 0.734
+    },
+    {
+      "time": 55.265,
+      "strength": 0.637
+    },
+    {
+      "time": 55.735,
+      "strength": 0.528
+    },
+    {
+      "time": 56.195,
+      "strength": 0.658
+    },
+    {
+      "time": 56.655,
+      "strength": 0.508
+    },
+    {
+      "time": 57.115,
+      "strength": 0.91
+    },
+    {
+      "time": 57.575,
+      "strength": 0.535
+    },
+    {
+      "time": 58.025,
+      "strength": 0.545
+    },
+    {
+      "time": 58.495,
+      "strength": 0.603
+    },
+    {
+      "time": 58.955,
+      "strength": 0.678
+    },
+    {
+      "time": 59.415,
+      "strength": 0.275
+    },
+    {
+      "time": 59.875,
+      "strength": 0.358
+    },
+    {
+      "time": 60.365,
+      "strength": 0.884
+    },
+    {
+      "time": 60.805,
+      "strength": 0.754
+    },
+    {
+      "time": 61.265,
+      "strength": 0.681
+    },
+    {
+      "time": 61.725,
+      "strength": 0.712
+    },
+    {
+      "time": 62.195,
+      "strength": 0.772
+    },
+    {
+      "time": 62.655,
+      "strength": 0.681
+    },
+    {
+      "time": 63.115,
+      "strength": 0.142
+    },
+    {
+      "time": 63.575,
+      "strength": 0.366
+    },
+    {
+      "time": 64.045,
+      "strength": 0.611
+    },
+    {
+      "time": 64.495,
+      "strength": 0.686
+    },
+    {
+      "time": 64.955,
+      "strength": 0.197
+    },
+    {
+      "time": 65.425,
+      "strength": 0.548
+    },
+    {
+      "time": 65.885,
+      "strength": 0.594
+    },
+    {
+      "time": 66.345,
+      "strength": 0.579
+    },
+    {
+      "time": 66.775,
+      "strength": 0.244
+    },
+    {
+      "time": 67.265,
+      "strength": 0.39
+    },
+    {
+      "time": 67.745,
+      "strength": 0.957
+    },
+    {
+      "time": 68.185,
+      "strength": 0.833
+    },
+    {
+      "time": 68.655,
+      "strength": 0.79
+    },
+    {
+      "time": 69.115,
+      "strength": 0.741
+    },
+    {
+      "time": 69.585,
+      "strength": 0.815
+    },
+    {
+      "time": 70.045,
+      "strength": 0.607
+    },
+    {
+      "time": 70.495,
+      "strength": 0.229
+    },
+    {
+      "time": 70.955,
+      "strength": 0.388
+    },
+    {
+      "time": 71.425,
+      "strength": 0.515
+    },
+    {
+      "time": 71.875,
+      "strength": 0.401
+    },
+    {
+      "time": 72.345,
+      "strength": 0.46
+    },
+    {
+      "time": 72.805,
+      "strength": 0.885
+    },
+    {
+      "time": 73.265,
+      "strength": 0.402
+    },
+    {
+      "time": 73.735,
+      "strength": 0.631
+    },
+    {
+      "time": 74.185,
+      "strength": 0.613
+    },
+    {
+      "time": 74.645,
+      "strength": 0.386
+    },
+    {
+      "time": 75.115,
+      "strength": 0.458
+    },
+    {
+      "time": 75.575,
+      "strength": 0.777
+    },
+    {
+      "time": 76.045,
+      "strength": 0.804
+    },
+    {
+      "time": 76.495,
+      "strength": 0.837
+    },
+    {
+      "time": 76.965,
+      "strength": 0.967
+    },
+    {
+      "time": 77.425,
+      "strength": 0.618
+    },
+    {
+      "time": 77.895,
+      "strength": 0.227
+    },
+    {
+      "time": 78.345,
+      "strength": 0.402
+    },
+    {
+      "time": 78.805,
+      "strength": 0.721
+    },
+    {
+      "time": 79.265,
+      "strength": 0.751
+    },
+    {
+      "time": 79.725,
+      "strength": 0.552
+    },
+    {
+      "time": 80.195,
+      "strength": 0.75
+    },
+    {
+      "time": 80.655,
+      "strength": 0.844
+    },
+    {
+      "time": 81.115,
+      "strength": 0.626
+    },
+    {
+      "time": 81.575,
+      "strength": 0.276
+    },
+    {
+      "time": 82.035,
+      "strength": 0.407
+    },
+    {
+      "time": 82.515,
+      "strength": 0.758
+    },
+    {
+      "time": 82.955,
+      "strength": 0.698
+    },
+    {
+      "time": 83.425,
+      "strength": 0.575
+    },
+    {
+      "time": 83.885,
+      "strength": 0.7
+    },
+    {
+      "time": 84.345,
+      "strength": 0.712
+    },
+    {
+      "time": 84.805,
+      "strength": 0.717
+    },
+    {
+      "time": 85.265,
+      "strength": 0.282
+    },
+    {
+      "time": 85.725,
+      "strength": 0.392
+    },
+    {
+      "time": 86.205,
+      "strength": 0.526
+    },
+    {
+      "time": 86.655,
+      "strength": 0.655
+    },
+    {
+      "time": 87.115,
+      "strength": 0.544
+    },
+    {
+      "time": 87.575,
+      "strength": 0.632
+    },
+    {
+      "time": 88.035,
+      "strength": 0.858
+    },
+    {
+      "time": 88.495,
+      "strength": 0.902
+    },
+    {
+      "time": 88.975,
+      "strength": 0.092
+    },
+    {
+      "time": 89.445,
+      "strength": 0.364
+    },
+    {
+      "time": 89.885,
+      "strength": 0.566
+    },
+    {
+      "time": 90.345,
+      "strength": 0.872
+    },
+    {
+      "time": 90.825,
+      "strength": 0.538
+    },
+    {
+      "time": 91.265,
+      "strength": 0.552
+    },
+    {
+      "time": 91.735,
+      "strength": 0.669
+    },
+    {
+      "time": 92.345,
+      "strength": 0.632
+    },
+    {
+      "time": 92.795,
+      "strength": 0.731
+    },
+    {
+      "time": 93.145,
+      "strength": 0.543
+    },
+    {
+      "time": 93.575,
+      "strength": 0.64
+    },
+    {
+      "time": 94.035,
+      "strength": 0.822
+    },
+    {
+      "time": 94.505,
+      "strength": 0.478
+    },
+    {
+      "time": 94.955,
+      "strength": 0.493
+    },
+    {
+      "time": 95.425,
+      "strength": 0.652
+    },
+    {
+      "time": 96.035,
+      "strength": 0.704
+    },
+    {
+      "time": 96.485,
+      "strength": 0.621
+    },
+    {
+      "time": 96.835,
+      "strength": 0.382
+    },
+    {
+      "time": 97.265,
+      "strength": 0.653
+    },
+    {
+      "time": 97.725,
+      "strength": 0.824
+    },
+    {
+      "time": 98.205,
+      "strength": 0.525
+    },
+    {
+      "time": 98.645,
+      "strength": 0.566
+    },
+    {
+      "time": 99.115,
+      "strength": 0.53
+    },
+    {
+      "time": 99.585,
+      "strength": 0.949
+    },
+    {
+      "time": 100.045,
+      "strength": 0.792
+    },
+    {
+      "time": 100.515,
+      "strength": 0.44
+    },
+    {
+      "time": 100.955,
+      "strength": 0.627
+    },
+    {
+      "time": 101.415,
+      "strength": 0.688
+    },
+    {
+      "time": 101.885,
+      "strength": 0.395
+    },
+    {
+      "time": 102.345,
+      "strength": 0.718
+    },
+    {
+      "time": 102.955,
+      "strength": 0.752
+    },
+    {
+      "time": 103.415,
+      "strength": 0.916
+    },
+    {
+      "time": 103.875,
+      "strength": 0.708
+    },
+    {
+      "time": 104.205,
+      "strength": 0.459
+    },
+    {
+      "time": 104.645,
+      "strength": 0.656
+    },
+    {
+      "time": 105.115,
+      "strength": 0.668
+    },
+    {
+      "time": 105.585,
+      "strength": 0.477
+    },
+    {
+      "time": 106.035,
+      "strength": 0.547
+    },
+    {
+      "time": 106.495,
+      "strength": 0.572
+    },
+    {
+      "time": 106.965,
+      "strength": 0.702
+    },
+    {
+      "time": 107.425,
+      "strength": 0.456
+    },
+    {
+      "time": 107.885,
+      "strength": 0.488
+    },
+    {
+      "time": 108.335,
+      "strength": 0.618
+    },
+    {
+      "time": 108.805,
+      "strength": 0.74
+    },
+    {
+      "time": 109.275,
+      "strength": 0.352
+    },
+    {
+      "time": 109.725,
+      "strength": 0.598
+    },
+    {
+      "time": 110.185,
+      "strength": 0.578
+    },
+    {
+      "time": 110.655,
+      "strength": 0.785
+    },
+    {
+      "time": 111.115,
+      "strength": 0.243
+    },
+    {
+      "time": 111.575,
+      "strength": 0.516
+    },
+    {
+      "time": 112.035,
+      "strength": 0.679
+    },
+    {
+      "time": 112.495,
+      "strength": 0.75
+    },
+    {
+      "time": 112.975,
+      "strength": 0.643
+    },
+    {
+      "time": 113.415,
+      "strength": 0.506
+    },
+    {
+      "time": 113.875,
+      "strength": 0.742
+    },
+    {
+      "time": 114.345,
+      "strength": 0.586
+    },
+    {
+      "time": 114.805,
+      "strength": 0.446
+    },
+    {
+      "time": 115.265,
+      "strength": 0.581
+    },
+    {
+      "time": 115.725,
+      "strength": 0.63
+    },
+    {
+      "time": 116.195,
+      "strength": 0.846
+    },
+    {
+      "time": 116.655,
+      "strength": 0.48
+    },
+    {
+      "time": 117.105,
+      "strength": 0.501
+    },
+    {
+      "time": 117.575,
+      "strength": 0.688
+    },
+    {
+      "time": 118.035,
+      "strength": 0.669
+    },
+    {
+      "time": 118.505,
+      "strength": 0.164
+    },
+    {
+      "time": 118.975,
+      "strength": 0.45
+    },
+    {
+      "time": 119.415,
+      "strength": 0.575
+    },
+    {
+      "time": 119.885,
+      "strength": 0.711
+    },
+    {
+      "time": 120.365,
+      "strength": 0.632
+    },
+    {
+      "time": 120.805,
+      "strength": 0.629
+    },
+    {
+      "time": 121.265,
+      "strength": 0.652
+    },
+    {
+      "time": 121.725,
+      "strength": 0.746
+    },
+    {
+      "time": 122.165,
+      "strength": 0.36
+    },
+    {
+      "time": 122.665,
+      "strength": 0.594
+    },
+    {
+      "time": 123.105,
+      "strength": 0.653
+    },
+    {
+      "time": 123.575,
+      "strength": 0.772
+    },
+    {
+      "time": 124.035,
+      "strength": 0.35
+    },
+    {
+      "time": 124.495,
+      "strength": 0.473
+    },
+    {
+      "time": 124.955,
+      "strength": 0.81
+    },
+    {
+      "time": 125.425,
+      "strength": 0.663
+    },
+    {
+      "time": 125.925,
+      "strength": 0.251
+    },
+    {
+      "time": 126.365,
+      "strength": 0.466
+    },
+    {
+      "time": 126.805,
+      "strength": 0.677
+    },
+    {
+      "time": 127.265,
+      "strength": 0.658
+    },
+    {
+      "time": 127.745,
+      "strength": 0.698
+    },
+    {
+      "time": 128.185,
+      "strength": 0.519
+    },
+    {
+      "time": 128.655,
+      "strength": 0.544
+    },
+    {
+      "time": 129.115,
+      "strength": 0.901
+    },
+    {
+      "time": 129.575,
+      "strength": 0.644
+    },
+    {
+      "time": 130.055,
+      "strength": 0.387
+    },
+    {
+      "time": 130.495,
+      "strength": 0.647
+    },
+    {
+      "time": 130.955,
+      "strength": 0.808
+    },
+    {
+      "time": 131.425,
+      "strength": 0.422
+    },
+    {
+      "time": 131.875,
+      "strength": 0.539
+    },
+    {
+      "time": 132.325,
+      "strength": 0.613
+    },
+    {
+      "time": 132.805,
+      "strength": 0.535
+    },
+    {
+      "time": 133.265,
+      "strength": 0.36
+    },
+    {
+      "time": 133.725,
+      "strength": 0.612
+    },
+    {
+      "time": 134.185,
+      "strength": 0.752
+    },
+    {
+      "time": 134.645,
+      "strength": 0.753
+    },
+    {
+      "time": 135.135,
+      "strength": 0.716
+    },
+    {
+      "time": 135.575,
+      "strength": 0.562
+    },
+    {
+      "time": 136.035,
+      "strength": 0.583
+    },
+    {
+      "time": 136.505,
+      "strength": 0.647
+    },
+    {
+      "time": 136.965,
+      "strength": 0.449
+    },
+    {
+      "time": 137.425,
+      "strength": 0.481
+    },
+    {
+      "time": 137.875,
+      "strength": 0.656
+    },
+    {
+      "time": 138.345,
+      "strength": 0.679
+    },
+    {
+      "time": 138.815,
+      "strength": 0.43
+    },
+    {
+      "time": 139.265,
+      "strength": 0.619
+    },
+    {
+      "time": 139.725,
+      "strength": 0.58
+    },
+    {
+      "time": 140.195,
+      "strength": 0.826
+    },
+    {
+      "time": 140.655,
+      "strength": 0.264
+    },
+    {
+      "time": 141.115,
+      "strength": 0.471
+    },
+    {
+      "time": 141.575,
+      "strength": 0.597
+    },
+    {
+      "time": 142.035,
+      "strength": 0.774
+    },
+    {
+      "time": 142.525,
+      "strength": 0.472
+    },
+    {
+      "time": 142.955,
+      "strength": 0.499
+    },
+    {
+      "time": 143.415,
+      "strength": 0.73
+    },
+    {
+      "time": 143.885,
+      "strength": 0.653
+    },
+    {
+      "time": 144.345,
+      "strength": 0.496
+    },
+    {
+      "time": 144.815,
+      "strength": 0.568
+    },
+    {
+      "time": 145.265,
+      "strength": 0.502
+    },
+    {
+      "time": 145.725,
+      "strength": 0.746
+    },
+    {
+      "time": 146.195,
+      "strength": 0.473
+    },
+    {
+      "time": 146.645,
+      "strength": 0.612
+    },
+    {
+      "time": 147.115,
+      "strength": 0.676
+    },
+    {
+      "time": 147.575,
+      "strength": 0.584
+    },
+    {
+      "time": 148.045,
+      "strength": 0.127
+    },
+    {
+      "time": 148.515,
+      "strength": 0.653
+    },
+    {
+      "time": 148.955,
+      "strength": 0.518
+    },
+    {
+      "time": 149.425,
+      "strength": 0.901
+    },
+    {
+      "time": 149.905,
+      "strength": 0.411
+    },
+    {
+      "time": 150.345,
+      "strength": 0.691
+    },
+    {
+      "time": 150.815,
+      "strength": 0.632
+    },
+    {
+      "time": 151.415,
+      "strength": 0.611
+    },
+    {
+      "time": 151.875,
+      "strength": 0.681
+    },
+    {
+      "time": 152.265,
+      "strength": 0.616
+    },
+    {
+      "time": 152.655,
+      "strength": 0.606
+    },
+    {
+      "time": 153.115,
+      "strength": 0.73
+    },
+    {
+      "time": 153.575,
+      "strength": 0.61
+    },
+    {
+      "time": 154.035,
+      "strength": 0.711
+    },
+    {
+      "time": 154.495,
+      "strength": 0.743
+    },
+    {
+      "time": 154.955,
+      "strength": 0.688
+    },
+    {
+      "time": 155.415,
+      "strength": 0.131
+    },
+    {
+      "time": 155.895,
+      "strength": 0.572
+    },
+    {
+      "time": 156.345,
+      "strength": 0.562
+    },
+    {
+      "time": 156.805,
+      "strength": 0.66
+    },
+    {
+      "time": 157.285,
+      "strength": 0.748
+    },
+    {
+      "time": 157.725,
+      "strength": 0.618
+    },
+    {
+      "time": 158.195,
+      "strength": 0.547
+    },
+    {
+      "time": 158.665,
+      "strength": 0.923
+    },
+    {
+      "time": 159.125,
+      "strength": 0.767
+    },
+    {
+      "time": 159.585,
+      "strength": 0.629
+    },
+    {
+      "time": 160.035,
+      "strength": 0.713
+    },
+    {
+      "time": 160.495,
+      "strength": 0.724
+    },
+    {
+      "time": 160.965,
+      "strength": 0.684
+    },
+    {
+      "time": 161.415,
+      "strength": 0.621
+    },
+    {
+      "time": 162.035,
+      "strength": 0.703
+    },
+    {
+      "time": 162.495,
+      "strength": 0.89
+    },
+    {
+      "time": 162.945,
+      "strength": 0.644
+    },
+    {
+      "time": 163.275,
+      "strength": 0.673
+    },
+    {
+      "time": 163.725,
+      "strength": 0.705
+    },
+    {
+      "time": 164.185,
+      "strength": 0.7
+    },
+    {
+      "time": 164.665,
+      "strength": 0.838
+    },
+    {
+      "time": 165.115,
+      "strength": 0.622
+    },
+    {
+      "time": 165.575,
+      "strength": 0.58
+    },
+    {
+      "time": 166.035,
+      "strength": 0.686
+    },
+    {
+      "time": 166.495,
+      "strength": 0.443
+    },
+    {
+      "time": 166.965,
+      "strength": 0.641
+    },
+    {
+      "time": 167.415,
+      "strength": 0.629
+    },
+    {
+      "time": 167.875,
+      "strength": 0.782
+    },
+    {
+      "time": 168.355,
+      "strength": 0.676
+    },
+    {
+      "time": 168.805,
+      "strength": 0.687
+    },
+    {
+      "time": 169.265,
+      "strength": 0.807
+    },
+    {
+      "time": 169.725,
+      "strength": 0.657
+    },
+    {
+      "time": 170.205,
+      "strength": 0.34
+    },
+    {
+      "time": 170.655,
+      "strength": 0.614
+    },
+    {
+      "time": 171.115,
+      "strength": 0.73
+    },
+    {
+      "time": 171.575,
+      "strength": 0.712
+    },
+    {
+      "time": 172.055,
+      "strength": 0.759
+    },
+    {
+      "time": 172.495,
+      "strength": 0.687
+    },
+    {
+      "time": 172.955,
+      "strength": 0.728
+    },
+    {
+      "time": 173.425,
+      "strength": 0.558
+    },
+    {
+      "time": 173.885,
+      "strength": 0.41
+    },
+    {
+      "time": 174.355,
+      "strength": 0.756
+    },
+    {
+      "time": 174.805,
+      "strength": 0.656
+    },
+    {
+      "time": 175.265,
+      "strength": 0.841
+    },
+    {
+      "time": 175.735,
+      "strength": 0.808
+    },
+    {
+      "time": 176.185,
+      "strength": 0.801
+    },
+    {
+      "time": 176.645,
+      "strength": 0.873
+    },
+    {
+      "time": 177.115,
+      "strength": 0.728
+    },
+    {
+      "time": 177.575,
+      "strength": 0.304
+    },
+    {
+      "time": 178.055,
+      "strength": 0.672
+    },
+    {
+      "time": 178.495,
+      "strength": 0.535
+    },
+    {
+      "time": 178.955,
+      "strength": 0.712
+    },
+    {
+      "time": 179.435,
+      "strength": 0.592
+    },
+    {
+      "time": 179.885,
+      "strength": 0.641
+    },
+    {
+      "time": 180.345,
+      "strength": 0.671
+    },
+    {
+      "time": 180.805,
+      "strength": 0.649
+    },
+    {
+      "time": 181.275,
+      "strength": 0.401
+    },
+    {
+      "time": 181.745,
+      "strength": 0.714
+    },
+    {
+      "time": 182.185,
+      "strength": 0.684
+    },
+    {
+      "time": 182.655,
+      "strength": 0.834
+    },
+    {
+      "time": 183.115,
+      "strength": 0.646
+    },
+    {
+      "time": 183.565,
+      "strength": 0.608
+    },
+    {
+      "time": 184.035,
+      "strength": 0.904
+    },
+    {
+      "time": 184.495,
+      "strength": 0.773
+    },
+    {
+      "time": 184.965,
+      "strength": 0.178
+    },
+    {
+      "time": 185.425,
+      "strength": 0.514
+    },
+    {
+      "time": 185.885,
+      "strength": 0.668
+    },
+    {
+      "time": 186.345,
+      "strength": 0.875
+    },
+    {
+      "time": 186.815,
+      "strength": 0.539
+    },
+    {
+      "time": 187.265,
+      "strength": 0.702
+    },
+    {
+      "time": 187.725,
+      "strength": 0.543
+    },
+    {
+      "time": 188.195,
+      "strength": 0.759
+    },
+    {
+      "time": 188.655,
+      "strength": 0.541
+    },
+    {
+      "time": 189.125,
+      "strength": 0.629
+    },
+    {
+      "time": 189.575,
+      "strength": 0.709
+    },
+    {
+      "time": 190.035,
+      "strength": 0.835
+    },
+    {
+      "time": 190.505,
+      "strength": 0.689
+    },
+    {
+      "time": 190.955,
+      "strength": 0.491
+    },
+    {
+      "time": 191.565,
+      "strength": 0.569
+    },
+    {
+      "time": 192.025,
+      "strength": 0.794
+    },
+    {
+      "time": 192.485,
+      "strength": 0.601
+    },
+    {
+      "time": 192.815,
+      "strength": 0.59
+    },
+    {
+      "time": 193.265,
+      "strength": 0.781
+    },
+    {
+      "time": 193.725,
+      "strength": 0.747
+    },
+    {
+      "time": 194.205,
+      "strength": 0.558
+    },
+    {
+      "time": 194.655,
+      "strength": 0.688
+    },
+    {
+      "time": 195.115,
+      "strength": 0.561
+    },
+    {
+      "time": 195.575,
+      "strength": 0.61
+    },
+    {
+      "time": 196.035,
+      "strength": 0.452
+    },
+    {
+      "time": 196.495,
+      "strength": 0.635
+    },
+    {
+      "time": 196.955,
+      "strength": 0.593
+    },
+    {
+      "time": 197.415,
+      "strength": 0.596
+    },
+    {
+      "time": 197.885,
+      "strength": 0.616
+    },
+    {
+      "time": 198.335,
+      "strength": 0.634
+    },
+    {
+      "time": 198.805,
+      "strength": 0.69
+    },
+    {
+      "time": 199.265,
+      "strength": 0.845
+    },
+    {
+      "time": 199.725,
+      "strength": 0.286
+    },
+    {
+      "time": 200.195,
+      "strength": 0.698
+    },
+    {
+      "time": 200.655,
+      "strength": 0.57
+    },
+    {
+      "time": 201.115,
+      "strength": 0.893
+    },
+    {
+      "time": 201.595,
+      "strength": 0.55
+    },
+    {
+      "time": 202.035,
+      "strength": 0.714
+    },
+    {
+      "time": 202.495,
+      "strength": 0.65
+    },
+    {
+      "time": 202.965,
+      "strength": 0.527
+    },
+    {
+      "time": 203.425,
+      "strength": 0.507
+    },
+    {
+      "time": 203.895,
+      "strength": 0.719
+    },
+    {
+      "time": 204.345,
+      "strength": 0.498
+    },
+    {
+      "time": 204.805,
+      "strength": 0.894
+    },
+    {
+      "time": 205.265,
+      "strength": 0.681
+    },
+    {
+      "time": 205.725,
+      "strength": 0.564
+    },
+    {
+      "time": 206.185,
+      "strength": 0.618
+    },
+    {
+      "time": 206.645,
+      "strength": 0.648
+    },
+    {
+      "time": 207.105,
+      "strength": 0.222
+    },
+    {
+      "time": 207.575,
+      "strength": 0.384
+    },
+    {
+      "time": 208.045,
+      "strength": 0.648
+    },
+    {
+      "time": 208.495,
+      "strength": 0.827
+    },
+    {
+      "time": 208.965,
+      "strength": 0.694
+    },
+    {
+      "time": 209.415,
+      "strength": 0.762
+    },
+    {
+      "time": 209.875,
+      "strength": 0.865
+    },
+    {
+      "time": 210.345,
+      "strength": 0.715
+    },
+    {
+      "time": 210.805,
+      "strength": 0.149
+    },
+    {
+      "time": 211.265,
+      "strength": 0.369
+    },
+    {
+      "time": 211.735,
+      "strength": 0.556
+    },
+    {
+      "time": 212.185,
+      "strength": 0.682
+    },
+    {
+      "time": 212.655,
+      "strength": 0.225
+    },
+    {
+      "time": 213.115,
+      "strength": 0.544
+    },
+    {
+      "time": 213.575,
+      "strength": 0.628
+    },
+    {
+      "time": 214.035,
+      "strength": 0.566
+    },
+    {
+      "time": 214.475,
+      "strength": 0.174
+    },
+    {
+      "time": 214.955,
+      "strength": 0.378
+    },
+    {
+      "time": 215.425,
+      "strength": 0.791
+    },
+    {
+      "time": 215.875,
+      "strength": 0.672
+    },
+    {
+      "time": 216.345,
+      "strength": 0.61
+    },
+    {
+      "time": 216.815,
+      "strength": 0.839
+    },
+    {
+      "time": 217.265,
+      "strength": 0.814
+    },
+    {
+      "time": 217.735,
+      "strength": 0.707
+    },
+    {
+      "time": 218.175,
+      "strength": 0.144
+    },
+    {
+      "time": 218.655,
+      "strength": 0.38
+    },
+    {
+      "time": 219.125,
+      "strength": 0.436
+    },
+    {
+      "time": 219.575,
+      "strength": 0.579
+    },
+    {
+      "time": 220.035,
+      "strength": 0.438
+    },
+    {
+      "time": 220.495,
+      "strength": 0.659
+    },
+    {
+      "time": 220.955,
+      "strength": 0.466
+    },
+    {
+      "time": 221.425,
+      "strength": 0.728
+    },
+    {
+      "time": 221.885,
+      "strength": 0.546
+    },
+    {
+      "time": 222.345,
+      "strength": 0.373
+    },
+    {
+      "time": 222.805,
+      "strength": 0.37
+    },
+    {
+      "time": 223.265,
+      "strength": 0.752
+    },
+    {
+      "time": 223.735,
+      "strength": 0.486
+    },
+    {
+      "time": 224.185,
+      "strength": 0.789
+    },
+    {
+      "time": 224.655,
+      "strength": 0.917
+    },
+    {
+      "time": 225.125,
+      "strength": 0.691
+    },
+    {
+      "time": 225.575,
+      "strength": 0.143
+    },
+    {
+      "time": 226.035,
+      "strength": 0.369
+    },
+    {
+      "time": 226.505,
+      "strength": 0.68
+    },
+    {
+      "time": 226.955,
+      "strength": 0.725
+    },
+    {
+      "time": 227.435,
+      "strength": 0.757
+    },
+    {
+      "time": 227.885,
+      "strength": 0.939
+    },
+    {
+      "time": 228.345,
+      "strength": 0.813
+    },
+    {
+      "time": 228.805,
+      "strength": 0.587
+    },
+    {
+      "time": 229.265,
+      "strength": 0.316
+    },
+    {
+      "time": 229.725,
+      "strength": 0.355
+    },
+    {
+      "time": 230.195,
+      "strength": 0.906
+    },
+    {
+      "time": 230.645,
+      "strength": 0.767
+    },
+    {
+      "time": 231.125,
+      "strength": 0.741
+    },
+    {
+      "time": 231.575,
+      "strength": 0.771
+    },
+    {
+      "time": 232.045,
+      "strength": 0.86
+    },
+    {
+      "time": 232.505,
+      "strength": 0.745
+    },
+    {
+      "time": 232.955,
+      "strength": 0.282
+    },
+    {
+      "time": 233.415,
+      "strength": 0.393
+    },
+    {
+      "time": 233.885,
+      "strength": 0.692
+    },
+    {
+      "time": 234.345,
+      "strength": 0.6
+    },
+    {
+      "time": 234.805,
+      "strength": 0.565
+    },
+    {
+      "time": 235.265,
+      "strength": 0.615
+    },
+    {
+      "time": 235.725,
+      "strength": 0.691
+    },
+    {
+      "time": 236.185,
+      "strength": 0.798
+    },
+    {
+      "time": 236.655,
+      "strength": 0.076
+    },
+    {
+      "time": 237.125,
+      "strength": 0.522
+    },
+    {
+      "time": 237.575,
+      "strength": 0.512
+    },
+    {
+      "time": 238.035,
+      "strength": 0.827
+    },
+    {
+      "time": 238.515,
+      "strength": 0.545
+    },
+    {
+      "time": 238.955,
+      "strength": 0.677
+    },
+    {
+      "time": 239.425,
+      "strength": 0.609
+    },
+    {
+      "time": 239.885,
+      "strength": 0.547
+    },
+    {
+      "time": 240.355,
+      "strength": 0.277
+    },
+    {
+      "time": 240.815,
+      "strength": 0.687
+    },
+    {
+      "time": 241.265,
+      "strength": 0.578
+    },
+    {
+      "time": 241.725,
+      "strength": 0.798
+    },
+    {
+      "time": 242.195,
+      "strength": 0.634
+    },
+    {
+      "time": 242.645,
+      "strength": 0.611
+    },
+    {
+      "time": 243.115,
+      "strength": 0.698
+    },
+    {
+      "time": 243.575,
+      "strength": 0.606
+    },
+    {
+      "time": 244.045,
+      "strength": 0.05
+    },
+    {
+      "time": 244.505,
+      "strength": 0.585
+    },
+    {
+      "time": 244.955,
+      "strength": 0.529
+    },
+    {
+      "time": 245.425,
+      "strength": 0.887
+    },
+    {
+      "time": 245.905,
+      "strength": 0.518
+    },
+    {
+      "time": 246.345,
+      "strength": 0.71
+    },
+    {
+      "time": 246.805,
+      "strength": 0.534
+    },
+    {
+      "time": 247.275,
+      "strength": 0.861
+    },
+    {
+      "time": 247.735,
+      "strength": 0.569
+    },
+    {
+      "time": 248.205,
+      "strength": 0.625
+    },
+    {
+      "time": 248.645,
+      "strength": 0.716
+    },
+    {
+      "time": 249.115,
+      "strength": 0.873
+    },
+    {
+      "time": 249.575,
+      "strength": 0.532
+    },
+    {
+      "time": 250.035,
+      "strength": 0.503
+    },
+    {
+      "time": 250.645,
+      "strength": 0.522
+    },
+    {
+      "time": 251.105,
+      "strength": 0.812
+    },
+    {
+      "time": 251.565,
+      "strength": 0.583
+    },
+    {
+      "time": 251.895,
+      "strength": 0.683
+    },
+    {
+      "time": 252.345,
+      "strength": 0.613
+    },
+    {
+      "time": 252.805,
+      "strength": 0.782
+    },
+    {
+      "time": 253.285,
+      "strength": 0.682
+    },
+    {
+      "time": 253.725,
+      "strength": 0.648
+    },
+    {
+      "time": 254.185,
+      "strength": 0.55
+    },
+    {
+      "time": 254.655,
+      "strength": 0.621
+    },
+    {
+      "time": 255.115,
+      "strength": 0.445
+    },
+    {
+      "time": 255.575,
+      "strength": 0.59
+    },
+    {
+      "time": 256.025,
+      "strength": 0.605
+    },
+    {
+      "time": 256.495,
+      "strength": 0.696
+    },
+    {
+      "time": 256.965,
+      "strength": 0.551
+    },
+    {
+      "time": 257.415,
+      "strength": 0.701
+    },
+    {
+      "time": 257.885,
+      "strength": 0.809
+    },
+    {
+      "time": 258.345,
+      "strength": 0.569
+    },
+    {
+      "time": 258.805,
+      "strength": 0.26
+    },
+    {
+      "time": 259.265,
+      "strength": 0.625
+    },
+    {
+      "time": 259.725,
+      "strength": 0.582
+    },
+    {
+      "time": 260.195,
+      "strength": 0.873
+    },
+    {
+      "time": 260.675,
+      "strength": 0.458
+    },
+    {
+      "time": 261.115,
+      "strength": 0.662
+    },
+    {
+      "time": 261.575,
+      "strength": 0.643
+    },
+    {
+      "time": 262.035,
+      "strength": 0.549
+    },
+    {
+      "time": 262.495,
+      "strength": 0.403
+    },
+    {
+      "time": 262.965,
+      "strength": 0.625
+    },
+    {
+      "time": 263.415,
+      "strength": 0.626
+    },
+    {
+      "time": 263.885,
+      "strength": 0.824
+    },
+    {
+      "time": 264.345,
+      "strength": 0.614
+    },
+    {
+      "time": 264.795,
+      "strength": 0.567
+    },
+    {
+      "time": 265.265,
+      "strength": 0.772
+    },
+    {
+      "time": 265.725,
+      "strength": 0.69
+    },
+    {
+      "time": 266.195,
+      "strength": 0.211
+    },
+    {
+      "time": 266.665,
+      "strength": 0.692
+    },
+    {
+      "time": 267.105,
+      "strength": 0.556
+    },
+    {
+      "time": 267.575,
+      "strength": 0.911
+    },
+    {
+      "time": 268.055,
+      "strength": 0.384
+    },
+    {
+      "time": 268.495,
+      "strength": 0.715
+    },
+    {
+      "time": 268.955,
+      "strength": 0.613
+    },
+    {
+      "time": 269.415,
+      "strength": 0.643
+    },
+    {
+      "time": 269.855,
+      "strength": 0.35
+    },
+    {
+      "time": 270.355,
+      "strength": 0.673
+    },
+    {
+      "time": 270.805,
+      "strength": 0.634
+    },
+    {
+      "time": 271.265,
+      "strength": 0.76
+    },
+    {
+      "time": 271.735,
+      "strength": 0.588
+    },
+    {
+      "time": 272.185,
+      "strength": 0.668
+    },
+    {
+      "time": 272.645,
+      "strength": 0.811
+    },
+    {
+      "time": 273.115,
+      "strength": 0.755
+    },
+    {
+      "time": 273.615,
+      "strength": 0.277
+    },
+    {
+      "time": 274.045,
+      "strength": 0.601
+    },
+    {
+      "time": 274.495,
+      "strength": 0.63
+    },
+    {
+      "time": 274.955,
+      "strength": 0.64
+    },
+    {
+      "time": 275.435,
+      "strength": 0.734
+    },
+    {
+      "time": 275.875,
+      "strength": 0.653
+    },
+    {
+      "time": 276.345,
+      "strength": 0.549
+    },
+    {
+      "time": 276.805,
+      "strength": 0.956
+    },
+    {
+      "time": 277.265,
+      "strength": 0.823
+    },
+    {
+      "time": 277.735,
+      "strength": 0.612
+    },
+    {
+      "time": 278.195,
+      "strength": 0.569
+    },
+    {
+      "time": 278.645,
+      "strength": 0.693
+    },
+    {
+      "time": 279.115,
+      "strength": 0.654
+    },
+    {
+      "time": 279.575,
+      "strength": 0.515
+    },
+    {
+      "time": 280.185,
+      "strength": 0.652
+    },
+    {
+      "time": 280.645,
+      "strength": 0.835
+    },
+    {
+      "time": 281.105,
+      "strength": 0.772
+    },
+    {
+      "time": 281.435,
+      "strength": 0.693
+    },
+    {
+      "time": 281.875,
+      "strength": 0.752
+    },
+    {
+      "time": 282.345,
+      "strength": 0.712
+    },
+    {
+      "time": 282.815,
+      "strength": 0.471
+    },
+    {
+      "time": 283.265,
+      "strength": 0.698
+    },
+    {
+      "time": 283.725,
+      "strength": 0.561
+    },
+    {
+      "time": 284.185,
+      "strength": 0.65
+    },
+    {
+      "time": 284.655,
+      "strength": 0.485
+    },
+    {
+      "time": 285.115,
+      "strength": 0.571
+    },
+    {
+      "time": 285.575,
+      "strength": 0.562
+    },
+    {
+      "time": 286.035,
+      "strength": 0.827
+    },
+    {
+      "time": 286.505,
+      "strength": 0.692
+    },
+    {
+      "time": 286.955,
+      "strength": 0.934
+    },
+    {
+      "time": 287.425,
+      "strength": 0.753
+    },
+    {
+      "time": 287.885,
+      "strength": 0.69
+    },
+    {
+      "time": 288.335,
+      "strength": 0.238
+    },
+    {
+      "time": 288.805,
+      "strength": 0.642
+    },
+    {
+      "time": 289.275,
+      "strength": 0.564
+    },
+    {
+      "time": 289.725,
+      "strength": 0.668
+    },
+    {
+      "time": 290.205,
+      "strength": 0.698
+    },
+    {
+      "time": 290.655,
+      "strength": 0.659
+    },
+    {
+      "time": 291.115,
+      "strength": 0.653
+    },
+    {
+      "time": 291.575,
+      "strength": 0.536
+    },
+    {
+      "time": 292.035,
+      "strength": 0.48
+    },
+    {
+      "time": 292.505,
+      "strength": 0.739
+    },
+    {
+      "time": 292.955,
+      "strength": 0.493
+    },
+    {
+      "time": 293.425,
+      "strength": 0.892
+    },
+    {
+      "time": 293.875,
+      "strength": 0.192
+    },
+    {
+      "time": 294.335,
+      "strength": 0.417
+    },
+    {
+      "time": 294.805,
+      "strength": 0.413
+    },
+    {
+      "time": 295.265,
+      "strength": 0.498
+    },
+    {
+      "time": 295.705,
+      "strength": 0.872
+    },
+    {
+      "time": 296.145,
+      "strength": 0.9
+    }
+  ]
+}

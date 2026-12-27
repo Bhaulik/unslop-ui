@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Mobile 06 — No fake live dots</title>
+  <link rel="stylesheet" href="mobile.css" />
+  <style>
+    .wrap { height: 100%; background: #fff; }
+    .nav { padding: 6px 20px 12px; display: flex; justify-content: space-between; align-items: baseline; }
+    .nav b { font-size: 32px; font-weight: 700; letter-spacing: -0.03em; }
+    .nav span { font-size: 15px; color: #6e6e73; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 20px; border-top: 1px solid #f2f2f7; }
+    .l { display: flex; align-items: center; gap: 10px; }
+    .nm { font-size: 17px; font-weight: 550; }
+    .sb { font-size: 14px; color: #6e6e73; margin-top: 2px; }
+    .dot { width: 8px; height: 8px; border-radius: 99px; background: #34c759; flex-shrink: 0; }
+    .pill { padding: 4px 9px; border-radius: 999px; background: #dcfce7; color: #15803d; font-size: 12px; font-weight: 700; }
+    .join-g { background: #34c759; color: #fff; border: 0; border-radius: 8px; padding: 7px 12px; font: inherit; font-size: 14px; font-weight: 600; }
+    .live-sb { color: #248a3d; }
+    .join-k { background: #0071e3; color: #fff; border: 0; border-radius: 8px; padding: 7px 12px; font: inherit; font-size: 14px; font-weight: 600; }
+    .tm { font-size: 15px; color: #6e6e73; white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <div class="pane before">
+      <div class="wrap">
+        <div class="status"><span>9:41</span><span>LTE</span></div>
+        <div class="nav"><b>Calls</b><span>Switchboard</span></div>
+        <div class="row"><div class="l"><i class="dot"></i><div><div class="nm">Design critique</div><div class="sb">Started 4m ago</div></div></div><button class="join-g">Join</button></div>
+        <div class="row"><div class="l"><i class="dot"></i><div><div class="nm">Q2 budget planning</div><div class="sb">Tomorrow at 9:00 AM</div></div></div><span class="pill">LIVE</span></div>
+        <div class="row"><div class="l"><i class="dot"></i><div><div class="nm">Frontend hiring sync</div><div class="sb">Mon at 2:30 PM</div></div></div><span class="pill">ACTIVE</span></div>
+        <div class="row"><div class="l"><i class="dot"></i><div><div class="nm">Customer interview</div><div class="sb">Tue at 11:00 AM</div></div></div><span class="pill">ONLINE</span></div>
+        <div class="row"><div class="l"><i class="dot"></i><div><div class="nm">Release readiness</div><div class="sb">Wed at 4:00 PM</div></div></div><span class="pill">READY</span></div>
+        <div class="home"></div>
+      </div>
+    </div>
+    <div class="pane after">
+      <div class="wrap">
+        <div class="status"><span>9:41</span><span>LTE</span></div>
+        <div class="nav"><b>Calls</b><span>Switchboard</span></div>
+        <div class="row"><div class="l"><i class="dot"></i><div><div class="nm">Design critique</div><div class="sb live-sb">In progress, 4 min</div></div></div><button class="join-k">Join call</button></div>
+        <div class="row"><div><div class="nm">Q2 budget planning</div><div class="sb">6 people, Room B</div></div><span class="tm">Tomorrow, 9 AM</span></div>
+        <div class="row"><div><div class="nm">Frontend hiring sync</div><div class="sb">Maya, Owen, Priya</div></div><span class="tm">Mon, 2:30 PM</span></div>
+        <div class="row"><div><div class="nm">Customer interview</div><div class="sb">Harbor Labs</div></div><span class="tm">Tue, 11:00 AM</span></div>
+        <div class="row"><div><div class="nm">Release readiness</div><div class="sb">Engineering</div></div><span class="tm">Wed, 4:00 PM</span></div>
+        <div class="home"></div>
+      </div>
+    </div>
+  </div>
+  <script>document.body.dataset.state = new URLSearchParams(location.search).get("state") || "before";</script>
+</body>
+</html>

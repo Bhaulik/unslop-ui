@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Mobile 02 — No glows or gradients</title>
+  <link rel="stylesheet" href="mobile.css" />
+  <style>
+    .m-before {
+      height: 100%; color: #f8fafc;
+      background: radial-gradient(circle at 20% 15%, rgba(139,92,246,0.45), transparent 50%),
+                  radial-gradient(circle at 85% 85%, rgba(236,72,153,0.4), transparent 50%), #0a0915;
+    }
+    .m-before .status { color: #fff; }
+    .m-before { display: flex; flex-direction: column; }
+    .m-before .body { padding: 8px 20px 36px; flex: 1; display: flex; flex-direction: column; }
+    .m-before .nav { display: flex; justify-content: space-between; font-size: 15px; color: #a5b4fc; margin-bottom: 22px; }
+    .m-before .nav b { color: #fff; }
+    .m-before h1 { margin: 0 0 18px; font-size: 32px; font-weight: 800; letter-spacing: -0.03em; background: linear-gradient(90deg, #c084fc, #f472b6); -webkit-background-clip: text; color: transparent; }
+    .m-before .pbox { border-radius: 18px; padding: 22px; background: linear-gradient(135deg, #6366f1, #ec4899); box-shadow: 0 0 42px rgba(236,72,153,0.5); margin-bottom: 22px; }
+    .m-before .pbox b { display: block; font-size: 52px; letter-spacing: -0.04em; line-height: 1; color: #fff; }
+    .m-before .pbox span { font-size: 14px; color: rgba(255,255,255,0.8); }
+    .m-before .row { display: flex; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid rgba(168,85,247,0.25); font-size: 16px; }
+    .m-before .cta { width: 100%; margin-top: 28px; height: 50px; border: 0; border-radius: 14px; background: linear-gradient(90deg, #6366f1, #ec4899); color: #fff; font: inherit; font-size: 16px; font-weight: 700; box-shadow: 0 0 28px rgba(236,72,153,0.55); }
+
+    .m-after { height: 100%; background: #111113; color: #f5f5f7; }
+    .m-after .status { color: #f5f5f7; }
+    .m-after { display: flex; flex-direction: column; }
+    .m-after .body { padding: 8px 20px 36px; flex: 1; display: flex; flex-direction: column; }
+    .m-after .nav { display: flex; justify-content: space-between; font-size: 15px; color: #8e8e93; margin-bottom: 20px; }
+    .m-after .nav b { color: #f5f5f7; font-weight: 600; }
+    .m-after h1 { margin: 0 0 18px; font-size: 32px; font-weight: 700; letter-spacing: -0.03em; }
+    .m-after .price { margin-bottom: 8px; }
+    .m-after .amt { font-size: 48px; font-weight: 650; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+    .m-after .amt span { font-size: 17px; font-weight: 450; color: #8e8e93; margin-left: 4px; }
+    .m-after .cap { font-size: 15px; color: #8e8e93; margin: 6px 0 22px; }
+    .m-after .row { display: flex; justify-content: space-between; padding: 16px 0; border-top: 1px solid #2c2c2e; font-size: 17px; }
+    .m-after .row span:last-child { color: #8e8e93; font-variant-numeric: tabular-nums; }
+    .m-after .cta { width: 100%; margin-top: 28px; height: 50px; border: 0; border-radius: 12px; background: #f5f5f7; color: #111113; font: inherit; font-size: 17px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <div class="pane before m-before">
+      <div class="status"><span>9:41</span><span>LTE</span></div>
+      <div class="body">
+        <div class="nav"><b>Keystone</b><span>Plans</span></div>
+        <h1>Studio plan</h1>
+        <div class="pbox"><span>For teams of up to 10</span><b>$29</b><span>per month</span></div>
+        <div class="row"><span>Snapshots</span><span>Every hour</span></div>
+        <div class="row"><span>Storage</span><span>2 TB</span></div>
+        <div class="row"><span>Retention</span><span>1 year</span></div>
+        <div class="row tall"><span>Team members</span><span>Up to 10</span></div>
+        <div class="row"><span>Support</span><span>Priority email</span></div>
+        <div class="row tall"><span>Audit log</span><span>90 days</span></div>
+        <div class="row tall"><span>API access</span><span>Included</span></div>
+        <button class="cta">Upgrade to Studio</button>
+      </div>
+      <div class="home light"></div>
+    </div>
+    <div class="pane after m-after">
+      <div class="status"><span>9:41</span><span>LTE</span></div>
+      <div class="body">
+        <div class="nav"><b>Keystone</b><span>Plans</span></div>
+        <h1>Studio</h1>
+        <div class="price"><div class="amt">$29<span>/ month</span></div><div class="cap">Up to 10 team members</div></div>
+        <div class="row"><span>Snapshots</span><span>Every hour</span></div>
+        <div class="row"><span>Storage</span><span>2 TB</span></div>
+        <div class="row"><span>Retention</span><span>1 year</span></div>
+        <div class="row tall"><span>Team members</span><span>Up to 10</span></div>
+        <div class="row"><span>Support</span><span>Priority email</span></div>
+        <div class="row tall"><span>Audit log</span><span>90 days</span></div>
+        <div class="row tall"><span>API access</span><span>Included</span></div>
+        <button class="cta">Upgrade to Studio</button>
+      </div>
+      <div class="home light"></div>
+    </div>
+  </div>
+  <script>document.body.dataset.state = new URLSearchParams(location.search).get("state") || "before";</script>
+</body>
+</html>

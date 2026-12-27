@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Ledgerly — Emoji are not icons</title>
+  <link rel="stylesheet" href="runtime.css" />
+  <style>
+    .app { height: 100%; display: grid; grid-template-columns: 220px 1fr; font-family: var(--font-ui); background: #fff; }
+    .side { background: #f7f8fa; border-right: 1px solid #e5e7eb; padding: 20px 14px; display: flex; flex-direction: column; gap: 3px; }
+    .brand { font-size: 14.5px; font-weight: 650; letter-spacing: -0.02em; color: #111318; padding: 4px 10px 18px; }
+    .snav { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 7px; font-size: 13px; color: #4b5563; }
+    .snav.on { background: #e9ecf1; color: #111318; font-weight: 550; }
+    .main { padding: 28px 36px; display: flex; flex-direction: column; }
+    .head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 20px; }
+    h1 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; color: #111318; }
+    .sub { font-size: 13px; color: #6b7280; }
+    .list { border: 1px solid #e5e7eb; border-radius: 10px; overflow: hidden; flex: 1; display: flex; flex-direction: column; }
+    .row { flex: 1; display: grid; grid-template-columns: 36px 1fr auto; gap: 14px; align-items: center; padding: 0 20px; border-bottom: 1px solid #f0f1f4; }
+    .row:last-child { border-bottom: 0; }
+    .name { font-size: 14px; font-weight: 550; color: #111318; }
+    .desc { font-size: 12.5px; color: #6b7280; margin-top: 2px; }
+    .val { font-family: var(--font-mono); font-size: 13.5px; font-variant-numeric: tabular-nums; color: #111318; text-align: right; }
+    .val-sub { font-family: var(--font-ui); font-size: 12px; color: #6b7280; margin-top: 2px; text-align: right; }
+
+    /* BEFORE: Emoji icons everywhere with inconsistent weight, scale, and cartoon colors */
+    .before .em { font-size: 17px; width: 22px; text-align: center; }
+    .before .row-em { width: 36px; height: 36px; border-radius: 9px; background: #f3f4f6; display: grid; place-items: center; font-size: 19px; }
+
+    /* AFTER: Cohesive 1.5px stroke SVG icon set at identical 18px optical weight */
+    .after .ico { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+    .after .box { width: 36px; height: 36px; border-radius: 8px; background: #f7f8fa; border: 1px solid #e6e8ec; display: grid; place-items: center; color: #1f2937; }
+    .after .box svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <section class="pane before">
+      <div class="app before">
+        <aside class="side">
+          <div class="brand">Ledgerly</div>
+          <div class="snav on"><span class="em">🏠</span>Overview</div>
+          <div class="snav"><span class="em">💰</span>Budget</div>
+          <div class="snav"><span class="em">🚀</span>Savings goals</div>
+          <div class="snav"><span class="em">🔥</span>Bills</div>
+          <div class="snav"><span class="em">📈</span>Reports</div>
+          <div class="snav"><span class="em">🎉</span>Shared</div>
+          <div class="snav"><span class="em">⚙️</span>Settings</div>
+        </aside>
+        <main class="main">
+          <div class="head"><h1>Accounts & planning</h1><span class="sub">December 2026</span></div>
+          <div class="list">
+            <div class="row"><div class="row-em">💰</div><div><div class="name">Monthly budget</div><div class="desc">Groceries, dining, and transit</div></div><div><div class="val">$1,240.00</div><div class="val-sub">remaining</div></div></div>
+            <div class="row"><div class="row-em">🚀</div><div><div class="name">Savings goals</div><div class="desc">Emergency fund, home repair, travel</div></div><div><div class="val">$14,800.00</div><div class="val-sub">3 active goals</div></div></div>
+            <div class="row"><div class="row-em">🔥</div><div><div class="name">Recurring bills</div><div class="desc">Rent, fiber internet, electric</div></div><div><div class="val">2 due</div><div class="val-sub">this week</div></div></div>
+            <div class="row"><div class="row-em">📈</div><div><div class="name">Cash flow report</div><div class="desc">Income vs spending breakdown</div></div><div><div class="val">+$2,190.00</div><div class="val-sub">net December</div></div></div>
+            <div class="row"><div class="row-em">🎉</div><div><div class="name">Shared household</div><div class="desc">Joint checking and split expenses</div></div><div><div class="val">2 members</div><div class="val-sub">Priya and Tom</div></div></div>
+            <div class="row"><div class="row-em">⚙️</div><div><div class="name">Account preferences</div><div class="desc">Connected banks and export rules</div></div><div><div class="val">3 banks</div><div class="val-sub">synced</div></div></div>
+          </div>
+        </main>
+      </div>
+    </section>
+
+    <section class="pane after">
+      <div class="app after">
+        <aside class="side">
+          <div class="brand">Ledgerly</div>
+          <div class="snav on"><svg class="ico" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Overview</div>
+          <div class="snav"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg>Budget</div>
+          <div class="snav"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>Savings goals</div>
+          <div class="snav"><svg class="ico" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Bills</div>
+          <div class="snav"><svg class="ico" viewBox="0 0 24 24"><path d="M5 19V11M12 19V5M19 19v-7"/></svg>Reports</div>
+          <div class="snav"><svg class="ico" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19c1-3 3-4.5 6-4.5s5 1.5 6 4.5"/></svg>Shared</div>
+          <div class="snav"><svg class="ico" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/><circle cx="9" cy="8" r="2" fill="#f7f8fa"/><circle cx="15" cy="16" r="2" fill="#f7f8fa"/></svg>Settings</div>
+        </aside>
+        <main class="main">
+          <div class="head"><h1>Accounts & planning</h1><span class="sub">December 2026</span></div>
+          <div class="list">
+            <div class="row"><div class="box"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg></div><div><div class="name">Monthly budget</div><div class="desc">Groceries, dining, and transit</div></div><div><div class="val">$1,240.00</div><div class="val-sub">remaining</div></div></div>
+            <div class="row"><div class="box"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div><div><div class="name">Savings goals</div><div class="desc">Emergency fund, home repair, travel</div></div><div><div class="val">$14,800.00</div><div class="val-sub">3 active goals</div></div></div>
+            <div class="row"><div class="box"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></div><div><div class="name">Recurring bills</div><div class="desc">Rent, fiber internet, electric</div></div><div><div class="val">2 due</div><div class="val-sub">this week</div></div></div>
+            <div class="row"><div class="box"><svg viewBox="0 0 24 24"><path d="M5 19V11M12 19V5M19 19v-7"/></svg></div><div><div class="name">Cash flow report</div><div class="desc">Income vs spending breakdown</div></div><div><div class="val">+$2,190.00</div><div class="val-sub">net December</div></div></div>
+            <div class="row"><div class="box"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19c1-3 3-4.5 6-4.5s5 1.5 6 4.5"/></svg></div><div><div class="name">Shared household</div><div class="desc">Joint checking and split expenses</div></div><div><div class="val">2 members</div><div class="val-sub">Priya and Tom</div></div></div>
+            <div class="row"><div class="box"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/><circle cx="9" cy="8" r="2" fill="#f7f8fa"/><circle cx="15" cy="16" r="2" fill="#f7f8fa"/></svg></div><div><div class="name">Account preferences</div><div class="desc">Connected banks and export rules</div></div><div><div class="val">3 banks</div><div class="val-sub">synced</div></div></div>
+          </div>
+        </main>
+      </div>
+    </section>
+
+    <div class="wipe"></div>
+    <div class="caption">Before</div>
+  </div>
+  <script src="runtime.js"></script>
+</body>
+</html>

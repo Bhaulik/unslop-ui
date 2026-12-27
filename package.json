@@ -1,0 +1,15 @@
+{
+  "name": "unslop-ui",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A personal skill for cleaning AI-generated UI, with before/after teaching screens.",
+  "scripts": {
+    "gallery": "python3 -m http.server 4173",
+    "scan": "python3 skills/unslop-ui/scripts/scan.py",
+    "gifs": "node scripts/capture-gifs.mjs",
+    "install-skill": "bash ./install.sh"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.0"
+  }
+}

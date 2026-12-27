@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Atelier Goods — Fix your scrollbar</title>
+  <link rel="stylesheet" href="runtime.css" />
+  <style>
+    .app { height: 100%; display: grid; grid-template-columns: 310px 1fr; font-family: var(--font-ui); background: #f5f6f8; }
+    .left { background: #13151a; color: #f3f4f6; padding: 30px 26px; display: flex; flex-direction: column; }
+    .brand { font-size: 14px; font-weight: 600; letter-spacing: -0.02em; color: #fff; margin-bottom: 28px; }
+    .stat-lbl { font-size: 12px; color: #8b91a0; }
+    .stat-val { font-size: 32px; font-weight: 600; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; margin: 4px 0 22px; }
+    .kv { display: flex; justify-content: space-between; padding: 11px 0; border-top: 1px solid rgba(255,255,255,0.08); font-size: 13px; }
+    .kv span:first-child { color: #8b91a0; }
+    .kv span:last-child { font-family: var(--font-mono); color: #e5e7eb; }
+    .note { margin-top: auto; font-size: 12px; color: #6b7280; line-height: 1.45; }
+
+    .right { padding: 28px 30px; display: flex; flex-direction: column; }
+    .panel { flex: 1; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 4px 16px rgba(15,23,42,0.04); }
+    .phead { padding: 18px 22px; border-bottom: 1px solid #eef0f3; display: flex; justify-content: space-between; align-items: center; }
+    .phead h1 { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -0.02em; color: #111318; }
+    .phead span { font-size: 12.5px; color: #6b7280; }
+
+    .scroll-area { flex: 1; position: relative; display: flex; overflow: hidden; }
+    .rows { flex: 1; display: flex; flex-direction: column; }
+    .row { flex: 1; display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 0 22px; border-bottom: 1px solid #f1f3f5; }
+    .row:last-child { border-bottom: 0; }
+    .item { font-size: 14px; font-weight: 500; color: #111318; }
+    .cat { font-size: 12px; color: #6b7280; margin-top: 2px; }
+    .price { font-family: var(--font-mono); font-size: 13.5px; font-variant-numeric: tabular-nums; color: #111318; }
+
+    /* BEFORE: Thick 17px clunky default OS scrollbar trough cutting into the layout */
+    .before .os-track {
+      width: 17px; background: #ececec; border-left: 1px solid #d4d4d4;
+      display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 2px 0;
+    }
+    .before .os-arrow { width: 13px; height: 13px; display: grid; place-items: center; font-size: 8px; color: #555; }
+    .before .os-thumb { width: 11px; height: 132px; background: #a3a3a3; border-radius: 1px; margin-bottom: auto; margin-top: 6px; }
+    .before .row { padding-right: 12px; }
+
+    /* AFTER: Quiet 4px translucent overlay thumb with zero track stealing layout */
+    .after .overlay-thumb {
+      position: absolute; right: 5px; top: 12px; width: 4px; height: 118px;
+      border-radius: 999px; background: rgba(17, 24, 39, 0.22);
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <section class="pane before">
+      <div class="app before">
+        <aside class="left">
+          <div class="brand">Atelier Goods</div>
+          <div class="stat-lbl">December orders</div>
+          <div class="stat-val">$3,412</div>
+          <div class="kv"><span>Items sold</span><span>18</span></div>
+          <div class="kv"><span>Ready to ship</span><span>6</span></div>
+          <div class="kv"><span>Avg order</span><span>$189</span></div>
+          <div class="note">Scrollable inner panels should never carve a thick grey trough out of your layout.</div>
+        </aside>
+        <main class="right">
+          <div class="panel">
+            <div class="phead"><h1>Recent orders</h1><span>18 orders</span></div>
+            <div class="scroll-area">
+              <div class="rows">
+                <div class="row"><div><div class="item">Walnut writing desk</div><div class="cat">Order #4081 · Portland</div></div><span class="price">$640.00</span></div>
+                <div class="row"><div><div class="item">Brass reading lamp</div><div class="cat">Order #4080 · Seattle</div></div><span class="price">$185.00</span></div>
+                <div class="row"><div><div class="item">Hand-tufted wool rug</div><div class="cat">Order #4079 · Denver</div></div><span class="price">$420.00</span></div>
+                <div class="row"><div><div class="item">White oak side table</div><div class="cat">Order #4078 · Austin</div></div><span class="price">$290.00</span></div>
+                <div class="row"><div><div class="item">Washed linen curtains</div><div class="cat">Order #4077 · Boston</div></div><span class="price">$148.00</span></div>
+                <div class="row"><div><div class="item">Floating oak shelf</div><div class="cat">Order #4076 · Chicago</div></div><span class="price">$220.00</span></div>
+                <div class="row"><div><div class="item">Stoneware pitcher</div><div class="cat">Order #4075 · Brooklyn</div></div><span class="price">$84.00</span></div>
+                <div class="row"><div><div class="item">Cedar coat rack</div><div class="cat">Order #4074 · Tacoma</div></div><span class="price">$135.00</span></div>
+              </div>
+              <div class="os-track">
+                <div class="os-arrow">▲</div>
+                <div class="os-thumb"></div>
+                <div class="os-arrow">▼</div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </section>
+
+    <section class="pane after">
+      <div class="app after">
+        <aside class="left">
+          <div class="brand">Atelier Goods</div>
+          <div class="stat-lbl">December orders</div>
+          <div class="stat-val">$3,412</div>
+          <div class="kv"><span>Items sold</span><span>18</span></div>
+          <div class="kv"><span>Ready to ship</span><span>6</span></div>
+          <div class="kv"><span>Avg order</span><span>$189</span></div>
+          <div class="note">Thin overlay scrollbars keep alignment intact while still signaling scroll depth.</div>
+        </aside>
+        <main class="right">
+          <div class="panel">
+            <div class="phead"><h1>Recent orders</h1><span>18 orders</span></div>
+            <div class="scroll-area">
+              <div class="rows">
+                <div class="row"><div><div class="item">Walnut writing desk</div><div class="cat">Order #4081 · Portland</div></div><span class="price">$640.00</span></div>
+                <div class="row"><div><div class="item">Brass reading lamp</div><div class="cat">Order #4080 · Seattle</div></div><span class="price">$185.00</span></div>
+                <div class="row"><div><div class="item">Hand-tufted wool rug</div><div class="cat">Order #4079 · Denver</div></div><span class="price">$420.00</span></div>
+                <div class="row"><div><div class="item">White oak side table</div><div class="cat">Order #4078 · Austin</div></div><span class="price">$290.00</span></div>
+                <div class="row"><div><div class="item">Washed linen curtains</div><div class="cat">Order #4077 · Boston</div></div><span class="price">$148.00</span></div>
+                <div class="row"><div><div class="item">Floating oak shelf</div><div class="cat">Order #4076 · Chicago</div></div><span class="price">$220.00</span></div>
+                <div class="row"><div><div class="item">Stoneware pitcher</div><div class="cat">Order #4075 · Brooklyn</div></div><span class="price">$84.00</span></div>
+                <div class="row"><div><div class="item">Cedar coat rack</div><div class="cat">Order #4074 · Tacoma</div></div><span class="price">$135.00</span></div>
+              </div>
+              <div class="overlay-thumb"></div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </section>
+
+    <div class="wipe"></div>
+    <div class="caption">Before</div>
+  </div>
+  <script src="runtime.js"></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Relay — Make the full row clickable</title>
+  <link rel="stylesheet" href="runtime.css" />
+  <style>
+    .app { height: 100%; display: grid; grid-template-columns: 206px 1fr; font-family: var(--font-ui); }
+    .side { background: #f7f8fa; border-right: 1px solid #e5e7eb; padding: 20px 14px; display: flex; flex-direction: column; gap: 3px; }
+    .brand { font-size: 14px; font-weight: 650; letter-spacing: -0.02em; padding: 4px 10px 16px; color: #111318; }
+    .nav { display: flex; justify-content: space-between; align-items: center; padding: 7px 10px; border-radius: 7px; font-size: 13px; color: #4b5563; }
+    .nav.on { background: #e9ecf1; color: #111318; font-weight: 550; }
+    .cnt { font-family: var(--font-mono); font-size: 11.5px; color: #6b7280; }
+
+    .main { background: #fff; display: flex; flex-direction: column; position: relative; }
+    .head { height: 58px; padding: 0 28px; border-bottom: 1px solid #eef0f3; display: flex; align-items: center; justify-content: space-between; }
+    h1 { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -0.02em; color: #111318; }
+    .meta-ct { font-size: 12.5px; color: #6b7280; }
+
+    /* BEFORE: Dead unclickable rows with tiny blue "View" link on the far right */
+    .before .list { padding: 14px 24px; display: flex; flex-direction: column; gap: 8px; }
+    .before .row {
+      border: 1px solid #e5e7eb; border-radius: 9px; padding: 13px 16px;
+      display: flex; align-items: center; justify-content: space-between; background: #fff;
+    }
+    .before .title { font-size: 13.5px; font-weight: 600; color: #111827; }
+    .before .sub { font-size: 12px; color: #6b7280; margin-top: 3px; }
+    .before .view { font-size: 12.5px; color: #2563eb; text-decoration: underline; font-weight: 500; padding: 2px 4px; border: 1px dashed #93c5fd; border-radius: 4px; }
+    .before .cursor { position: absolute; left: 320px; top: 176px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2)); }
+    .before .tip {
+      position: absolute; left: 342px; top: 174px; background: #18181b; color: #fff; font-size: 11px;
+      padding: 4px 8px; border-radius: 5px;
+    }
+
+    /* AFTER: Entire row is an interactive target with hover wash, pointer cursor, quiet secondary control */
+    .after .list { flex: 1; display: flex; flex-direction: column; }
+    .after .row {
+      padding: 0 28px; height: 76px; border-bottom: 1px solid #f0f1f4;
+      display: grid; grid-template-columns: 34px 1fr auto auto auto; align-items: center; gap: 14px;
+      position: relative;
+    }
+    .after .row.hovered { background: #f3f5f8; }
+    .after .row.hovered::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: #111318; }
+    .after .av { width: 32px; height: 32px; border-radius: 999px; background: #eceef2; color: #374151; font-size: 11.5px; font-weight: 600; display: grid; place-items: center; }
+    .after .row.hovered .av { background: #111318; color: #fff; }
+    .after .title { font-size: 14px; font-weight: 550; color: #111318; letter-spacing: -0.01em; }
+    .after .sub { font-size: 12.5px; color: #6b7280; margin-top: 2px; }
+    .after .assign {
+      padding: 5px 10px; border-radius: 6px; border: 1px solid #dcdfe6; background: #fff;
+      font-size: 12px; font-weight: 500; color: #374151;
+    }
+    .after .time { font-family: var(--font-mono); font-size: 12px; color: #9ca3af; width: 34px; text-align: right; }
+    .after .chev { color: #9ca3af; font-size: 16px; }
+    .after .row.hovered .chev { color: #111318; }
+    .after .cursor { position: absolute; left: 320px; top: 176px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.22)); }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <section class="pane before">
+      <div class="app before">
+        <aside class="side">
+          <div class="brand">Relay Support</div>
+          <div class="nav on"><span>Inbox</span><span class="cnt">7</span></div>
+          <div class="nav"><span>Assigned to me</span><span class="cnt">3</span></div>
+          <div class="nav"><span>Unassigned</span><span class="cnt">4</span></div>
+          <div class="nav"><span>Resolved</span><span class="cnt">48</span></div>
+        </aside>
+        <main class="main">
+          <header class="head"><h1>Inbox</h1><span class="meta-ct">7 open conversations</span></header>
+          <div class="list">
+            <div class="row"><div><div class="title">Cannot export March invoices</div><div class="sub">Maya Chen · Billing · 8m ago</div></div><span class="view">View</span></div>
+            <div class="row"><div><div class="title">SSO login loops on Safari</div><div class="sub">Owen Park · Access · 14m ago</div></div><span class="view">View</span></div>
+            <div class="row"><div><div class="title">Need a copy of the lease PDF</div><div class="sub">Priya Shah · Files · 31m ago</div></div><span class="view">View</span></div>
+            <div class="row"><div><div class="title">Webhook retries stopped firing</div><div class="sub">Luis Romero · API · 1h ago</div></div><span class="view">View</span></div>
+            <div class="row"><div><div class="title">Seat count looks wrong after upgrade</div><div class="sub">Hannah Cole · Billing · 2h ago</div></div><span class="view">View</span></div>
+            <div class="row"><div><div class="title">CSV upload fails on UTF-8 BOM</div><div class="sub">Daniel Brooks · Import · 3h ago</div></div><span class="view">View</span></div>
+          </div>
+          <svg class="cursor" width="18" height="22" viewBox="0 0 18 22"><path d="M1 1v16.5l4.2-4 3 6.5 2.4-1.1-3-6.4h5.9L1 1z" fill="#111" stroke="#fff" stroke-width="1.5"/></svg>
+          <div class="tip">Not clickable here</div>
+        </main>
+      </div>
+    </section>
+
+    <section class="pane after">
+      <div class="app after">
+        <aside class="side">
+          <div class="brand">Relay Support</div>
+          <div class="nav on"><span>Inbox</span><span class="cnt">7</span></div>
+          <div class="nav"><span>Assigned to me</span><span class="cnt">3</span></div>
+          <div class="nav"><span>Unassigned</span><span class="cnt">4</span></div>
+          <div class="nav"><span>Resolved</span><span class="cnt">48</span></div>
+        </aside>
+        <main class="main">
+          <header class="head"><h1>Inbox</h1><span class="meta-ct">7 open conversations</span></header>
+          <div class="list">
+            <div class="row"><div class="av">MC</div><div><div class="title">Cannot export March invoices</div><div class="sub">Maya Chen · Billing</div></div><span></span><span class="time">8m</span><span class="chev">›</span></div>
+            <div class="row hovered"><div class="av">OP</div><div><div class="title">SSO login loops on Safari</div><div class="sub">Owen Park · Access</div></div><span class="assign">Assign</span><span class="time">14m</span><span class="chev">›</span></div>
+            <div class="row"><div class="av">PS</div><div><div class="title">Need a copy of the lease PDF</div><div class="sub">Priya Shah · Files</div></div><span></span><span class="time">31m</span><span class="chev">›</span></div>
+            <div class="row"><div class="av">LR</div><div><div class="title">Webhook retries stopped firing</div><div class="sub">Luis Romero · API</div></div><span></span><span class="time">1h</span><span class="chev">›</span></div>
+            <div class="row"><div class="av">HC</div><div><div class="title">Seat count looks wrong after upgrade</div><div class="sub">Hannah Cole · Billing</div></div><span></span><span class="time">2h</span><span class="chev">›</span></div>
+            <div class="row"><div class="av">DB</div><div><div class="title">CSV upload fails on UTF-8 BOM</div><div class="sub">Daniel Brooks · Import</div></div><span></span><span class="time">3h</span><span class="chev">›</span></div>
+            <div class="row"><div class="av">NK</div><div><div class="title">Domain verification stuck pending</div><div class="sub">Nadia Kim · DNS</div></div><span></span><span class="time">4h</span><span class="chev">›</span></div>
+          </div>
+          <svg class="cursor" width="22" height="24" viewBox="0 0 24 24"><path d="M10.5 3.5a1.5 1.5 0 0 1 3 0V10h1a1.5 1.5 0 0 1 1.5 1.5V12h1a1.5 1.5 0 0 1 1.5 1.5v3.2c0 3.2-2.6 5.8-5.8 5.8H11c-2.1 0-4-1.1-5-3l-2.3-4.2a1.4 1.4 0 0 1 2.4-1.4L8.5 16V3.5a1.5 1.5 0 0 1 2 0z" fill="#fff" stroke="#111318" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </main>
+      </div>
+    </section>
+
+    <div class="wipe"></div>
+    <div class="caption">Before</div>
+  </div>
+  <script src="runtime.js"></script>
+</body>
+</html>

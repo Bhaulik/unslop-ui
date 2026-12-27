@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Inter";
+        src: url("assets/fonts/Inter-400.woff2") format("woff2");
+        font-weight: 400;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Inter";
+        src: url("assets/fonts/Inter-700.woff2") format("woff2");
+        font-weight: 700;
+        font-display: block;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #0c0c0e;
+        -webkit-font-smoothing: antialiased;
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #0c0c0e;
+      }
+      .scene-slot {
+        position: absolute;
+        inset: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="55.3667"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div id="slot-intro" class="scene-slot clip" data-composition-id="intro" data-composition-src="compositions/intro.html" data-start="0" data-duration="3.7" data-track-index="0" data-width="1080" data-height="1920"></div>
+
+      <div id="slot-rule-01" class="scene-slot clip" data-composition-id="rule-01" data-composition-src="compositions/rule-01.html" data-start="3.7" data-duration="4.6" data-track-index="0" data-width="1080" data-height="1920"></div>
+      <div id="slot-rule-02" class="scene-slot clip" data-composition-id="rule-02" data-composition-src="compositions/rule-02.html" data-start="8.3" data-duration="4.6333" data-track-index="0" data-width="1080" data-height="1920"></div>
+      <div id="slot-rule-03" class="scene-slot clip" data-composition-id="rule-03" data-composition-src="compositions/rule-03.html" data-start="12.9333" data-duration="4.6" data-track-index="0" data-width="1080" data-height="1920"></div>
+      <div id="slot-rule-04" class="scene-slot clip" data-composition-id="rule-04" data-composition-src="compositions/rule-04.html" data-start="17.5333" data-duration="4.6333" data-track-index="0" data-width="1080" data-height="1920"></div>
+      <div id="slot-rule-05" class="scene-slot clip" data-composition-id="rule-05" data-composition-src="compositions/rule-05.html" data-start="22.1667" data-duration="4.6" data-track-index="0" data-width="1080" data-height="1920"></div>
+      <div id="slot-rule-06" class="scene-slot clip" data-composition-id="rule-06" data-composition-src="compositions/rule-06.html" data-start="26.7667" data-duration="4.6" data-track-index="0" data-width="1080" data-height="1920"></div>
+      <div id="slot-rule-07" class="scene-slot clip" data-composition-id="rule-07" data-composition-src="compositions/rule-07.html" data-start="31.3667" data-duration="4.6333" data-track-index="0" data-width="1080" data-height="1920"></div>
+      <div id="slot-rule-08" class="scene-slot clip" data-composition-id="rule-08" data-composition-src="compositions/rule-08.html" data-start="36" data-duration="4.6" data-track-index="0" data-width="1080" data-height="1920"></div>
+      <div id="slot-rule-09" class="scene-slot clip" data-composition-id="rule-09" data-composition-src="compositions/rule-09.html" data-start="40.6" data-duration="4.6333" data-track-index="0" data-width="1080" data-height="1920"></div>
+      <div id="slot-rule-10" class="scene-slot clip" data-composition-id="rule-10" data-composition-src="compositions/rule-10.html" data-start="45.2333" data-duration="4.6" data-track-index="0" data-width="1080" data-height="1920"></div>
+
+      <div id="slot-outro" class="scene-slot clip" data-composition-id="outro" data-composition-src="compositions/outro.html" data-start="49.8333" data-duration="5.5333" data-track-index="0" data-width="1080" data-height="1920"></div>
+
+      <!-- 130 BPM. Media start is trimmed so beats fall one frame after each cut. -->
+      <audio
+        id="bgm"
+        src="assets/audio/airport-lounge.mp3"
+        data-start="0"
+        data-duration="55.3667"
+        data-media-start="0.46"
+        data-track-index="1"
+        data-volume="0.9"
+        data-fade-out="2.4"
+        data-timeline-role="music"
+        data-fx-chain="{&quot;version&quot;:1,&quot;nodes&quot;:[{&quot;type&quot;:&quot;limiter&quot;,&quot;id&quot;:&quot;n1&quot;,&quot;params&quot;:{&quot;limit&quot;:-3}}]}"
+      ></audio>
+
+      <audio id="sfx-intro" src="assets/audio/whoosh.mp3" data-start="1.826" data-duration="0.45" data-media-start="0.04" data-playback-rate="1" data-track-index="2" data-volume="0.6"></audio>
+      <audio id="sfx-rule-01" src="assets/audio/whoosh.mp3" data-start="5.526" data-duration="0.45" data-media-start="0.04" data-playback-rate="0.88" data-track-index="2" data-volume="0.6"></audio>
+      <audio id="sfx-rule-02" src="assets/audio/whoosh.mp3" data-start="10.126" data-duration="0.45" data-media-start="0.04" data-playback-rate="1.14" data-track-index="2" data-volume="0.6"></audio>
+      <audio id="sfx-rule-03" src="assets/audio/whoosh.mp3" data-start="14.7593" data-duration="0.45" data-media-start="0.04" data-playback-rate="1" data-track-index="2" data-volume="0.6"></audio>
+      <audio id="sfx-rule-04" src="assets/audio/whoosh.mp3" data-start="19.3593" data-duration="0.45" data-media-start="0.04" data-playback-rate="0.88" data-track-index="2" data-volume="0.6"></audio>
+      <audio id="sfx-rule-05" src="assets/audio/whoosh.mp3" data-start="23.9927" data-duration="0.45" data-media-start="0.04" data-playback-rate="1.14" data-track-index="2" data-volume="0.6"></audio>
+      <audio id="sfx-rule-06" src="assets/audio/whoosh.mp3" data-start="28.5927" data-duration="0.45" data-media-start="0.04" data-playback-rate="1" data-track-index="2" data-volume="0.6"></audio>
+      <audio id="sfx-rule-07" src="assets/audio/whoosh.mp3" data-start="33.1927" data-duration="0.45" data-media-start="0.04" data-playback-rate="0.88" data-track-index="2" data-volume="0.6"></audio>
+      <audio id="sfx-rule-08" src="assets/audio/whoosh.mp3" data-start="37.826" data-duration="0.45" data-media-start="0.04" data-playback-rate="1.14" data-track-index="2" data-volume="0.6"></audio>
+      <audio id="sfx-rule-09" src="assets/audio/whoosh.mp3" data-start="42.426" data-duration="0.45" data-media-start="0.04" data-playback-rate="1" data-track-index="2" data-volume="0.6"></audio>
+      <audio id="sfx-rule-10" src="assets/audio/whoosh.mp3" data-start="47.0593" data-duration="0.45" data-media-start="0.04" data-playback-rate="0.88" data-track-index="2" data-volume="0.6"></audio>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 55.3667 });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-400.woff2") format("woff2"); font-weight: 400; font-display: block; }
+        @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-700.woff2") format("woff2"); font-weight: 700; font-display: block; }
+        #root {
+          position: absolute;
+          inset: 0;
+          background: #0c0c0e;
+          color: #f5f5f7;
+          font-family: "Inter", sans-serif;
+          overflow: hidden;
+        }
+        .outro-inner {
+          position: absolute;
+          left: 120px;
+          right: 120px;
+          top: 292px;
+          display: flex;
+          flex-direction: column;
+        }
+        .outro-title {
+          font-size: 70px;
+          line-height: 1.05;
+          letter-spacing: -0.04em;
+          font-weight: 700;
+          color: #f5f5f7;
+          margin-bottom: 22px;
+        }
+        .outro-list {
+          display: flex;
+          flex-direction: column;
+        }
+        .outro-item {
+          display: grid;
+          grid-template-columns: 64px 1fr;
+          align-items: center;
+          min-height: 72px;
+          border-top: 1px solid #2c2c2e;
+          font-size: 36px;
+          font-weight: 400;
+          letter-spacing: -0.02em;
+        }
+        .outro-item:last-child { border-bottom: 1px solid #2c2c2e; }
+        .outro-num {
+          font-size: 28px;
+          font-weight: 700;
+          color: #8e8e93;
+        }
+        .outro-ft {
+          margin-top: 22px;
+          font-size: 28px;
+          line-height: 1.5;
+          color: #8e8e93;
+        }
+        /* Same phone and position as rule 10, so the cut reads as the phone sliding down. */
+        .outro-phone {
+          position: absolute;
+          left: 120px;
+          top: 1300px;
+          width: 840px;
+          height: 1468px;
+          border-radius: 48px 48px 0 0;
+          overflow: hidden;
+          box-shadow: 0 0 0 2px #2c2c2e;
+        }
+        .outro-phone img { width: 840px; height: 1486px; display: block; }
+      </style>
+
+      <div id="root" data-composition-id="outro" data-width="1080" data-height="1920">
+        <div class="outro-inner">
+          <h1 id="outro-hd" class="outro-title">Ten rules to unslop UI</h1>
+          <div class="outro-list">
+            <div class="outro-item"><span class="outro-num">1</span><span>No colored left borders</span></div>
+            <div class="outro-item"><span class="outro-num">2</span><span>No glows or gradients</span></div>
+            <div class="outro-item"><span class="outro-num">3</span><span>Emoji are not icons</span></div>
+            <div class="outro-item"><span class="outro-num">4</span><span>Never nest modals</span></div>
+            <div class="outro-item"><span class="outro-num">5</span><span>Badges are for exceptions</span></div>
+            <div class="outro-item"><span class="outro-num">6</span><span>No fake live dots</span></div>
+            <div class="outro-item"><span class="outro-num">7</span><span>No eyebrow labels</span></div>
+            <div class="outro-item"><span class="outro-num">8</span><span>Study real apps</span></div>
+            <div class="outro-item"><span class="outro-num">9</span><span>Don't invent numbers</span></div>
+            <div class="outro-item"><span class="outro-num">10</span><span>Reuse one control</span></div>
+          </div>
+          <div id="outro-ft" class="outro-ft">Rules from @gkurttech<br />Music: Airport Lounge, Kevin MacLeod, CC BY 4.0</div>
+        </div>
+        <div id="outro-phone" class="outro-phone" data-layout-allow-overflow>
+          <img src="assets/mobile/10-reuse-components-after.png" alt="" />
+        </div>
+      </div>
+
+      <script>
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#outro-phone", { y: -848 }, { y: 0, duration: 0.7, ease: "power3.inOut" }, 0);
+        tl.fromTo("#outro-hd", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.1);
+        tl.fromTo(
+          ".outro-item",
+          { opacity: 0, y: 10 },
+          { opacity: 1, y: 0, duration: 0.24, stagger: 0.06, ease: "power3.out" },
+          0.38
+        );
+        tl.fromTo("#outro-ft", { opacity: 0 }, { opacity: 1, duration: 0.28, ease: "power2.out" }, 1.2);
+        window.__timelines["outro"] = tl;
+        tl.seek(0);
+      </script>
+    </template>
+  </body>
+</html>

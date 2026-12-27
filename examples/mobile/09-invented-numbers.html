@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Mobile 09 — Don't invent numbers</title>
+  <link rel="stylesheet" href="mobile.css" />
+  <style>
+    .m-before { height: 100%; background: #fafafa; font-family: Inter, sans-serif; display: flex; flex-direction: column; }
+    .m-before .body { padding: 8px 20px 36px; flex: 1; display: flex; flex-direction: column; }
+    .m-before .nav { display: flex; justify-content: space-between; font-size: 15px; color: #52525b; margin-bottom: 18px; }
+    .m-before .nav b { color: #111827; }
+    .m-before h1 { margin: 0 0 8px; font-size: 28px; line-height: 1.1; font-weight: 800; letter-spacing: -0.03em; }
+    .m-before p { margin: 0 0 18px; font-size: 15px; color: #6b7280; }
+    .m-before .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+    .m-before .sc { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px 14px; }
+    .m-before .sc b { display: block; font-size: 26px; color: #4f46e5; letter-spacing: -0.03em; }
+    .m-before .sc span { font-size: 13px; color: #6b7280; }
+    .m-before .cta { width: 100%; margin-top: 24px; height: 50px; border: 0; border-radius: 12px; background: #4f46e5; color: #fff; font: inherit; font-size: 16px; font-weight: 600; }
+
+    .m-after { height: 100%; background: #fff; display: flex; flex-direction: column; }
+    .m-after .body { padding: 8px 20px 36px; flex: 1; display: flex; flex-direction: column; }
+    .m-after .nav { display: flex; justify-content: space-between; font-size: 15px; color: #6e6e73; margin-bottom: 18px; }
+    .m-after .nav b { color: #1d1d1f; font-weight: 600; }
+    .m-after h1 { margin: 0 0 8px; font-size: 28px; line-height: 1.12; font-weight: 700; letter-spacing: -0.03em; }
+    .m-after p { margin: 0 0 20px; font-size: 16px; color: #6e6e73; line-height: 1.4; }
+    .m-after .row { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-top: 1px solid #f2f2f7; }
+    .m-after .row b { font-size: 17px; font-weight: 500; }
+    .m-after .q { font-size: 15px; color: #6e6e73; font-variant-numeric: tabular-nums; }
+    .m-after .warn { font-size: 15px; font-weight: 600; color: #c41e3a; }
+    .m-after .cta { width: 100%; margin-top: 24px; height: 50px; border: 0; border-radius: 12px; background: #1d1d1f; color: #fff; font: inherit; font-size: 17px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <div class="pane before m-before">
+      <div class="status"><span>9:41</span><span>LTE</span></div>
+      <div class="body">
+        <div class="nav"><b>Stockroom</b><span>Pricing</span></div>
+        <h1>Stock counts for small shops</h1>
+        <p>Automate purchasing with AI-powered accuracy.</p>
+        <div class="grid">
+          <div class="sc"><b>6,545+</b><span>Happy shops</span></div>
+          <div class="sc"><b>99.94%</b><span>Accuracy rate</span></div>
+          <div class="sc"><b>7.4x</b><span>Faster counts</span></div>
+          <div class="sc"><b>$42,800</b><span>Saved / year</span></div>
+        </div>
+        <button class="cta">Start free trial</button>
+      </div>
+      <div class="home"></div>
+    </div>
+    <div class="pane after m-after">
+      <div class="status"><span>9:41</span><span>LTE</span></div>
+      <div class="body">
+        <div class="nav"><b>Stockroom</b><span>Today</span></div>
+        <h1>Know what to reorder before you run out</h1>
+        <p>Scan a shelf and see what is left.</p>
+        <div class="row"><b>Oat milk, barista 1L</b><span class="q">6 left</span></div>
+        <div class="row"><b>Country sourdough</b><span class="q">2 left</span></div>
+        <div class="row"><b>Pasture-raised eggs</b><span class="warn">Order today</span></div>
+        <div class="row"><b>Espresso blend</b><span class="q">14 left</span></div>
+        <div class="row"><b>Whole milk</b><span class="q">9 left</span></div>
+        <div class="row tall"><b>Butter, salted</b><span class="q">4 left</span></div>
+        <div class="row tall"><b>Honey, wildflower</b><span class="q">7 left</span></div>
+        <div class="row tall"><b>Sourdough starter</b><span class="q">3 left</span></div>
+        <button class="cta">Start counting</button>
+      </div>
+      <div class="home"></div>
+    </div>
+  </div>
+  <script>document.body.dataset.state = new URLSearchParams(location.search).get("state") || "before";</script>
+</body>
+</html>

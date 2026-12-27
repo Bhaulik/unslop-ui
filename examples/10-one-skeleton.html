@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Harbor — Use one skeleton</title>
+  <link rel="stylesheet" href="runtime.css" />
+  <style>
+    .app { height: 100%; display: grid; grid-template-columns: 224px 1fr; font-family: var(--font-ui); background: #fff; }
+    .side { background: #f7f8fa; border-right: 1px solid #e5e7eb; padding: 20px 14px; display: flex; flex-direction: column; gap: 3px; }
+    .brand { font-size: 14px; font-weight: 650; padding: 4px 10px 16px; color: #111318; letter-spacing: -0.02em; }
+    .ch { padding: 7px 10px; border-radius: 7px; font-size: 13px; color: #4b5563; display: flex; justify-content: space-between; }
+    .ch.on { background: #e9ecf1; color: #111318; font-weight: 550; }
+    .main { display: flex; flex-direction: column; }
+    .head { height: 58px; padding: 0 28px; border-bottom: 1px solid #eef0f3; display: flex; align-items: center; justify-content: space-between; }
+    h1 { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -0.02em; color: #111318; }
+    .sub-st { font-size: 12.5px; color: #6b7280; }
+
+    /* BEFORE: Mismatched spinner + random pill skeletons + premature empty state */
+    .before .body { padding: 20px 28px; display: flex; flex-direction: column; gap: 14px; }
+    .before .spin-card { border: 1px solid #e5e7eb; border-radius: 10px; padding: 18px; display: flex; align-items: center; gap: 12px; color: #6366f1; font-size: 13px; font-weight: 500; }
+    .before .ring { width: 20px; height: 20px; border: 2.5px solid #e0e7ff; border-top-color: #6366f1; border-radius: 999px; }
+    .before .sk-block { background: #f3f4f6; border-radius: 12px; padding: 16px; display: flex; gap: 12px; align-items: center; }
+    .before .sq { width: 44px; height: 44px; border-radius: 8px; background: #d1d5db; }
+    .before .b1 { width: 180px; height: 14px; border-radius: 999px; background: #d1d5db; margin-bottom: 8px; }
+    .before .b2 { width: 320px; height: 10px; border-radius: 999px; background: #e5e7eb; }
+    .before .empty { border: 1.5px dashed #cbd5e1; border-radius: 12px; padding: 28px; text-align: center; background: #fafbfc; }
+    .before .empty b { display: block; font-size: 15px; color: #1e293b; margin-top: 6px; }
+    .before .empty p { margin: 4px 0 0; font-size: 12.5px; color: #64748b; }
+    .before .sk-row2 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+    .before .sk-pill { height: 52px; border-radius: 10px; background: #e5e7eb; }
+
+    /* AFTER: Single unified skeleton shape matching the exact 1:1 row layout */
+    .after .rows { flex: 1; display: flex; flex-direction: column; }
+    .after .mrow {
+      height: 82px; padding: 0 28px; border-bottom: 1px solid #f0f1f4;
+      display: grid; grid-template-columns: 38px 1fr 56px; align-items: center; gap: 14px;
+    }
+    .after .av { width: 38px; height: 38px; border-radius: 999px; background: #181a1f; color: #fff; font-size: 12px; font-weight: 600; display: grid; place-items: center; }
+    .after .av.b { background: #334155; }
+    .after .who { font-size: 14px; font-weight: 550; color: #111318; }
+    .after .msg { font-size: 13px; color: #6b7280; margin-top: 3px; }
+    .after .tm { font-family: var(--font-mono); font-size: 12px; color: #9ca3af; text-align: right; }
+
+    .after .sk-av { width: 38px; height: 38px; border-radius: 999px; background: #eceef2; }
+    .after .sk-t { width: 132px; height: 13px; border-radius: 5px; background: #e6e9ef; }
+    .after .sk-s { width: 290px; height: 11px; border-radius: 5px; background: #f1f3f6; margin-top: 8px; }
+    .after .sk-s.w2 { width: 240px; }
+    .after .sk-s.w3 { width: 320px; }
+    .after .sk-tm { width: 34px; height: 10px; border-radius: 4px; background: #eef0f3; margin-left: auto; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <section class="pane before">
+      <div class="app before">
+        <aside class="side">
+          <div class="brand">Harbor</div>
+          <div class="ch on"><span>Direct messages</span></div>
+          <div class="ch"><span># product-design</span></div>
+          <div class="ch"><span># engineering</span></div>
+          <div class="ch"><span># customer-ops</span></div>
+        </aside>
+        <main class="main">
+          <header class="head"><h1>Messages</h1><span class="sub-st">Syncing…</span></header>
+          <div class="body">
+            <div class="spin-card"><span class="ring"></span>Loading recent threads…</div>
+            <div class="sk-block"><div class="sq"></div><div><div class="b1"></div><div class="b2"></div></div></div>
+            <div class="empty">
+              <span style="font-size:24px">📭</span>
+              <b>No messages yet!</b>
+              <p>Start a conversation with your team to see updates here.</p>
+            </div>
+            <div class="sk-row2"><div class="sk-pill"></div><div class="sk-pill"></div><div class="sk-pill"></div></div>
+          </div>
+        </main>
+      </div>
+    </section>
+
+    <section class="pane after">
+      <div class="app after">
+        <aside class="side">
+          <div class="brand">Harbor</div>
+          <div class="ch on"><span>Direct messages</span></div>
+          <div class="ch"><span># product-design</span></div>
+          <div class="ch"><span># engineering</span></div>
+          <div class="ch"><span># customer-ops</span></div>
+        </aside>
+        <main class="main">
+          <header class="head"><h1>Messages</h1><span class="sub-st">Loading older threads</span></header>
+          <div class="rows">
+            <div class="mrow"><div class="av">MC</div><div><div class="who">Maya Chen</div><div class="msg">Can we move Thursday’s design review to 2:30?</div></div><span class="tm">9:14</span></div>
+            <div class="mrow"><div class="av b">OP</div><div><div class="who">Owen Park</div><div class="msg">Updated lease PDF is in the shared folder.</div></div><span class="tm">8:02</span></div>
+            <div class="mrow"><div class="sk-av"></div><div><div class="sk-t"></div><div class="sk-s"></div></div><div class="sk-tm"></div></div>
+            <div class="mrow"><div class="sk-av"></div><div><div class="sk-t" style="width:108px"></div><div class="sk-s w2"></div></div><div class="sk-tm"></div></div>
+            <div class="mrow"><div class="sk-av"></div><div><div class="sk-t" style="width:146px"></div><div class="sk-s w3"></div></div><div class="sk-tm"></div></div>
+            <div class="mrow"><div class="sk-av"></div><div><div class="sk-t" style="width:120px"></div><div class="sk-s w2"></div></div><div class="sk-tm"></div></div>
+            <div class="mrow"><div class="sk-av"></div><div><div class="sk-t" style="width:136px"></div><div class="sk-s"></div></div><div class="sk-tm"></div></div>
+          </div>
+        </main>
+      </div>
+    </section>
+
+    <div class="wipe"></div>
+    <div class="caption">Before</div>
+  </div>
+  <script src="runtime.js"></script>
+</body>
+</html>

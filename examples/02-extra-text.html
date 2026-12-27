@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Workspace Settings — Delete extra text</title>
+  <link rel="stylesheet" href="runtime.css" />
+  <style>
+    .app { height: 100%; display: grid; grid-template-columns: 220px 1fr; }
+    .side { padding: 20px 14px; border-right: 1px solid #e5e7eb; background: #f8f9fb; display: flex; flex-direction: column; gap: 2px; }
+    .side-title { font-size: 12px; font-weight: 600; color: #6b7280; padding: 4px 10px 10px; }
+    .nav { padding: 7px 10px; border-radius: 6px; font-size: 13px; color: #4b5563; text-decoration: none; font-weight: 450; }
+    .nav.on { background: #eceef2; color: #111827; font-weight: 550; }
+    .main { background: #fff; padding: 28px 44px; overflow: hidden; }
+    .col { max-width: 520px; }
+
+    /* BEFORE */
+    .before { font-family: Inter, sans-serif; }
+    .before h1 { margin: 0 0 4px; font-size: 20px; font-weight: 700; color: #111827; }
+    .before .lead { margin: 0 0 16px; font-size: 13px; line-height: 1.45; color: #6b7280; }
+    .before .field { margin-bottom: 13px; }
+    .before label { display: block; font-size: 13px; font-weight: 600; color: #1f2937; margin-bottom: 4px; }
+    .before input, .before .sel { width: 100%; padding: 8px 11px; border: 1px solid #d1d5db; border-radius: 8px; font: inherit; font-size: 13px; color: #111827; background: #fff; }
+    .before .help { margin: 4px 0 0; font-size: 11.5px; line-height: 1.35; color: #6b7280; }
+    .before .btn { margin-top: 6px; background: #4f46e5; color: #fff; border: 0; border-radius: 8px; padding: 9px 16px; font: inherit; font-size: 13px; font-weight: 600; }
+    .before .note { margin: 6px 0 0; font-size: 11.5px; color: #6b7280; }
+
+    /* AFTER */
+    .after { font-family: var(--font-ui); }
+    .after .main { padding: 34px 52px; }
+    .after h1 { margin: 0 0 22px; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; color: #111318; }
+    .after .profile { display: flex; align-items: center; gap: 14px; padding-bottom: 22px; margin-bottom: 22px; border-bottom: 1px solid #eef0f3; }
+    .after .avatar { width: 44px; height: 44px; border-radius: 999px; background: #181a1f; color: #fff; display: grid; place-items: center; font-size: 14px; font-weight: 600; letter-spacing: -0.02em; }
+    .after .pname { font-size: 14px; font-weight: 550; color: #111318; }
+    .after .prole { font-size: 12.5px; color: #6b7280; margin-top: 2px; }
+    .after .ghost-sm { margin-left: auto; background: #fff; border: 1px solid #e2e5ea; border-radius: 6px; padding: 6px 11px; font: inherit; font-size: 12.5px; font-weight: 500; color: #374151; }
+    .after .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px; }
+    .after .field { margin-bottom: 18px; }
+    .after label { display: block; font-size: 12.5px; font-weight: 500; color: #374151; margin-bottom: 6px; }
+    .after input, .after .sel {
+      width: 100%; height: 38px; padding: 0 12px; border: 1px solid #dcdfe6; border-radius: 7px;
+      font: inherit; font-size: 13.5px; color: #111318; background: #fff;
+      display: flex; align-items: center; justify-content: space-between;
+      box-shadow: 0 1px 2px rgba(16, 24, 40, 0.03);
+    }
+    .after .keep { margin: 6px 0 0; font-size: 12px; color: #6b7280; }
+    .after .actions { display: flex; align-items: center; gap: 10px; padding-top: 18px; border-top: 1px solid #eef0f3; margin-top: 24px; }
+    .after .btn { background: #111318; color: #fff; border: 0; border-radius: 7px; padding: 9px 16px; font: inherit; font-size: 13px; font-weight: 500; }
+    .after .cancel { background: transparent; color: #4b5563; border: 1px solid #e2e5ea; border-radius: 7px; padding: 8px 14px; font: inherit; font-size: 13px; font-weight: 500; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <section class="pane before">
+      <div class="app before">
+        <aside class="side">
+          <div class="side-title">Settings</div>
+          <a class="nav" href="#">General</a>
+          <a class="nav on" href="#">Account</a>
+          <a class="nav" href="#">Notifications</a>
+          <a class="nav" href="#">Security</a>
+          <a class="nav" href="#">Billing</a>
+          <a class="nav" href="#">API keys</a>
+        </aside>
+        <main class="main">
+          <div class="col">
+            <h1>Account Settings</h1>
+            <p class="lead">Manage your account settings and personal preferences here. Keep your profile information up to date so teammates can recognize you.</p>
+            <div class="field">
+              <label>Display name</label>
+              <input value="Jordan Hale" />
+              <p class="help">Enter the display name you would like other workspace members to see next to your comments and activity.</p>
+            </div>
+            <div class="field">
+              <label>Email address</label>
+              <input value="jordan@northline.care" />
+              <p class="help">This is the email address associated with your account. We will use this email address to contact you and send receipts.</p>
+            </div>
+            <div class="field">
+              <label>Role</label>
+              <input value="Operations lead" />
+              <p class="help">Add your job title or role so people in the directory know what team you work on.</p>
+            </div>
+            <div class="field">
+              <label>Timezone</label>
+              <div class="sel"><span>America/New_York (EST)</span><span>▾</span></div>
+              <p class="help">Choose the timezone you want to use for dates, schedules, and timestamps across the product.</p>
+            </div>
+            <button class="btn">Save Changes</button>
+            <p class="note">Clicking Save Changes will immediately update your profile across your workspace.</p>
+          </div>
+        </main>
+      </div>
+    </section>
+
+    <section class="pane after">
+      <div class="app after">
+        <aside class="side">
+          <div class="side-title">Settings</div>
+          <a class="nav" href="#">General</a>
+          <a class="nav on" href="#">Account</a>
+          <a class="nav" href="#">Notifications</a>
+          <a class="nav" href="#">Security</a>
+          <a class="nav" href="#">Billing</a>
+          <a class="nav" href="#">API keys</a>
+        </aside>
+        <main class="main">
+          <div class="col">
+            <h1>Account</h1>
+            <div class="profile">
+              <div class="avatar">JH</div>
+              <div>
+                <div class="pname">Jordan Hale</div>
+                <div class="prole">Operations lead · Northline</div>
+              </div>
+              <button class="ghost-sm">Change photo</button>
+            </div>
+            <div class="grid2">
+              <div>
+                <label>Display name</label>
+                <input value="Jordan Hale" />
+              </div>
+              <div>
+                <label>Role</label>
+                <input value="Operations lead" />
+              </div>
+            </div>
+            <div class="field">
+              <label>Email</label>
+              <input value="jordan@northline.care" />
+              <p class="keep">Used for sign-in and billing receipts.</p>
+            </div>
+            <div class="field">
+              <label>Timezone</label>
+              <div class="sel">
+                <span>America/New_York (EST)</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+              </div>
+            </div>
+            <div class="actions">
+              <button class="btn">Save account</button>
+              <button class="cancel">Cancel</button>
+            </div>
+          </div>
+        </main>
+      </div>
+    </section>
+
+    <div class="wipe"></div>
+    <div class="caption">Before</div>
+  </div>
+  <script src="runtime.js"></script>
+</body>
+</html>

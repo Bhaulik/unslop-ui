@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Kiln & Wheel — No eyebrow labels</title>
+  <link rel="stylesheet" href="runtime.css" />
+  <style>
+    .app { height: 100%; display: flex; flex-direction: column; }
+    .nav { height: 64px; padding: 0 48px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { font-weight: 600; font-size: 15px; letter-spacing: -0.02em; }
+    .links { display: flex; gap: 24px; font-size: 13.5px; }
+
+    /* BEFORE: Stacked uppercase tracked eyebrow pills competing with every heading */
+    .before { background: #fafafa; color: #18181b; font-family: Inter, sans-serif; }
+    .before .nav { border-bottom: 1px solid #e4e4e7; background: #fff; }
+    .before .links { color: #52525b; }
+    .before .hero { flex: 1; padding: 44px 48px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 36px; align-items: center; }
+    .before .eyebrow-pill {
+      display: inline-block; padding: 5px 12px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase; background: #ede9fe; color: #6d28d9; margin-bottom: 14px;
+    }
+    .before h1 { margin: 0 0 14px; font-size: 42px; line-height: 1.08; letter-spacing: -0.03em; font-weight: 800; }
+    .before .lead { margin: 0 0 24px; font-size: 15px; line-height: 1.5; color: #52525b; }
+    .before .btns { display: flex; gap: 10px; }
+    .before .btn { padding: 11px 18px; border-radius: 9px; border: 0; font: inherit; font-size: 13.5px; font-weight: 600; }
+    .before .pri { background: #4f46e5; color: #fff; }
+    .before .sec { background: #f4f4f5; color: #18181b; }
+    .before .card { background: #fff; border: 1px solid #e4e4e7; border-radius: 14px; padding: 22px; }
+    .before .eyebrow-sm { font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #7c3aed; margin-bottom: 6px; }
+    .before .card h3 { margin: 0 0 14px; font-size: 17px; }
+    .before .crow { padding: 10px 0; border-top: 1px solid #f4f4f5; font-size: 13px; }
+    .before .crow b { display: block; margin-top: 2px; }
+
+    /* AFTER: Pure editorial craft — the headline stands on its own without eyebrow chips */
+    .after { background: #fff; color: #1d1d1f; font-family: var(--font-ui); }
+    .after .nav { border-bottom: 1px solid #e5e5ea; }
+    .after .links { color: #6e6e73; }
+    .after .hero { flex: 1; padding: 48px 56px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center; }
+    .after h1 { margin: 0 0 16px; font-size: 44px; line-height: 1.05; letter-spacing: -0.035em; font-weight: 650; color: #1d1d1f; }
+    .after .lead { margin: 0 0 24px; font-size: 17px; line-height: 1.45; color: #6e6e73; max-width: 420px; }
+    .after .btns { display: flex; gap: 10px; }
+    .after .btn { padding: 11px 18px; border-radius: 10px; font: inherit; font-size: 15px; font-weight: 550; }
+    .after .pri { background: #1d1d1f; color: #fff; border: 0; }
+    .after .sec { background: #f5f5f7; color: #1d1d1f; border: 0; }
+
+    .after .card { background: #f5f5f7; border-radius: 16px; padding: 22px 22px 8px; }
+    .after .card h3 { margin: 0 0 8px; font-size: 15px; font-weight: 600; }
+    .after .crow { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 0; border-top: 1px solid #e5e5ea; font-size: 15px; }
+    .after .crow b { font-weight: 550; color: #1d1d1f; }
+    .after .crow span { color: #6e6e73; font-size: 13px; }
+    .after .spots { color: #9a3412; font-weight: 500; font-size: 12.5px; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <section class="pane before">
+      <div class="app before">
+        <header class="nav"><span class="brand">Kiln & Wheel</span><div class="links"><span>Classes</span><span>Open studio</span><span>Shop</span></div></header>
+        <div class="hero">
+          <div>
+            <span class="eyebrow-pill">✦ POTTERY, REIMAGINED ✦</span>
+            <h1>Learn to throw a pot in six weeks</h1>
+            <p class="lead">Tuesdays at 7 PM. Clay, studio tools, glazes, and kiln firing are all included.</p>
+            <div class="btns"><button class="btn pri">Book a place</button><button class="btn sec">Visit the studio</button></div>
+          </div>
+          <div class="card">
+            <div class="eyebrow-sm">THE UPCOMING SCHEDULE</div>
+            <h3>Spring sessions</h3>
+            <div class="crow"><div class="eyebrow-sm">BEGINNER TRACK</div><b>Wheel throwing I · Tuesdays 7 PM</b></div>
+            <div class="crow"><div class="eyebrow-sm">INTERMEDIATE TRACK</div><b>Handbuilding · Thursdays 6:30 PM</b></div>
+            <div class="crow"><div class="eyebrow-sm">WEEKEND DROP-IN</div><b>Open studio · Saturdays 10 AM</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pane after">
+      <div class="app after">
+        <header class="nav"><span class="brand">Kiln & Wheel</span><div class="links"><span>Classes</span><span>Open studio</span><span>Shop</span></div></header>
+        <div class="hero">
+          <div>
+            <h1>Learn to throw a pot in six weeks</h1>
+            <p class="lead">Tuesdays at 7 PM in our Portland studio. Clay, tools, glazes, and kiln firing included.</p>
+            <div class="btns"><button class="btn pri">Book a seat</button><button class="btn sec">Visit the studio</button></div>
+          </div>
+          <div class="card">
+            <h3>Spring sessions</h3>
+            <div class="crow"><div><b>Wheel throwing I</b><div><span>Tuesdays, 7:00 PM</span></div></div><span class="spots">3 seats left</span></div>
+            <div class="crow"><div><b>Handbuilding</b><div><span>Thursdays, 6:30 PM</span></div></div><span>6 seats left</span></div>
+            <div class="crow"><div><b>Open studio</b><div><span>Saturdays, 10:00 AM</span></div></div><span>Drop-in</span></div>
+            <div class="crow"><div><b>Glaze chemistry</b><div><span>Sundays, 1:00 PM</span></div></div><span>4 seats left</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wipe"></div>
+    <div class="caption">Before</div>
+  </div>
+  <script src="runtime.js"></script>
+</body>
+</html>

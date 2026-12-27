@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+        @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-400.woff2") format("woff2"); font-weight: 400; font-display: block; }
+        @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-700.woff2") format("woff2"); font-weight: 700; font-display: block; }
+        #root { position: absolute; inset: 0; background: #0c0c0e; color: #f5f5f7; font-family: "Inter", sans-serif; overflow: hidden; }
+        .r10-head { position: absolute; left: 120px; right: 120px; top: 292px; }
+        .r10-state { position: relative; height: 44px; margin-bottom: 8px; }
+        .r10-state span { position: absolute; left: 0; top: 0; font-size: 34px; line-height: 44px; font-weight: 700; }
+        .r10-before { color: #8e8e93; }
+        .r10-after-label { color: #f5f5f7; opacity: 0; }
+        .r10-h2 { font-size: 56px; font-weight: 700; line-height: 1.1; letter-spacing: -0.035em; white-space: nowrap; color: #f5f5f7; }
+        .r10-stage { position: absolute; left: 120px; top: 452px; width: 840px; height: 1468px; }
+        .r10-screen { position: relative; width: 840px; height: 1468px; border-radius: 48px 48px 0 0; overflow: hidden; background: #ffffff; box-shadow: 0 0 0 2px #2c2c2e; }
+        .r10-img { position: absolute; left: 0; top: 0; width: 840px; height: 1486px; display: block; }
+        .r10-after { position: absolute; inset: 0; overflow: hidden; clip-path: inset(0 100% 0 0); }
+        .r10-blade { position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: #f5f5f7; opacity: 0; }
+      </style>
+      <div id="root" data-composition-id="rule-10" data-width="1080" data-height="1920">
+        <div id="r10-head" class="r10-head">
+          <div class="r10-state">
+            <span id="r10-pb" class="r10-before">Before</span>
+            <span id="r10-pa" class="r10-after-label">After</span>
+          </div>
+          <h2 class="r10-h2">Reuse one control</h2>
+        </div>
+        <div class="r10-stage">
+          <div id="r10-phone" class="r10-screen">
+            <img class="r10-img" src="assets/mobile/10-reuse-components-before.png" alt="Before" />
+            <div id="r10-after" class="r10-after">
+              <img class="r10-img" src="assets/mobile/10-reuse-components-after.png" alt="After" />
+            </div>
+            <div id="r10-blade" class="r10-blade" data-layout-ignore></div>
+          </div>
+        </div>
+      </div>
+      <script>
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#r10-head", { opacity: 0.9, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" }, 0);
+        tl.fromTo("#r10-after", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.58, ease: "power3.inOut" }, 1.846);
+        tl.set("#r10-blade", { opacity: 1 }, 1.846);
+        tl.fromTo("#r10-blade", { x: 0 }, { x: 837, duration: 0.58, ease: "power3.inOut" }, 1.846);
+        tl.to("#r10-blade", { opacity: 0, duration: 0.12, ease: "power2.out" }, 2.426);
+        tl.to("#r10-pb", { opacity: 0, duration: 0.12, ease: "power2.out" }, 2.006);
+        tl.to("#r10-pa", { opacity: 1, duration: 0.16, ease: "power3.out" }, 2.126);
+        window.__timelines["rule-10"] = tl;
+        tl.seek(0);
+      </script>
+    </template>
+  </body>
+</html>

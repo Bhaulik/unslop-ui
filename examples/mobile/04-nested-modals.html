@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Mobile 04 — Never nest modals</title>
+  <link rel="stylesheet" href="mobile.css" />
+  <style>
+    .bg { height: 100%; background: #f2f2f7; position: relative; }
+    .cal-hd { padding: 8px 20px 12px; font-size: 28px; font-weight: 700; letter-spacing: -0.03em; display: flex; justify-content: space-between; align-items: baseline; }
+    .cal-hd span:last-child { font-size: 15px; font-weight: 500; color: #0071e3; }
+    .dow { display: grid; grid-template-columns: repeat(7, 1fr); padding: 0 12px 6px; font-size: 11px; color: #8e8e93; text-align: center; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; padding: 0 12px; }
+    .c { height: 44px; background: #fff; border-radius: 8px; padding: 6px; font-size: 13px; color: #1d1d1f; }
+    .scrim { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.32); }
+
+    .m-before .dlg { position: absolute; background: #fff; border-radius: 14px; padding: 16px; box-shadow: 0 18px 40px rgba(0,0,0,0.22); }
+    .m-before .d1 { left: 18px; right: 48px; top: 120px; }
+    .m-before .d2 { left: 36px; right: 28px; top: 280px; }
+    .m-before .d3 { left: 28px; right: 28px; top: 470px; }
+    .m-before h2 { margin: 0 0 10px; font-size: 17px; font-weight: 650; }
+    .m-before .inp { width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font: inherit; font-size: 15px; margin-bottom: 8px; }
+    .m-before .g { display: inline-block; padding: 6px 10px; border-radius: 8px; background: #f2f2f7; font-size: 14px; font-weight: 550; }
+    .m-before p { margin: 0 0 12px; font-size: 14px; color: #6e6e73; line-height: 1.35; }
+    .m-before .btns { display: flex; justify-content: flex-end; gap: 8px; }
+    .m-before .btn { border: 0; border-radius: 8px; padding: 8px 12px; font: inherit; font-size: 14px; font-weight: 600; }
+    .m-before .red { background: #ff3b30; color: #fff; }
+    .m-before .gry { background: #f2f2f7; color: #1d1d1f; }
+
+    .m-after .sheet {
+      position: absolute; left: 0; right: 0; bottom: 0; top: 92px;
+      background: #fff; border-radius: 16px 16px 0 0;
+      display: flex; flex-direction: column;
+    }
+    .m-after .grab { width: 36px; height: 5px; border-radius: 99px; background: #d1d1d6; margin: 8px auto 4px; }
+    .m-after .sh-hd { padding: 8px 20px 12px; display: flex; justify-content: space-between; align-items: center; }
+    .m-after .sh-hd h2 { margin: 0; font-size: 17px; font-weight: 650; }
+    .m-after .sh-hd span { color: #0071e3; font-size: 17px; }
+    .m-after .sh-body { padding: 4px 20px 16px; display: flex; flex-direction: column; gap: 14px; }
+    .m-after label { display: block; font-size: 13px; color: #6e6e73; margin-bottom: 6px; }
+    .m-after .inp { width: 100%; height: 44px; padding: 0 12px; border: 0; border-radius: 10px; background: #f2f2f7; font: inherit; font-size: 17px; color: #1d1d1f; }
+    .m-after .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .m-after .chip { padding: 6px 10px; background: #f2f2f7; border-radius: 8px; font-size: 15px; }
+    .m-after .sh-ft { margin-top: auto; padding: 12px 20px 28px; }
+    .m-after .pbtn { width: 100%; height: 50px; border: 0; border-radius: 12px; background: #0071e3; color: #fff; font: inherit; font-size: 17px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <div class="pane before m-before">
+      <div class="bg">
+        <div class="status"><span>9:41</span><span>LTE</span></div>
+        <div class="cal-hd"><span>March</span><span>Today</span></div>
+        <div class="dow"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+        <div class="cal-grid">
+          <div class="c">1</div><div class="c">2</div><div class="c">3</div><div class="c">4</div><div class="c">5</div><div class="c">6</div><div class="c">7</div>
+          <div class="c">8</div><div class="c">9</div><div class="c">10</div><div class="c">11</div><div class="c">12</div><div class="c">13</div><div class="c">14</div>
+          <div class="c">15</div><div class="c">16</div><div class="c">17</div><div class="c">18</div><div class="c">19</div><div class="c">20</div><div class="c">21</div>
+          <div class="c">22</div><div class="c">23</div><div class="c">24</div><div class="c">25</div><div class="c">26</div><div class="c">27</div><div class="c">28</div>
+        </div>
+        <div class="scrim"></div>
+        <div class="dlg d1"><h2>Create Event</h2><div class="inp">Design review</div><span class="g">+ Add guests</span></div>
+        <div class="dlg d2"><h2>Add Guests</h2><div class="inp">Search people</div><span class="g">+ Create group</span></div>
+        <div class="dlg d3"><h2>Discard guests?</h2><p>Closing this dialog removes your unsaved guest selection.</p><div class="btns"><button class="btn gry">Keep</button><button class="btn red">Discard</button></div></div>
+      </div>
+    </div>
+    <div class="pane after m-after">
+      <div class="bg">
+        <div class="status"><span>9:41</span><span>LTE</span></div>
+        <div class="cal-hd"><span>March</span><span>Today</span></div>
+        <div class="dow"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+        <div class="cal-grid">
+          <div class="c">1</div><div class="c">2</div><div class="c">3</div><div class="c">4</div><div class="c">5</div><div class="c">6</div><div class="c">7</div>
+          <div class="c">8</div><div class="c">9</div><div class="c">10</div><div class="c">11</div><div class="c">12</div><div class="c">13</div><div class="c">14</div>
+        </div>
+        <div class="scrim"></div>
+        <div class="sheet">
+          <div class="grab"></div>
+          <div class="sh-hd"><h2>New event</h2><span>Cancel</span></div>
+          <div class="sh-body">
+            <div><label>Title</label><input class="inp" value="Design review" /></div>
+            <div><label>When</label><input class="inp" value="Thu, Mar 12, 2:00 PM" /></div>
+            <div>
+              <label>Guests</label>
+              <div class="chips"><span class="chip">Maya Chen</span><span class="chip">Owen Park</span></div>
+              <input class="inp" placeholder="Add a person or email" />
+            </div>
+            <div><label>Room</label><input class="inp" value="Room 2B" /></div>
+            <div class="tall"><label>Notes</label><input class="inp" value="Bring the latest mockups" /></div>
+          </div>
+          <div class="sh-ft"><button class="pbtn">Create event</button></div>
+        </div>
+        <div class="home"></div>
+      </div>
+    </div>
+  </div>
+  <script>document.body.dataset.state = new URLSearchParams(location.search).get("state") || "before";</script>
+</body>
+</html>

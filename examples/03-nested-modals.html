@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Calendar — Never nest modals</title>
+  <link rel="stylesheet" href="runtime.css" />
+  <style>
+    .app { height: 100%; position: relative; background: #fff; font-family: var(--font-ui); display: flex; flex-direction: column; }
+    .topbar { height: 52px; padding: 0 20px; border-bottom: 1px solid #e5e7eb; display: flex; align-items: center; justify-content: space-between; }
+    .tb-left { display: flex; align-items: center; gap: 14px; }
+    .month { font-size: 15px; font-weight: 600; letter-spacing: -0.02em; color: #111827; }
+    .tb-btn { font-size: 12px; padding: 5px 10px; border: 1px solid #e5e7eb; border-radius: 6px; color: #374151; background: #fff; }
+    .dows { display: grid; grid-template-columns: repeat(7, 1fr); border-bottom: 1px solid #eceef2; background: #fafbfc; }
+    .dow { padding: 7px 10px; font-size: 11px; font-weight: 500; color: #6b7280; }
+    .grid { flex: 1; display: grid; grid-template-columns: repeat(7, 1fr); grid-template-rows: repeat(5, 1fr); }
+    .cell { border-right: 1px solid #f0f1f4; border-bottom: 1px solid #f0f1f4; padding: 6px 8px; font-size: 11.5px; color: #6b7280; }
+    .cell:nth-child(7n) { border-right: 0; }
+    .cell.dim { background: #fafbfc; color: #9ca3af; }
+    .num { font-variant-numeric: tabular-nums; font-weight: 500; margin-bottom: 4px; }
+    .num.today { display: inline-flex; width: 20px; height: 20px; align-items: center; justify-content: center; border-radius: 999px; background: #111318; color: #fff; }
+    .ev { font-size: 10.5px; padding: 2px 5px; border-radius: 4px; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: #eef2ff; color: #3730a3; font-weight: 500; }
+    .ev.g { background: #ecfdf5; color: #065f46; }
+    .ev.n { background: #f3f4f6; color: #374151; }
+
+    .scrim { position: absolute; inset: 0; background: rgba(15, 23, 42, 0.34); }
+    .modal { position: absolute; background: #fff; border-radius: 12px; border: 1px solid rgba(15, 23, 42, 0.08); box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22); }
+
+    /* BEFORE: 3 stacked nested modals */
+    .before .m1 { width: 410px; left: 96px; top: 86px; padding: 20px; opacity: 0.94; }
+    .before .m2 { width: 350px; left: 290px; top: 184px; padding: 18px; }
+    .before .m3 { width: 300px; left: 454px; top: 318px; padding: 18px; box-shadow: 0 26px 64px rgba(15, 23, 42, 0.34); }
+    .before h2 { margin: 0 0 12px; font-size: 15px; font-weight: 650; color: #111827; }
+    .before input { width: 100%; padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 7px; font: inherit; font-size: 13px; margin-bottom: 10px; }
+    .before .row { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
+    .before .btn { border: 0; border-radius: 7px; padding: 7px 12px; font: inherit; font-size: 12.5px; font-weight: 550; }
+    .before .ghost { background: #f3f4f6; color: #374151; }
+    .before .primary { background: #4f46e5; color: #fff; }
+    .before .danger { background: #dc2626; color: #fff; }
+    .before p { margin: 0 0 10px; font-size: 12.5px; color: #6b7280; line-height: 1.4; }
+    .before .m-scrim-1 { position: absolute; inset: 0; background: rgba(15, 23, 42, 0.14); border-radius: 12px; }
+
+    /* AFTER: One calm, complete modal */
+    .after .scrim { background: rgba(15, 23, 42, 0.28); }
+    .after .modal {
+      width: 468px; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      padding: 0; overflow: hidden;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.06), 0 24px 64px rgba(15, 23, 42, 0.22);
+    }
+    .after .m-head { padding: 18px 22px 14px; border-bottom: 1px solid #f0f1f4; display: flex; align-items: center; justify-content: space-between; }
+    .after .m-head h2 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: -0.015em; color: #111318; }
+    .after .x { color: #9ca3af; font-size: 18px; line-height: 1; }
+    .after .m-body { padding: 18px 22px; display: flex; flex-direction: column; gap: 15px; }
+    .after .lbl { font-size: 12px; font-weight: 500; color: #4b5563; margin-bottom: 6px; display: block; }
+    .after .inp { width: 100%; height: 36px; padding: 0 11px; border: 1px solid #dcdfe6; border-radius: 7px; font: inherit; font-size: 13.5px; color: #111318; background: #fff; }
+    .after .when { display: grid; grid-template-columns: 1.3fr 1fr; gap: 10px; }
+    .after .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .after .chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px 4px 5px; background: #f3f4f6; border: 1px solid #e5e7eb; border-radius: 6px; font-size: 12.5px; color: #1f2937; }
+    .after .av { width: 18px; height: 18px; border-radius: 999px; background: #1f2937; color: #fff; font-size: 9.5px; font-weight: 600; display: grid; place-items: center; }
+    .after .chip-x { color: #9ca3af; font-size: 13px; }
+    .after .m-foot { padding: 14px 22px; background: #fafbfc; border-top: 1px solid #eef0f3; display: flex; justify-content: flex-end; gap: 8px; }
+    .after .cancel { background: #fff; border: 1px solid #dcdfe6; color: #374151; border-radius: 7px; padding: 7px 14px; font: inherit; font-size: 13px; font-weight: 500; }
+    .after .primary { background: #111318; border: 0; color: #fff; border-radius: 7px; padding: 8px 15px; font: inherit; font-size: 13px; font-weight: 500; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <template id="cal-bg">
+      <div class="topbar">
+        <div class="tb-left"><span class="month">March 2026</span><span class="tb-btn">Today</span></div>
+        <div class="tb-left"><span class="tb-btn">Month</span><span class="tb-btn">Week</span></div>
+      </div>
+      <div class="dows"><div class="dow">Mon</div><div class="dow">Tue</div><div class="dow">Wed</div><div class="dow">Thu</div><div class="dow">Fri</div><div class="dow">Sat</div><div class="dow">Sun</div></div>
+      <div class="grid">
+        <div class="cell dim"><div class="num">23</div></div><div class="cell dim"><div class="num">24</div></div><div class="cell dim"><div class="num">25</div></div><div class="cell dim"><div class="num">26</div></div><div class="cell dim"><div class="num">27</div></div><div class="cell dim"><div class="num">28</div></div><div class="cell"><div class="num">1</div></div>
+        <div class="cell"><div class="num">2</div><div class="ev n">10:00 Sprint kickoff</div></div><div class="cell"><div class="num">3</div></div><div class="cell"><div class="num">4</div><div class="ev g">14:00 Ops sync</div></div><div class="cell"><div class="num">5</div></div><div class="cell"><div class="num">6</div><div class="ev">11:30 Design crit</div></div><div class="cell"><div class="num">7</div></div><div class="cell"><div class="num">8</div></div>
+        <div class="cell"><div class="num">9</div><div class="ev n">09:30 Standup</div></div><div class="cell"><div class="num">10</div><div class="ev">13:00 Customer call</div></div><div class="cell"><div class="num">11</div></div><div class="cell"><div class="num today">12</div><div class="ev">14:00 Design review</div></div><div class="cell"><div class="num">13</div><div class="ev g">15:00 Demo day</div></div><div class="cell"><div class="num">14</div></div><div class="cell"><div class="num">15</div></div>
+        <div class="cell"><div class="num">16</div><div class="ev n">09:30 Standup</div></div><div class="cell"><div class="num">17</div></div><div class="cell"><div class="num">18</div><div class="ev">11:00 Q2 roadmap</div></div><div class="cell"><div class="num">19</div></div><div class="cell"><div class="num">20</div><div class="ev g">12:30 Team lunch</div></div><div class="cell"><div class="num">21</div></div><div class="cell"><div class="num">22</div></div>
+        <div class="cell"><div class="num">23</div></div><div class="cell"><div class="num">24</div><div class="ev n">16:00 Retro</div></div><div class="cell"><div class="num">25</div></div><div class="cell"><div class="num">26</div></div><div class="cell"><div class="num">27</div><div class="ev">10:00 Release</div></div><div class="cell"><div class="num">28</div></div><div class="cell"><div class="num">29</div></div>
+      </div>
+    </template>
+
+    <section class="pane before">
+      <div class="app before" data-cal>
+        <div class="scrim"></div>
+        <div class="modal m1">
+          <h2>Create Event</h2>
+          <input value="Design review" />
+          <input value="Thu, Mar 12 · 2:00 PM" />
+          <button class="btn ghost">+ Add guests…</button>
+          <div class="m-scrim-1"></div>
+        </div>
+        <div class="modal m2">
+          <h2>Add Guests</h2>
+          <input placeholder="Search people or teams..." value="Maya" />
+          <button class="btn ghost">+ Create guest group…</button>
+          <div class="row"><button class="btn ghost">Cancel</button><button class="btn primary">Done</button></div>
+        </div>
+        <div class="modal m3">
+          <h2>Discard unsaved guests?</h2>
+          <p>Closing this dialog will discard your guest selection from the previous modal.</p>
+          <div class="row"><button class="btn ghost">Keep editing</button><button class="btn danger">Discard</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pane after">
+      <div class="app after" data-cal>
+        <div class="scrim"></div>
+        <div class="modal">
+          <div class="m-head">
+            <h2>New event</h2>
+            <span class="x">×</span>
+          </div>
+          <div class="m-body">
+            <div>
+              <label class="lbl">Title</label>
+              <input class="inp" value="Design review" />
+            </div>
+            <div class="when">
+              <div>
+                <label class="lbl">Date</label>
+                <input class="inp" value="Thu, Mar 12, 2026" />
+              </div>
+              <div>
+                <label class="lbl">Time</label>
+                <input class="inp" value="2:00 – 2:45 PM" />
+              </div>
+            </div>
+            <div>
+              <label class="lbl">Guests</label>
+              <div class="chips">
+                <span class="chip"><span class="av">MC</span>Maya Chen<span class="chip-x">×</span></span>
+                <span class="chip"><span class="av">OP</span>Owen Park<span class="chip-x">×</span></span>
+                <span class="chip"><span class="av">PS</span>Priya Shah<span class="chip-x">×</span></span>
+              </div>
+              <input class="inp" placeholder="Add a person or email" />
+            </div>
+            <div>
+              <label class="lbl">Location</label>
+              <input class="inp" value="Room 2B · Video link included" />
+            </div>
+          </div>
+          <div class="m-foot">
+            <button class="cancel">Cancel</button>
+            <button class="primary">Create event</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wipe"></div>
+    <div class="caption">Before</div>
+  </div>
+  <script>
+    const tpl = document.getElementById("cal-bg");
+    document.querySelectorAll("[data-cal]").forEach((el) => el.prepend(tpl.content.cloneNode(true)));
+  </script>
+  <script src="runtime.js"></script>
+</body>
+</html>

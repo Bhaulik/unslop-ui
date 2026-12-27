@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Alder Academy — Buttons name the action</title>
+  <link rel="stylesheet" href="runtime.css" />
+  <style>
+    .app { height: 100%; display: flex; flex-direction: column; font-family: var(--font-ui); background: #f8f9fb; }
+    .topbar { height: 54px; padding: 0 36px; background: #fff; border-bottom: 1px solid #e5e7eb; display: flex; align-items: center; justify-content: space-between; }
+    .tb-l { display: flex; align-items: center; gap: 26px; }
+    .brand { font-size: 14.5px; font-weight: 650; letter-spacing: -0.02em; color: #111318; }
+    .links { display: flex; gap: 18px; font-size: 13px; color: #6b7280; }
+    .links .on { color: #111318; font-weight: 550; }
+    .term { font-size: 12.5px; color: #6b7280; }
+
+    .body { flex: 1; padding: 28px 36px; display: flex; flex-direction: column; }
+    h1 { margin: 0 0 18px; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; color: #111318; }
+    .sheet { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; overflow: hidden; flex: 1; display: flex; flex-direction: column; }
+    .row { flex: 1; display: flex; justify-content: space-between; align-items: center; padding: 0 24px; border-bottom: 1px solid #f0f1f4; gap: 20px; }
+    .row:last-child { border-bottom: 0; }
+    .title { font-size: 14.5px; font-weight: 550; color: #111318; }
+    .sub { font-size: 12.5px; color: #6b7280; margin-top: 3px; }
+    .btn { height: 34px; padding: 0 14px; border-radius: 7px; font: inherit; font-size: 13px; font-weight: 500; white-space: nowrap; }
+
+    /* BEFORE: Vague generic button labels */
+    .before .btn { background: #4f46e5; color: #fff; border: 0; min-width: 96px; }
+    .before .btn.sec { background: #f3f4f6; color: #374151; border: 1px solid #d1d5db; }
+
+    /* AFTER: Every button names its exact verb + object */
+    .after .btn { background: #fff; color: #111318; border: 1px solid #d5d9e2; box-shadow: 0 1px 2px rgba(16,24,40,0.03); }
+    .after .btn.pri { background: #111318; color: #fff; border-color: #111318; }
+    .after .btn.danger { background: #fff; color: #b91c1c; border-color: #fecaca; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <section class="pane before">
+      <div class="app before">
+        <header class="topbar">
+          <div class="tb-l"><span class="brand">Alder Academy</span><div class="links"><span class="on">Setup</span><span>Roster</span><span>Calendar</span></div></div>
+          <span class="term">Spring 2026</span>
+        </header>
+        <div class="body">
+          <h1>Term setup</h1>
+          <div class="sheet">
+            <div class="row"><div><div class="title">Invite faculty member</div><div class="sub">r.lindgren@alder.edu · Mathematics</div></div><button class="btn">Submit</button></div>
+            <div class="row"><div><div class="title">Spring term schedule</div><div class="sub">January 12 to March 27 · 11 weeks</div></div><button class="btn">OK</button></div>
+            <div class="row"><div><div class="title">Student roster CSV</div><div class="sub">148 students parsed from spring-roster.csv</div></div><button class="btn sec">Proceed</button></div>
+            <div class="row"><div><div class="title">Parent portal timetable</div><div class="sub">Visible to all enrolled families once live</div></div><button class="btn">Continue</button></div>
+            <div class="row"><div><div class="title">Fall 2025 Class 4B</div><div class="sub">24 students · Completed December 19</div></div><button class="btn sec">Confirm</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pane after">
+      <div class="app after">
+        <header class="topbar">
+          <div class="tb-l"><span class="brand">Alder Academy</span><div class="links"><span class="on">Setup</span><span>Roster</span><span>Calendar</span></div></div>
+          <span class="term">Spring 2026</span>
+        </header>
+        <div class="body">
+          <h1>Term setup</h1>
+          <div class="sheet">
+            <div class="row"><div><div class="title">Invite faculty member</div><div class="sub">r.lindgren@alder.edu · Mathematics</div></div><button class="btn pri">Send invite</button></div>
+            <div class="row"><div><div class="title">Spring term schedule</div><div class="sub">January 12 to March 27 · 11 weeks</div></div><button class="btn">Create term</button></div>
+            <div class="row"><div><div class="title">Student roster CSV</div><div class="sub">148 students parsed from spring-roster.csv</div></div><button class="btn">Import roster</button></div>
+            <div class="row"><div><div class="title">Parent portal timetable</div><div class="sub">Visible to all enrolled families once live</div></div><button class="btn">Publish schedule</button></div>
+            <div class="row"><div><div class="title">Fall 2025 Class 4B</div><div class="sub">24 students · Completed December 19</div></div><button class="btn danger">Archive class</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wipe"></div>
+    <div class="caption">Before</div>
+  </div>
+  <script src="runtime.js"></script>
+</body>
+</html>

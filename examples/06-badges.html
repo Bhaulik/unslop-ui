@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Freightline — Badges are for exceptions</title>
+  <link rel="stylesheet" href="runtime.css" />
+  <style>
+    .app { height: 100%; display: flex; flex-direction: column; font-family: var(--font-ui); }
+    .topbar { height: 54px; padding: 0 30px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #e5e7eb; background: #fff; }
+    .tb-l { display: flex; align-items: center; gap: 24px; }
+    .brand { font-weight: 650; font-size: 14px; letter-spacing: -0.02em; color: #111827; display: flex; align-items: center; gap: 8px; }
+    .links { display: flex; gap: 18px; font-size: 13px; color: #6b7280; }
+    .links .on { color: #111827; font-weight: 550; }
+    .btn { height: 32px; padding: 0 12px; border-radius: 7px; border: 0; font: inherit; font-size: 12.5px; font-weight: 500; }
+
+    .body { flex: 1; padding: 24px 30px; background: #f8f9fb; display: flex; flex-direction: column; }
+    .hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    h1 { margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -0.02em; color: #111318; }
+    .search { height: 32px; width: 210px; padding: 0 10px; border: 1px solid #e2e5ea; border-radius: 7px; background: #fff; font-size: 12.5px; color: #6b7280; display: flex; align-items: center; }
+
+    .sheet { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; overflow: hidden; flex: 1; display: flex; flex-direction: column; }
+    .th, .row { display: grid; grid-template-columns: 112px 1.2fr 1.1fr 90px 1.15fr; align-items: center; padding: 0 20px; }
+    .th { height: 38px; background: #fafbfc; border-bottom: 1px solid #eceef2; font-size: 12px; font-weight: 500; color: #6b7280; }
+    .row { flex: 1; border-bottom: 1px solid #f1f3f5; font-size: 13.5px; color: #1f2937; }
+    .row:last-child { border-bottom: 0; }
+    .id { font-family: var(--font-mono); font-size: 12.5px; color: #111827; font-weight: 500; }
+    .muted { color: #6b7280; font-size: 13px; }
+    .wt { font-family: var(--font-mono); font-size: 12.5px; color: #6b7280; font-variant-numeric: tabular-nums; }
+
+    /* BEFORE: Rainbow pills on every row */
+    .before .btn { background: #2563eb; color: #fff; }
+    .before .pill { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 600; }
+    .before .ok { background: #dcfce7; color: #166534; }
+    .before .go { background: #dbeafe; color: #1d4ed8; }
+    .before .out { background: #e0e7ff; color: #4338ca; }
+    .before .wait { background: #fef3c7; color: #92400e; }
+    .before .bad { background: #fee2e2; color: #b91c1c; }
+
+    /* AFTER: Only the single exception wears a badge */
+    .after .btn { background: #111318; color: #fff; }
+    .after .row.exc { background: #fef7f6; }
+    .after .status-plain { font-size: 13px; color: #6b7280; }
+    .after .badge-exc {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 550;
+      background: #fee2e2; color: #991b1b; border: 1px solid #fecaca;
+    }
+    .after .dot { width: 6px; height: 6px; border-radius: 999px; background: #dc2626; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <section class="pane before">
+      <div class="app before">
+        <header class="topbar">
+          <div class="tb-l">
+            <span class="brand">Freightline</span>
+            <div class="links"><span class="on">Shipments</span><span>Carriers</span><span>Warehouses</span></div>
+          </div>
+          <button class="btn">+ New Shipment</button>
+        </header>
+        <div class="body">
+          <div class="hdr"><h1>Shipments</h1><div class="search">Filter by order or city…</div></div>
+          <div class="sheet">
+            <div class="th"><span>Order</span><span>Destination</span><span>Carrier</span><span>Weight</span><span>Status</span></div>
+            <div class="row"><span class="id">FL-1842</span><span>Portland, OR</span><span class="muted">UPS Ground</span><span class="wt">4.2 kg</span><span><span class="pill ok">Delivered</span></span></div>
+            <div class="row"><span class="id">FL-1843</span><span>Boise, ID</span><span class="muted">FedEx 2Day</span><span class="wt">1.8 kg</span><span><span class="pill go">In transit</span></span></div>
+            <div class="row"><span class="id">FL-1844</span><span>Spokane, WA</span><span class="muted">UPS Ground</span><span class="wt">6.5 kg</span><span><span class="pill ok">Delivered</span></span></div>
+            <div class="row"><span class="id">FL-1845</span><span>Tacoma, WA</span><span class="muted">USPS Priority</span><span class="wt">0.9 kg</span><span><span class="pill wait">Label created</span></span></div>
+            <div class="row"><span class="id">FL-1846</span><span>Eugene, OR</span><span class="muted">UPS Ground</span><span class="wt">8.1 kg</span><span><span class="pill bad">Delayed</span></span></div>
+            <div class="row"><span class="id">FL-1847</span><span>Bend, OR</span><span class="muted">FedEx Express</span><span class="wt">2.4 kg</span><span><span class="pill out">Out for delivery</span></span></div>
+            <div class="row"><span class="id">FL-1848</span><span>Salem, OR</span><span class="muted">UPS Ground</span><span class="wt">3.0 kg</span><span><span class="pill ok">Delivered</span></span></div>
+            <div class="row"><span class="id">FL-1849</span><span>Yakima, WA</span><span class="muted">FedEx 2Day</span><span class="wt">5.3 kg</span><span><span class="pill go">In transit</span></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pane after">
+      <div class="app after">
+        <header class="topbar">
+          <div class="tb-l">
+            <span class="brand">Freightline</span>
+            <div class="links"><span class="on">Shipments</span><span>Carriers</span><span>Warehouses</span></div>
+          </div>
+          <button class="btn">Create label</button>
+        </header>
+        <div class="body">
+          <div class="hdr"><h1>Shipments</h1><div class="search">Filter by order or city…</div></div>
+          <div class="sheet">
+            <div class="th"><span>Order</span><span>Destination</span><span>Carrier</span><span>Weight</span><span>Status</span></div>
+            <div class="row"><span class="id">FL-1842</span><span>Portland, OR</span><span class="muted">UPS Ground</span><span class="wt">4.2 kg</span><span class="status-plain">Delivered Dec 18</span></div>
+            <div class="row"><span class="id">FL-1843</span><span>Boise, ID</span><span class="muted">FedEx 2Day</span><span class="wt">1.8 kg</span><span class="status-plain">Arrives Dec 23</span></div>
+            <div class="row"><span class="id">FL-1844</span><span>Spokane, WA</span><span class="muted">UPS Ground</span><span class="wt">6.5 kg</span><span class="status-plain">Delivered Dec 19</span></div>
+            <div class="row"><span class="id">FL-1845</span><span>Tacoma, WA</span><span class="muted">USPS Priority</span><span class="wt">0.9 kg</span><span class="status-plain">Label created</span></div>
+            <div class="row exc"><span class="id">FL-1846</span><span>Eugene, OR</span><span class="muted">UPS Ground</span><span class="wt">8.1 kg</span><span><span class="badge-exc"><i class="dot"></i>Delayed · Weather</span></span></div>
+            <div class="row"><span class="id">FL-1847</span><span>Bend, OR</span><span class="muted">FedEx Express</span><span class="wt">2.4 kg</span><span class="status-plain">Out for delivery</span></div>
+            <div class="row"><span class="id">FL-1848</span><span>Salem, OR</span><span class="muted">UPS Ground</span><span class="wt">3.0 kg</span><span class="status-plain">Delivered Dec 20</span></div>
+            <div class="row"><span class="id">FL-1849</span><span>Yakima, WA</span><span class="muted">FedEx 2Day</span><span class="wt">5.3 kg</span><span class="status-plain">Arrives Dec 24</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wipe"></div>
+    <div class="caption">Before</div>
+  </div>
+  <script src="runtime.js"></script>
+</body>
+</html>

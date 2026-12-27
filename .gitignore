@@ -1,0 +1,20 @@
+.DS_Store
+node_modules/
+.playwright/
+*.log
+.env
+.env.*
+tmp/
+.cache/
+dist/
+
+# HyperFrames caches and local state
+video/.hyperframes/
+video/.media/
+video/.thumbnails/
+video/.waveform-cache/
+
+# Not used by the current video
+video/assets/audio/bgm.wav
+video/assets/audio/chime.mp3
+video/assets/screens/

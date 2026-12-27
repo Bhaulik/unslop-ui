@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Stockroom — Don't invent numbers</title>
+  <link rel="stylesheet" href="runtime.css" />
+  <style>
+    .app { height: 100%; display: flex; flex-direction: column; font-family: var(--font-ui); background: #fff; color: #111318; }
+    .nav { height: 60px; padding: 0 44px; border-bottom: 1px solid #eef0f3; display: flex; align-items: center; justify-content: space-between; }
+    .brand { font-size: 15px; font-weight: 650; letter-spacing: -0.02em; }
+    .links { display: flex; gap: 22px; font-size: 13.5px; color: #6b7280; }
+    .hero { flex: 1; padding: 38px 44px; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: center; }
+
+    /* BEFORE: Made-up precision stats with zero source */
+    .before { background: #fafafa; font-family: Inter, sans-serif; }
+    .before h1 { margin: 0 0 12px; font-size: 36px; line-height: 1.08; letter-spacing: -0.03em; font-weight: 800; color: #111827; }
+    .before .lead { margin: 0 0 22px; font-size: 14.5px; line-height: 1.5; color: #4b5563; }
+    .before .cta { padding: 11px 20px; border: 0; border-radius: 9px; background: #4f46e5; color: #fff; font: inherit; font-size: 13.5px; font-weight: 600; }
+    .before .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .before .scard { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 20px; box-shadow: 0 6px 18px rgba(15,23,42,0.05); }
+    .before .scard b { display: block; font-size: 30px; letter-spacing: -0.03em; color: #4f46e5; margin-bottom: 4px; }
+    .before .scard span { font-size: 12.5px; color: #6b7280; }
+
+    /* AFTER: Real product screen showing concrete stock data */
+    .after h1 { margin: 0 0 14px; font-size: 38px; line-height: 1.06; letter-spacing: -0.035em; font-weight: 600; color: #111318; }
+    .after .lead { margin: 0 0 26px; font-size: 15px; line-height: 1.55; color: #525866; max-width: 390px; }
+    .after .btns { display: flex; gap: 10px; }
+    .after .cta { height: 40px; padding: 0 18px; border: 0; border-radius: 8px; background: #111318; color: #fff; font: inherit; font-size: 13.5px; font-weight: 500; }
+    .after .sec { height: 40px; padding: 0 16px; border: 1px solid #dcdfe6; border-radius: 8px; background: #fff; color: #111318; font: inherit; font-size: 13.5px; font-weight: 500; }
+
+    .after .device { background: #f7f8fa; border: 1px solid #e5e7eb; border-radius: 14px; padding: 18px; box-shadow: 0 14px 36px rgba(15,23,42,0.06); }
+    .after .dcard { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; overflow: hidden; }
+    .after .dhead { padding: 14px 18px; border-bottom: 1px solid #eef0f3; display: flex; justify-content: space-between; align-items: center; }
+    .after .dhead b { font-size: 13.5px; font-weight: 600; }
+    .after .dhead span { font-size: 12px; color: #6b7280; }
+    .after .srow { display: flex; justify-content: space-between; align-items: center; padding: 13px 18px; border-bottom: 1px solid #f1f3f5; font-size: 13.5px; }
+    .after .srow:last-child { border-bottom: 0; }
+    .after .srow b { font-weight: 500; color: #111318; }
+    .after .srow .sku { display: block; font-size: 11.5px; color: #9ca3af; margin-top: 1px; }
+    .after .qty { font-family: var(--font-mono); font-size: 12.5px; color: #4b5563; font-variant-numeric: tabular-nums; }
+    .after .warn { font-size: 12px; font-weight: 550; color: #b45309; background: #fef3c7; border: 1px solid #fde68a; padding: 3px 8px; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <section class="pane before">
+      <div class="app before">
+        <header class="nav"><span class="brand">Stockroom</span><div class="links"><span>Product</span><span>Pricing</span><span>Sign in</span></div></header>
+        <div class="hero">
+          <div>
+            <h1>Stock counts for small shops</h1>
+            <p class="lead">Scan any shelf with your phone and automate purchasing decisions with AI-powered accuracy.</p>
+            <button class="cta">Start free trial</button>
+          </div>
+          <div class="stats">
+            <div class="scard"><b>6,545+</b><span>Happy shopkeepers</span></div>
+            <div class="scard"><b>99.94%</b><span>Shelf accuracy rate</span></div>
+            <div class="scard"><b>7.4×</b><span>Faster stock counts</span></div>
+            <div class="scard"><b>$42,800</b><span>Avg annual savings</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pane after">
+      <div class="app after">
+        <header class="nav"><span class="brand">Stockroom</span><div class="links"><span>Product</span><span>Pricing</span><span>Sign in</span></div></header>
+        <div class="hero">
+          <div>
+            <h1>Know what to reorder before you run out</h1>
+            <p class="lead">Scan a shelf with your phone to update stock levels and see what needs to go on tomorrow’s supplier order.</p>
+            <div class="btns">
+              <button class="cta">Start counting</button>
+              <button class="sec">See sample store</button>
+            </div>
+          </div>
+          <div class="device">
+            <div class="dcard">
+              <div class="dhead"><b>Morning shelf check</b><span>Updated 7:42 AM</span></div>
+              <div class="srow"><div><b>Oat milk, barista 1L</b><span class="sku">Dairy cooler · Aisle 1</span></div><span class="qty">6 left</span></div>
+              <div class="srow"><div><b>Country sourdough</b><span class="sku">Bakery rack · Daily</span></div><span class="qty">2 left</span></div>
+              <div class="srow"><div><b>Pasture-raised eggs, doz</b><span class="sku">Dairy cooler · Aisle 1</span></div><span class="warn">Order today</span></div>
+              <div class="srow"><div><b>Espresso blend, 340g</b><span class="sku">Coffee wall · Aisle 2</span></div><span class="qty">14 left</span></div>
+              <div class="srow"><div><b>Roasted almond butter</b><span class="sku">Pantry · Aisle 3</span></div><span class="qty">9 left</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wipe"></div>
+    <div class="caption">Before</div>
+  </div>
+  <script src="runtime.js"></script>
+</body>
+</html>

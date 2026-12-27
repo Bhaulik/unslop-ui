@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+        @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-400.woff2") format("woff2"); font-weight: 400; font-display: block; }
+        @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-700.woff2") format("woff2"); font-weight: 700; font-display: block; }
+        #root { position: absolute; inset: 0; background: #0c0c0e; color: #f5f5f7; font-family: "Inter", sans-serif; overflow: hidden; }
+        .r09-head { position: absolute; left: 120px; right: 120px; top: 292px; }
+        .r09-state { position: relative; height: 44px; margin-bottom: 8px; }
+        .r09-state span { position: absolute; left: 0; top: 0; font-size: 34px; line-height: 44px; font-weight: 700; }
+        .r09-before { color: #8e8e93; }
+        .r09-after-label { color: #f5f5f7; opacity: 0; }
+        .r09-h2 { font-size: 56px; font-weight: 700; line-height: 1.1; letter-spacing: -0.035em; white-space: nowrap; color: #f5f5f7; }
+        .r09-stage { position: absolute; left: 120px; top: 452px; width: 840px; height: 1468px; }
+        .r09-screen { position: relative; width: 840px; height: 1468px; border-radius: 48px 48px 0 0; overflow: hidden; background: #ffffff; box-shadow: 0 0 0 2px #2c2c2e; }
+        .r09-img { position: absolute; left: 0; top: 0; width: 840px; height: 1486px; display: block; }
+        .r09-after { position: absolute; inset: 0; overflow: hidden; clip-path: inset(0 100% 0 0); }
+        .r09-blade { position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: #f5f5f7; opacity: 0; }
+      </style>
+      <div id="root" data-composition-id="rule-09" data-width="1080" data-height="1920">
+        <div id="r09-head" class="r09-head">
+          <div class="r09-state">
+            <span id="r09-pb" class="r09-before">Before</span>
+            <span id="r09-pa" class="r09-after-label">After</span>
+          </div>
+          <h2 class="r09-h2">Don't invent trust stats</h2>
+        </div>
+        <div class="r09-stage">
+          <div id="r09-phone" class="r09-screen">
+            <img class="r09-img" src="assets/mobile/09-invented-numbers-before.png" alt="Before" />
+            <div id="r09-after" class="r09-after">
+              <img class="r09-img" src="assets/mobile/09-invented-numbers-after.png" alt="After" />
+            </div>
+            <div id="r09-blade" class="r09-blade" data-layout-ignore></div>
+          </div>
+        </div>
+      </div>
+      <script>
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#r09-head", { opacity: 0.9, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" }, 0);
+        tl.fromTo("#r09-after", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.58, ease: "power3.inOut" }, 1.846);
+        tl.set("#r09-blade", { opacity: 1 }, 1.846);
+        tl.fromTo("#r09-blade", { x: 0 }, { x: 837, duration: 0.58, ease: "power3.inOut" }, 1.846);
+        tl.to("#r09-blade", { opacity: 0, duration: 0.12, ease: "power2.out" }, 2.426);
+        tl.to("#r09-pb", { opacity: 0, duration: 0.12, ease: "power2.out" }, 2.006);
+        tl.to("#r09-pa", { opacity: 1, duration: 0.16, ease: "power3.out" }, 2.126);
+        window.__timelines["rule-09"] = tl;
+        tl.seek(0);
+      </script>
+    </template>
+  </body>
+</html>

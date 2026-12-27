@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Keystone — No glows or gradients</title>
+  <link rel="stylesheet" href="runtime.css" />
+  <style>
+    .app { height: 100%; display: flex; flex-direction: column; font-family: var(--font-ui); }
+    .nav { height: 56px; padding: 0 36px; display: flex; align-items: center; justify-content: space-between; }
+    .nav-l { display: flex; align-items: center; gap: 26px; font-size: 13px; }
+    .brand { font-weight: 650; font-size: 14.5px; letter-spacing: -0.02em; }
+    .body { flex: 1; padding: 26px 36px 32px; display: flex; flex-direction: column; }
+    .hdr { margin-bottom: 24px; }
+    .hdr h1 { margin: 0 0 6px; font-size: 26px; font-weight: 600; letter-spacing: -0.03em; }
+    .hdr p { margin: 0; font-size: 13.5px; }
+    .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; flex: 1; }
+    .plan { border-radius: 12px; padding: 26px; display: flex; flex-direction: column; }
+
+    /* BEFORE: Neon glows, purple-pink gradients, low-contrast gradient price box */
+    .before {
+      background: radial-gradient(circle at 20% 20%, rgba(124, 58, 237, 0.35), transparent 45%),
+                  radial-gradient(circle at 80% 75%, rgba(236, 72, 153, 0.3), transparent 45%),
+                  #090914;
+      color: #f8fafc;
+    }
+    .before .nav { border-bottom: 1px solid rgba(168, 85, 247, 0.25); }
+    .before .links { display: flex; gap: 18px; color: #a5b4fc; }
+    .before .hdr h1 { background: linear-gradient(90deg, #c084fc, #f472b6, #60a5fa); -webkit-background-clip: text; color: transparent; }
+    .before .hdr p { color: #a5b4fc; }
+    .before .plan { background: rgba(23, 21, 44, 0.85); border: 1px solid rgba(168, 85, 247, 0.45); box-shadow: 0 0 42px rgba(139, 92, 246, 0.28); }
+    .before .plan.pro { border-color: #ec4899; box-shadow: 0 0 60px rgba(236, 72, 153, 0.38); }
+    .before .pname { font-size: 18px; font-weight: 700; background: linear-gradient(90deg, #e879f9, #818cf8); -webkit-background-clip: text; color: transparent; margin-bottom: 14px; }
+    .before .pbox { border-radius: 12px; padding: 18px; background: linear-gradient(135deg, #6366f1, #ec4899); margin-bottom: 18px; box-shadow: 0 8px 28px rgba(236, 72, 153, 0.4); }
+    .before .pbox b { display: block; font-size: 40px; letter-spacing: -0.04em; color: rgba(255,255,255,0.92); }
+    .before .pbox span { font-size: 12.5px; color: rgba(255,255,255,0.8); }
+    .before .feat { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid rgba(168, 85, 247, 0.18); font-size: 13px; color: #e2e8f0; }
+    .before .cta { margin-top: auto; width: 100%; height: 42px; border: 0; border-radius: 10px; font: inherit; font-size: 13.5px; font-weight: 650; color: #fff; background: linear-gradient(90deg, #6366f1, #ec4899); box-shadow: 0 0 26px rgba(236, 72, 153, 0.55); }
+    .before .cta.sec { background: rgba(139, 92, 246, 0.2); border: 1px solid rgba(168, 85, 247, 0.5); box-shadow: none; }
+
+    /* AFTER: Precision Linear / Vercel dark mode — solid surfaces, hairline borders, high contrast */
+    .after { background: #0c0d10; color: #f3f4f6; }
+    .after .nav { border-bottom: 1px solid rgba(255, 255, 255, 0.08); background: #0c0d10; }
+    .after .links { display: flex; gap: 20px; color: #8b91a0; }
+    .after .links .on { color: #f3f4f6; font-weight: 500; }
+    .after .hdr h1 { color: #f9fafb; }
+    .after .hdr p { color: #8b91a0; }
+    .after .plan { background: #13151a; border: 1px solid rgba(255, 255, 255, 0.08); }
+    .after .plan.pro { background: #161920; border-color: rgba(255, 255, 255, 0.18); }
+    .after .ptop { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .after .pname { font-size: 16px; font-weight: 600; color: #f9fafb; letter-spacing: -0.015em; }
+    .after .cur { font-size: 12px; color: #8b91a0; }
+    .after .pbox { background: #0f1116; border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 9px; padding: 16px 18px; margin-bottom: 18px; }
+    .after .pbox .amt { font-size: 38px; font-weight: 600; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; color: #fff; line-height: 1.05; }
+    .after .pbox .per { font-size: 13px; color: #8b91a0; font-weight: 400; margin-left: 4px; }
+    .after .pbox .cap { font-size: 12.5px; color: #8b91a0; margin-top: 6px; }
+    .after .feat { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06); font-size: 13.5px; }
+    .after .feat span:first-child { color: #d1d5db; }
+    .after .feat span:last-child { color: #8b91a0; font-family: var(--font-mono); font-size: 12.5px; }
+    .after .cta { margin-top: auto; width: 100%; height: 40px; border: 0; border-radius: 8px; font: inherit; font-size: 13.5px; font-weight: 550; }
+    .after .cta.pri { background: #f9fafb; color: #0c0d10; }
+    .after .cta.sec { background: transparent; color: #d1d5db; border: 1px solid rgba(255, 255, 255, 0.14); }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <section class="pane before">
+      <div class="app before">
+        <header class="nav">
+          <div class="nav-l"><span class="brand">Keystone Cloud</span><div class="links"><span>Overview</span><span>Backups</span><span>Billing</span></div></div>
+        </header>
+        <div class="body">
+          <div class="hdr"><h1>Choose your plan</h1><p>Scale automated snapshots and encrypted storage across your workspace.</p></div>
+          <div class="plans">
+            <div class="plan">
+              <div class="pname">Starter</div>
+              <div class="pbox"><b>$12</b><span>per month · up to 3 seats</span></div>
+              <div class="feat"><span>Snapshots</span><span>Daily</span></div>
+              <div class="feat"><span>Storage</span><span>500 GB</span></div>
+              <div class="feat"><span>Retention</span><span>30 days</span></div>
+              <button class="cta sec">Current plan</button>
+            </div>
+            <div class="plan pro">
+              <div class="pname">Studio</div>
+              <div class="pbox"><b>$29</b><span>per month · up to 10 seats</span></div>
+              <div class="feat"><span>Snapshots</span><span>Every hour</span></div>
+              <div class="feat"><span>Storage</span><span>2 TB</span></div>
+              <div class="feat"><span>Retention</span><span>1 year</span></div>
+              <button class="cta">Upgrade to Studio</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pane after">
+      <div class="app after">
+        <header class="nav">
+          <div class="nav-l"><span class="brand">Keystone</span><div class="links"><span>Overview</span><span>Backups</span><span class="on">Billing</span></div></div>
+        </header>
+        <div class="body">
+          <div class="hdr"><h1>Plans</h1><p>Automated snapshots and encrypted storage, billed monthly.</p></div>
+          <div class="plans">
+            <div class="plan">
+              <div class="ptop"><span class="pname">Starter</span><span class="cur">Current plan</span></div>
+              <div class="pbox"><div class="amt">$12<span class="per">/ month</span></div><div class="cap">Up to 3 team members</div></div>
+              <div class="feat"><span>Snapshots</span><span>Daily</span></div>
+              <div class="feat"><span>Storage</span><span>500 GB</span></div>
+              <div class="feat"><span>Retention</span><span>30 days</span></div>
+              <button class="cta sec">Manage Starter</button>
+            </div>
+            <div class="plan pro">
+              <div class="ptop"><span class="pname">Studio</span></div>
+              <div class="pbox"><div class="amt">$29<span class="per">/ month</span></div><div class="cap">Up to 10 team members</div></div>
+              <div class="feat"><span>Snapshots</span><span>Hourly</span></div>
+              <div class="feat"><span>Storage</span><span>2 TB</span></div>
+              <div class="feat"><span>Retention</span><span>365 days</span></div>
+              <button class="cta pri">Upgrade to Studio</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wipe"></div>
+    <div class="caption">Before</div>
+  </div>
+  <script src="runtime.js"></script>
+</body>
+</html>

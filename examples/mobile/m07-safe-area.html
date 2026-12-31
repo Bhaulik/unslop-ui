@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=390" />
+  <title>Phone M07: Respect the edges of the phone</title>
+  <link rel="stylesheet" href="mobile.css" />
+  <link rel="stylesheet" href="phone.css" />
+  <style>
+    .phone { --brand: #0a5fb4; }
+    .hero { background: #0a5fb4; color: #fff; }
+    .hero h1 { margin: 0; font-size: 34px; letter-spacing: -.03em; line-height: 1.05; }
+    .cam { position: absolute; left: 50%; top: 11px; width: 118px; height: 34px; margin-left: -59px; border-radius: 99px; background: #000; z-index: 3; }
+    .bad .cta { position: absolute; left: 0; right: 0; bottom: 0; border-radius: 0; height: 46px; align-items: flex-end; padding-bottom: 3px; }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <div class="pane before">
+<div class="scr bad"><div class="cam"></div><div class="hero" style="padding:14px 16px 22px"><h1>Skye ferry<br>to Mallaig</h1></div><div class="li" style=""><div><b>Leaves</b><small>Today</small></div><span class="end">2:40 PM</span></div><div class="li" style=""><div><b>Arrives</b></div><span class="end">3:25 PM</span></div><div class="li" style=""><div><b>Car</b><small>Up to 5 m</small></div><span class="end">1</span></div><div class="li" style=""><div><b>Adults</b></div><span class="end">2</span></div><div class="cta">Show ticket</div><div class="home"></div></div>
+    </div>
+    <div class="pane after">
+<div class="scr"><div class="cam"></div><div class="hero" style="padding-bottom:24px"><div class="status" style=""><span>9:41</span><span>LTE</span></div><h1 style="padding:14px 20px 0">Skye ferry<br>to Mallaig</h1></div><div class="grow"><div class="li" style=""><div><b>Leaves</b><small>Today</small></div><span class="end">2:40 PM</span></div><div class="li" style=""><div><b>Arrives</b></div><span class="end">3:25 PM</span></div><div class="li" style=""><div><b>Car</b><small>Up to 5 m</small></div><span class="end">1</span></div><div class="li" style=""><div><b>Adults</b></div><span class="end">2</span></div></div><div class="foot"><div class="cta">Show ticket</div></div><div class="home"></div></div>
+    </div>
+  </div>
+  <script>document.body.dataset.state = new URLSearchParams(location.search).get("state") || "before";</script>
+</body>
+</html>

@@ -1,12 +1,15 @@
 ---
-name: unslop-ui
+name: unslop
 description: >
-  Audit and fix AI-generated or generic UI so it stops looking AI-slopped.
-  Applies 50 unslop rules from parts 1 to 5. Use when the user says
-  "unslop", "this looks AI-generated", "clean up the UI", "make this look designed",
-  "remove slop", or asks to improve a screen, list, form, modal, or loading state.
+  Clean up work that looks AI-generated: websites, phone apps and video edits.
+  Use when the user says "unslop", "this looks AI-generated", "make this look
+  designed" or "make this video less generic".
 ---
 
-Canonical skill lives in [skills/unslop-ui/SKILL.md](skills/unslop-ui/SKILL.md). Agents should load that file.
+Read the one that fits and follow it:
 
-Read and follow `skills/unslop-ui/SKILL.md`.
+- Websites and web apps: `skills/unslop-web/SKILL.md`
+- Phone screens and apps: `skills/unslop-mobile/SKILL.md`
+- Video edits and motion graphics: `skills/unslop-video/SKILL.md`
+
+If a project has more than one, work on what the user pointed at.

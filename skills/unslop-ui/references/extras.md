@@ -7,8 +7,12 @@ Apply these after the 50 core rules. They come from the same family of critiques
 - AI writes like an ad campaign, like the reader already has context, or like it is being funny on purpose. Rewrite to literal product language.
 - Buttons name the exact action. The toast uses the same verb ("Create booking" → "Booking created").
 - One term per concept on every surface. Do not leak enum names, route paths, or internal jargon.
-- Put secondary explanation in a tooltip, not a sublabel.
+- Cut secondary explanation. If people need it to decide, show it. Never leave it only in a tooltip, because touch screens have no hover.
 - Do not invent metrics, testimonials, logos, or urgency.
+- Two-tone headlines, the same CTA repeated down the page, and a sparkle on every AI button are marketing tells. Cut the decoration on a new or unbranded page. On an established brand, keep the house headline treatment and house CTA, and list them.
+- Tiny type, sparkles, and status dots inside a product mock or a customer screenshot are not page chrome.
+- A promo bar can keep its offer. Separate the facts with layout, not a pipe or a middle dot.
+- A skeleton mock or a preview that does not match the spec is unfinished, not a finished screen.
 
 ## Surfaces
 

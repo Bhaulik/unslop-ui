@@ -1,13 +1,16 @@
 {
-  "name": "unslop-ui",
-  "version": "1.0.0",
+  "name": "unslop",
+  "version": "2.0.0",
   "private": true,
-  "description": "A personal skill for cleaning AI-generated UI, with before/after teaching screens.",
+  "description": "Three agent skills for cleaning up AI-looking websites, phone apps and videos, with before and after examples.",
   "scripts": {
     "gallery": "python3 -m http.server 4173",
-    "scan": "python3 skills/unslop-ui/scripts/scan.py",
+    "scan": "python3 skills/unslop-web/scripts/scan.py",
     "gifs": "node scripts/capture-gifs.mjs",
-    "install-skill": "bash ./install.sh"
+    "install-skill": "bash ./install.sh",
+    "check-video": "python3 skills/unslop-video/scripts/check_video.py",
+    "build-skills": "python3 scripts/build_skills.py",
+    "phone-gifs": "node scripts/capture-phone-gifs.mjs"
   },
   "devDependencies": {
     "playwright": "^1.49.0"

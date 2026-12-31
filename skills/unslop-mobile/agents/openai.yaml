@@ -1,0 +1,5 @@
+interface:
+  display_name: Unslop Mobile
+  short_description: Clean up AI-looking phone screens and apps
+policy:
+  allow_implicit_invocation: true

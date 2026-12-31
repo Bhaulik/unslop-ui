@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=390" />
+  <title>Phone M18: Use the phone’s own controls</title>
+  <link rel="stylesheet" href="mobile.css" />
+  <link rel="stylesheet" href="phone.css" />
+  <style>
+    .phone { --brand: #7b2d8b; }
+    .cust { margin: 0 20px; border: 1px solid #c9cdd4; font-size: 12px; }
+    .cust .g { display: grid; grid-template-columns: repeat(7, 1fr); }
+    .cust .g span { border: 1px solid #e7e9ed; padding: 6px 0; text-align: center; }
+    .cust .x { background: #7b2d8b; color: #fff; }
+    .w { display: flex; justify-content: space-around; padding: 9px 30px; font-size: 22px; color: #656b76; }
+    .w span { flex: 1; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <div class="pane before">
+<div class="scr" style=""><div class="status" style=""><span>9:41</span><span>LTE</span></div><div class="hd"><h1>Vet visit</h1></div><div class="li" style=""><div><b>Biscuit</b><small>Rabbit</small></div><span class="end"></span></div><div style="padding:18px 20px 8px;font-size:13px">Select date*</div><div class="cust"><div style="display:flex;justify-content:space-between;padding:7px;background:#f1e6f3"><span>«  ‹</span><b>March 2026</b><span>›  »</span></div><div class="g"><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class="">1</span><span class="">2</span><span class="">3</span><span class="">4</span><span class="">5</span><span class="">6</span><span class="">7</span><span class="">8</span><span class="">9</span><span class="">10</span><span class="">11</span><span class="">12</span><span class="">13</span><span class="x">14</span><span class="">15</span><span class="">16</span><span class="">17</span><span class="">18</span><span class="">19</span><span class="">20</span><span class="">21</span><span class="">22</span><span class="">23</span><span class="">24</span><span class="">25</span><span class="">26</span><span class="">27</span><span class="">28</span><span class="">29</span><span class="">30</span><span class="">31</span></div><div style="padding:7px;text-align:right">Clear &nbsp; Apply</div></div><div class="home"></div></div>
+    </div>
+    <div class="pane after">
+<div class="scr" style=""><div class="status" style=""><span>9:41</span><span>LTE</span></div><div class="hd"><h1>Vet visit</h1></div><div class="li" style=""><div><b>Biscuit</b><small>Rabbit</small></div><span class="end"></span></div><div class="li" style=""><div><b>Date</b></div><span class="end"><span style="color:#7b2d8b">Mar 3, 2026</span></span></div><div class="dim"></div><div class="sheet" style="padding:18px 20px 34px"><div class="hd" style="padding:0 0 10px"><h2 style="font-size:22px">Date</h2><span style="color:#7b2d8b;font-weight:600">Done</span></div><div class="w" style="opacity:0.25"><span>Dec</span><span>31</span><span>2023</span></div><div class="w" style="opacity:0.45"><span>Jan</span><span>1</span><span>2024</span></div><div class="w" style="opacity:0.7"><span>Feb</span><span>2</span><span>2025</span></div><div class="w" style="background:#eef0f3;border-radius:12px;color:#16181d;font-weight:600;opacity:1"><span>Mar</span><span>3</span><span>2026</span></div><div class="w" style="opacity:0.7"><span>Apr</span><span>4</span><span>2027</span></div><div class="w" style="opacity:0.45"><span>May</span><span>5</span><span>2028</span></div><div class="w" style="opacity:0.25"><span>Jun</span><span>6</span><span>2029</span></div></div><div class="home"></div></div>
+    </div>
+  </div>
+  <script>document.body.dataset.state = new URLSearchParams(location.search).get("state") || "before";</script>
+</body>
+</html>

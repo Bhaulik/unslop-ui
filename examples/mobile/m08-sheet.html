@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=390" />
+  <title>Phone M08: Use a sheet, not a floating box</title>
+  <link rel="stylesheet" href="mobile.css" />
+  <link rel="stylesheet" href="phone.css" />
+  <style>
+    .phone { --brand: #a3123f; }
+    .box { position: absolute; left: 44px; right: 44px; top: 270px; background: #fff; border-radius: 6px; padding: 14px; font-size: 13px; }
+    .box h2 { margin: 0 0 10px; font-size: 14px; }
+    .box u { display: inline-block; text-decoration: none; border: 1px solid #ccd0d6; padding: 5px 8px; margin: 0 4px 6px 0; font-size: 11px; }
+    .slot { height: 56px; border-radius: 12px; background: #f1f3f5; display: grid; place-items: center; font-weight: 600; }
+    .slot.on { background: #a3123f; color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <div class="pane before">
+<div class="scr" style=""><div class="status" style=""><span>9:41</span><span>LTE</span></div><div class="hd"><h1>Haircuts</h1></div><div class="li" style=""><div><b>Dry cut</b><small>30 min</small></div><span class="end">$28</span></div><div class="li" style=""><div><b>Wash and cut</b><small>45 min</small></div><span class="end">$36</span></div><div class="li" style=""><div><b>Beard trim</b><small>15 min</small></div><span class="end">$14</span></div><div class="li" style=""><div><b>Kids’ cut</b><small>20 min</small></div><span class="end">$18</span></div><div class="dim"></div><div class="box"><span style="float:right"><svg width="12" height="12" viewBox="0 0 24 24" style="" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><h2>Select a time</h2><u>9:00 AM</u><u>10:30 AM</u><u>1:00 PM</u><u>3:30 PM</u><div style="text-align:right;margin-top:10px"><u>Cancel</u><u style="background:#a3123f;color:#fff;margin:0">OK</u></div></div><div class="home"></div></div>
+    </div>
+    <div class="pane after">
+<div class="scr" style=""><div class="status" style=""><span>9:41</span><span>LTE</span></div><div class="hd"><h1>Haircuts</h1></div><div class="li" style=""><div><b>Dry cut</b><small>30 min</small></div><span class="end">$28</span></div><div class="li" style=""><div><b>Wash and cut</b><small>45 min</small></div><span class="end">$36</span></div><div class="li" style=""><div><b>Beard trim</b><small>15 min</small></div><span class="end">$14</span></div><div class="li" style=""><div><b>Kids’ cut</b><small>20 min</small></div><span class="end">$18</span></div><div class="dim"></div><div class="sheet" style="padding:18px 20px 34px"><div class="hd" style="padding:0 0 18px"><h2 style="font-size:22px">Wash and cut</h2><span style="color:#a3123f">Cancel</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px"><div class="slot ">9:00 AM</div><div class="slot on">10:30 AM</div><div class="slot ">1:00 PM</div><div class="slot ">3:30 PM</div></div><div class="cta">Book 10:30 AM</div></div><div class="home"></div></div>
+    </div>
+  </div>
+  <script>document.body.dataset.state = new URLSearchParams(location.search).get("state") || "before";</script>
+</body>
+</html>

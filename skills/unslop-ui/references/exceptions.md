@@ -13,12 +13,15 @@ Gokhan's note after the first video: none of these rules should be followed blin
 | Full-row click | The row leads nowhere; or the product needs text selection as the primary action |
 | Skeleton | A refetch can keep current content; do not replace live data with bones |
 | Toast | The result is out of sight, can be undone, or failed |
-| Arrow or chevron | A row that opens a page, a pager, a link that leaves the site |
-| Grid background | A canvas, floor plan or chart where the grid is used |
+| Arrow or chevron | A row that opens a page, a pager, a link that leaves the site, or a house CTA chevron on an established brand |
+| Grid background | A canvas, floor plan, chart, or product illustration where the grid is used |
 | Motion on entry | It explains a change the person just caused |
 | Beige, serif or default font | The brand chose it and uses it elsewhere |
 | Numbered list | The order is real, or people refer to items by number |
-| Cute or branded copy | Marketing pages with a chosen voice. Product UI still prefers literal names |
+| Cute or branded copy | Marketing pages with a chosen voice, including house AI words such as seamlessly or unlock. Product UI still prefers literal names |
+| House gradient or palette | The brand already owns it, even when the palette is loud |
+| Mock product UI or a customer screenshot | The chrome belongs to the pictured product, not the page you are reviewing |
+| Catalog count or footnoted figure | "17,500 voices" or a named customer claim with a source |
 
 ## Do not "fix" these by moving the slop
 

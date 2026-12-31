@@ -1,0 +1,5 @@
+interface:
+  display_name: Unslop Web
+  short_description: Clean up AI-looking websites and web apps
+policy:
+  allow_implicit_invocation: true

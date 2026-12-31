@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=390" />
+  <title>Phone M14: Do not hide help behind hover</title>
+  <link rel="stylesheet" href="mobile.css" />
+  <link rel="stylesheet" href="phone.css" />
+  <style>
+    .phone { --brand: #6b4a1f; }
+    .f { padding: 14px 20px; border-top: 1px solid #eceef1; }
+    .f b { display: flex; align-items: center; gap: 7px; }
+    .v { font-size: 22px; margin-top: 3px; }
+    .tip { position: absolute; left: 130px; top: 214px; width: 240px; background: #16181d; color: #fff; font-size: 12px; padding: 9px 11px; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <div class="pane before">
+<div class="scr" style=""><div class="status" style=""><span>9:41</span><span>LTE</span></div><div class="hd"><h1>Electricity</h1></div><div class="f"><b>Standing charge <svg width="15" height="15" viewBox="0 0 24 24" style="" aria-hidden="true"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM12 11v6M12 7.5v.01"/></svg></b><div class="v">$0.53</div></div><div class="f"><b>Unit rate <svg width="15" height="15" viewBox="0 0 24 24" style="" aria-hidden="true"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM12 11v6M12 7.5v.01"/></svg></b><div class="v">$0.24</div></div><div class="f"><b>Estimated read <svg width="15" height="15" viewBox="0 0 24 24" style="" aria-hidden="true"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM12 11v6M12 7.5v.01"/></svg></b><div class="v">14,208</div></div><div class="f"><b>Exit fee <svg width="15" height="15" viewBox="0 0 24 24" style="" aria-hidden="true"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM12 11v6M12 7.5v.01"/></svg></b><div class="v">$50.00</div></div><div class="tip">Hover for more information about this item</div><div class="home"></div></div>
+    </div>
+    <div class="pane after">
+<div class="scr" style=""><div class="status" style=""><span>9:41</span><span>LTE</span></div><div class="hd"><h1>Electricity</h1></div><div class="f"><b>Standing charge</b><div class="v">$0.53 a day</div><small class="mut">You pay this even if you use nothing.</small></div><div class="f"><b>Unit rate</b><div class="v">$0.24 per kWh</div><small class="mut">One wash uses about 1 kWh.</small></div><div class="f"><b>Meter read</b><div class="v">14,208</div><small class="mut">Our estimate. Send yours by Jan 6.</small></div><div class="f"><b>Exit fee</b><div class="v">$50.00</div><small class="mut">Only if you leave before June 30.</small></div><div class="home"></div></div>
+    </div>
+  </div>
+  <script>document.body.dataset.state = new URLSearchParams(location.search).get("state") || "before";</script>
+</body>
+</html>

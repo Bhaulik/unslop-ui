@@ -1,14 +1,22 @@
-# unslop-ui
+# unslop
 
-**Your UI looks AI-generated. Say “unslop this screen” and your coding agent fixes it.**
+**Your website, app or video looks AI-generated. Tell your coding agent to unslop it.**
 
-A skill for Claude Code, Codex and Cursor. It has 50 rules, and most of the fixes are deletions.
+Three skills for Claude Code, Codex and Cursor. Most of the fixes are deletions.
 
-<p>
-  <img src="media/hero-modals.gif" width="32%" alt="Three nested dialogs pull apart in 3D, then become one sheet">
-  <img src="media/hero-beige.gif" width="32%" alt="A cream page with a serif headline turns into a bold yellow one">
-  <img src="media/hero-toasts.gif" width="32%" alt="Success messages pile up over a settings screen, then slide away">
-</p>
+| Skill | Say this | What it does |
+| --- | --- | --- |
+| [`unslop-web`](skills/unslop-web/SKILL.md) | "unslop this page" | 50 rules for websites and web apps, plus 5 for the browser |
+| [`unslop-mobile`](skills/unslop-mobile/SKILL.md) | "unslop this app" | 18 rules for phones, plus the 46 shared ones that fit |
+| [`unslop-video`](skills/unslop-video/SKILL.md) | "unslop this video" | 30 rules for captions, motion, pace, picture and sound |
+
+## See it
+
+| **Web**<br>Everything this page doesn't need falls off. | **Mobile**<br>Meet the thumb you designed for. | **Video**<br>One raccoon, edited two ways. |
+| --- | --- | --- |
+| [![A web page drops its popups, badges and slogans into a pile](media/film-web.gif)](media/unslop-web.mp4) | [![A cartoon thumb stretches for a button it cannot reach](media/film-mobile.gif)](media/unslop-mobile.mp4) | [![A raccoon paw pulls effects off an editing timeline](media/film-video.gif)](media/unslop-video.mp4) |
+
+Click one to watch it with sound. They're about 30 seconds each.
 
 ## Install
 
@@ -18,46 +26,36 @@ cd unslop-ui
 ./install.sh
 ```
 
-Then open a project and say any of these:
+Open a new session in your project and say any of these:
 
 ```text
-unslop this screen
-this looks AI-generated, clean it up
-review this page for slop, don't change anything
+unslop this page
+this app doesn't feel native, clean it up
+review this video for slop, don't change anything
 ```
 
-It keeps your brand, your components and anything that does a job. If a cut looks like a product decision, it points it out and leaves it to you.
+The skills keep your brand, your components and anything that does a job. If a cut looks like a product decision, they point it out and leave it to you.
 
 <details>
-<summary>Install for one agent, one project, or uninstall</summary>
-
-By default the installer links the skill into all four folders:
-
-| Agent | Path |
-| --- | --- |
-| Claude Code | `~/.claude/skills/unslop-ui` |
-| Codex | `~/.codex/skills/unslop-ui` |
-| Cursor | `~/.cursor/skills/unslop-ui` |
-| Shared | `~/.agents/skills/unslop-ui` |
+<summary>Install one skill, one agent, one project, or uninstall</summary>
 
 ```bash
-./install.sh --claude
-./install.sh --codex
-./install.sh --cursor
+./install.sh --only video     # or web, or mobile
+./install.sh --claude         # or --codex, --cursor, --agents
 ./install.sh --project /path/to/app
-./install.sh --copy          # copy instead of symlink
+./install.sh --copy           # copy instead of link
 ./install.sh --uninstall
 ```
 
-You can also run `npx skills add . --skill unslop-ui` from this folder, or paste [`SKILL.md`](skills/unslop-ui/SKILL.md) into a project rule.
+By default it links all three into `~/.claude/skills`, `~/.codex/skills`, `~/.cursor/skills` and `~/.agents/skills`. It never overwrites a folder it didn't create.
+
+**Already using `unslop-ui`?** Nothing breaks. It still works on its own. Run `./install.sh` after you pull, and the new skills replace the old link.
 
 </details>
 
-## The 50 rules
+## Web: 50 rules, plus 5 for the browser
 
-Open a part to see each rule before and after.
-
-<details open>
+<details>
 <summary><b>Part 1: rules 1 to 10</b></summary>
 
 | **1. No colored left borders**<br>Your list is not a stack of sticky tabs. | **2. Delete extra text**<br>The label said it. Then the sentence under it said it again. |
@@ -142,34 +140,147 @@ Open a part to see each rule before and after.
 
 </details>
 
-Every rule has exceptions, and the skill knows [when to leave things alone](skills/unslop-ui/references/exceptions.md). To see the examples full size, including the phone versions, clone the repo and open `gallery/index.html`.
+<details>
+<summary><b>For the browser: rules W1 to W5</b></summary>
 
-## Scan for slop
+- **W1. Show where the keyboard is**
+- **W2. Make links real links**
+- **W3. Check the widths in between**
+- **W4. Leave scrolling alone**
+- **W5. Do not interrupt people who just arrived**
 
-No agent needed. Point the scanner at a file or folder:
+</details>
+
+## Mobile: 18 rules for phones
+
+The phone skill checks these first, then 46 of the 50 above. Scrollbars, hover, page width and URL filters stay on the web.
+
+<details>
+<summary><b>Rules M1 to M18</b></summary>
+
+| **M1. Put the main action where a thumb reaches**<br>The button is in another time zone. | **M2. Make everything tappable big enough**<br>Four icons, one fingertip. Good luck. |
+| --- | --- |
+| ![Put the main action where a thumb reaches, before and after](media/m01-thumb-reach.gif) | ![Make everything tappable big enough, before and after](media/m02-tap-size.gif) |
+| **M3. Show the main places in a tab bar**<br>The menu icon is where features go to retire. | **M4. Do not shrink the desktop**<br>A spreadsheet, but smaller. And worse. |
+| ![Show the main places in a tab bar, before and after](media/m03-tab-bar.gif) | ![Do not shrink the desktop, before and after](media/m04-small-desktop.gif) |
+| **M5. Keep the keyboard off the field**<br>You are typing. You think. | **M6. Open the right keyboard**<br>A full alphabet, for six digits. |
+| ![Keep the keyboard off the field, before and after](media/m05-keyboard.gif) | ![Open the right keyboard, before and after](media/m06-right-keyboard.gif) |
+| **M7. Respect the edges of the phone**<br>The camera ate your headline. | **M8. Use a sheet, not a floating box**<br>Tiny box, tiny X, big thumb. |
+| ![Respect the edges of the phone, before and after](media/m07-safe-area.gif) | ![Use a sheet, not a floating box, before and after](media/m08-sheet.gif) |
+| **M9. Never make a swipe the only way**<br>Secret handshakes are not a feature. | **M10. Ask for permission when it is needed**<br>We just met. |
+| ![Never make a swipe the only way, before and after](media/m09-swipe.gif) | ![Ask for permission when it is needed, before and after](media/m10-permissions.gif) |
+| **M11. Skip the welcome carousel**<br>Four slides about an app you already installed. | **M12. Do not stack bars on bars**<br>Header, tabs, search, chips. Oh, and one row. |
+| ![Skip the welcome carousel, before and after](media/m11-welcome.gif) | ![Do not stack bars on bars, before and after](media/m12-stacked-bars.gif) |
+| **M13. Do not cover the content**<br>The last row lives under a chat bubble. | **M14. Do not hide help behind hover**<br>Hover. On a phone. |
+| ![Do not cover the content, before and after](media/m13-floating.gif) | ![Do not hide help behind hover, before and after](media/m14-hover.gif) |
+| **M15. Let text grow**<br>Some people need bigger letters. Let them. | **M16. Bring people back to their place**<br>Go back. Start again. Scroll again. |
+| ![Let text grow, before and after](media/m15-bigger-text.gif) | ![Bring people back to their place, before and after](media/m16-keep-place.gif) |
+| **M17. Work on a bad connection**<br>Trains have tunnels. | **M18. Use the phone's own controls**<br>The phone came with a date picker. |
+| ![Work on a bad connection, before and after](media/m17-offline.gif) | ![Use the phone's own controls, before and after](media/m18-system-controls.gif) |
+
+</details>
+
+## Video: 30 rules for edits
+
+It works on finished files, on coded video like HyperFrames and Remotion, and it gives you exact steps for CapCut, Premiere and the rest.
+
+<details>
+<summary><b>Rules 1 to 30</b></summary>
+
+**Words on screen**
+
+1. Drop the default caption look
+2. Caption phrases, not single words
+3. Highlight one idea, not every other word
+4. Keep text off faces and out from under the app
+5. No emoji or icon for every noun
+6. Give people time to read
+7. One type family, chosen for the subject
+8. No glowing or gradient text
+9. Say it once
+
+**Motion**
+
+10. Zoom only when something changes
+11. Stop fading everything up
+12. Do not enter every scene the same way
+13. Let things land, then leave them alone
+14. No transition packs
+15. Do not move everything at one speed
+
+**Pace**
+
+16. Start with the thing
+17. Leave the pause that lands the point
+18. Vary the shot length
+19. Cut the seconds where nothing changes
+20. Show it, do not list it
+21. End when it is done
+
+**Picture**
+
+22. B-roll has to prove the line
+23. Show the real product
+24. Fill the frame
+25. Do not cut off the subject
+26. Reframe for the shape
+27. No generated stand-ins for real things
+
+**Sound**
+
+28. No whoosh on every cut
+29. Put the voice first
+30. Choose music for this video
+
+</details>
+
+Every rule has exceptions, and the skills say [when to leave things alone](skills/unslop-web/references/exceptions.md). To see the screens full size, clone the repo and open `gallery/index.html`.
+
+## Check without an agent
+
+**Screens.** Point the scanner at a file or folder:
 
 ```console
-$ python3 skills/unslop-ui/scripts/scan.py examples/mobile/02-glows-gradients.html
-
-02-glows-gradients.html:5   glow           Glow or colored shadow
-02-glows-gradients.html:18  gradient-text  Gradient text
-
-2 finding(s). Scanner is a lead, not a verdict.
+$ python3 skills/unslop-web/scripts/scan.py src/
 ```
 
-Output shortened. It only reads code, so it can't judge layout or tone. The first hit above is just the word “glows” in the page title, which is why it calls itself a lead.
+**Finished videos.** This one needs [FFmpeg](https://ffmpeg.org/download.html). It measures pace, dead time, dark bars and loudness, and makes a contact sheet:
+
+```console
+$ python3 skills/unslop-video/scripts/check_video.py promo.mp4 --sheet sheet.png
+```
+
+**Coded videos.** This counts habits across every scene:
+
+```console
+$ python3 skills/unslop-video/scripts/scan_project.py my-video/
+
+rule 18   41 x scenes of the same length (1.805)   index.html:22, ...
+rule 28   47 x uses of assets/audio/whoosh.mp3   index.html:78, ...
+```
+
+Those two results are real. They're from the first video we made for this repo.
+
+All three give you leads, not verdicts. They can't judge taste.
 
 ## Add your own rules
 
-Copy [`extensions/example.md`](extensions/example.md) and write down what your team is tired of seeing. For rules that belong to one project, put them in `.unslop-ui/rules.md` at its root. Your design system always wins.
+Put rules for one project in `.unslop-ui/rules.md` at its root, or `.unslop-ui/video.md` for videos. For rules you want everywhere, copy [`extensions/example.md`](extensions/example.md). Your design system always wins.
+
+To change the shared rules, edit `skills/unslop-ui/SKILL.md` or the files in `rules/`, then run `python3 scripts/build_skills.py`. It rewrites the web and mobile skills so they can't drift apart.
 
 ## Credit
 
-This skill started with [@gkurttech](https://x.com/gkurttech)'s “How to unslop your UI” videos. All 50 rules are his, from [part 1](https://x.com/gkurttech/status/2136014514784989589), [part 2](https://x.com/gkurttech/status/2136422260567314558), [part 3](https://x.com/gkurttech/status/2137095387035128179), [part 4](https://x.com/gkurttech/status/2137453999968153607) and [part 5](https://x.com/gkurttech/status/2137800281685471526). Grant Evans's [`deslop-ui`](https://github.com/gwevans/skills) skill added a few more habits.
+The 50 web rules are [@gkurttech](https://x.com/gkurttech)'s, from his “How to unslop your UI” videos: [part 1](https://x.com/gkurttech/status/2136014514784989589), [part 2](https://x.com/gkurttech/status/2136422260567314558), [part 3](https://x.com/gkurttech/status/2137095387035128179), [part 4](https://x.com/gkurttech/status/2137453999968153607) and [part 5](https://x.com/gkurttech/status/2137800281685471526). Grant Evans's [`deslop-ui`](https://github.com/gwevans/skills) skill added a few more habits. The browser, phone and video rules are ours, with sources for [phones](skills/unslop-mobile/references/sources.md) and [video](skills/unslop-video/references/sources.md).
 
-Gokhan says not to follow the rules blindly. Same here: if breaking one makes your screen better, break it.
+Gokhan says not to follow the rules blindly. Same here: if breaking one makes your work better, break it.
 
-Music in the [first video](video/unslop-ui-vertical.mp4): “Airport Lounge” by Kevin MacLeod ([incompetech.com](https://incompetech.com)), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). If you share the video, keep this credit with it.
+If you share a video, keep its credit with it:
+
+- **Web:** music “Funky Chunk” by Kevin MacLeod ([incompetech.com](https://incompetech.com)), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Photo by Alex Blăjan, CC0.
+- **Mobile:** music “Quirky Dog” by Kevin MacLeod ([incompetech.com](https://incompetech.com)), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- **Video:** [raccoon footage](https://commons.wikimedia.org/wiki/File:Raccoon_on_Seedskadee_National_Wildlife_Refuge.webm) by Tom Koerner/USFWS, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), edited. The U.S. Fish and Wildlife Service has nothing to do with this project.
+- **[The first video](video/unslop-ui-vertical.mp4):** music “Airport Lounge” by Kevin MacLeod ([incompetech.com](https://incompetech.com)), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 Photos in the examples are CC0, [listed here](examples/photos/CREDITS.md). Brand logos are from [Simple Icons](https://simpleicons.org) and belong to their owners.
 

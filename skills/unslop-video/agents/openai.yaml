@@ -1,0 +1,5 @@
+interface:
+  display_name: Unslop Video
+  short_description: Clean up AI-looking and templated video edits
+policy:
+  allow_implicit_invocation: true

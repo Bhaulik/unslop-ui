@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=390" />
+  <title>Phone M10: Ask for permission when it is needed</title>
+  <link rel="stylesheet" href="mobile.css" />
+  <link rel="stylesheet" href="phone.css" />
+  <style>
+    .phone { --brand: #17803d; }
+    .al { position: absolute; left: 50px; right: 50px; background: #f4f5f7; border-radius: 16px; text-align: center; padding-top: 18px; box-shadow: 0 12px 40px rgba(0,0,0,.3); }
+    .al p { margin: 6px 18px 16px; font-size: 14px; }
+    .al div { display: flex; border-top: 1px solid #cfd3d9; color: #0a66d6; }
+    .al span { flex: 1; padding: 12px 0; }
+    .al span + span { border-left: 1px solid #cfd3d9; font-weight: 600; }
+    .logo { flex: 1; display: grid; place-items: center; font-size: 36px; font-weight: 800; letter-spacing: -.04em; color: #17803d; }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <div class="pane before">
+<div class="scr" style=""><div class="status" style=""><span>9:41</span><span>LTE</span></div><div class="logo">Saturday runs</div><div class="dim"></div><div class="al" style="top:150px;z-index:1"><b>Send you notifications?</b><p>Alerts, sounds and badges.</p><div><span>Don’t allow</span><span>Allow</span></div></div><div class="al" style="top:300px;z-index:2"><b>Use your location?</b><p>To improve your experience.</p><div><span>Don’t allow</span><span>Allow</span></div></div><div class="al" style="top:450px;z-index:3"><b>Access your contacts?</b><p>To help you find friends.</p><div><span>Don’t allow</span><span>Allow</span></div></div><div class="home"></div></div>
+    </div>
+    <div class="pane after">
+<div class="scr" style=""><div class="status" style=""><span>9:41</span><span>LTE</span></div><div class="hd"><h1>Runs</h1></div><div class="grow"><div class="li" style=""><div><b>Bushy Park</b><small>Saturday, 9 AM</small></div><span class="end">5 km</span></div><div class="li" style=""><div><b>Tooting</b><small>Saturday, 9 AM</small></div><span class="end">5 km</span></div><div class="li" style=""><div><b>Hove Prom</b><small>Saturday, 9 AM</small></div><span class="end">5 km</span></div><div class="li" style=""><div><b>Tring Park</b><small>Saturday, 9:30 AM</small></div><span class="end">5 km</span></div></div><div class="foot"><p class="mut" style="margin:0 0 12px;text-align:center">We ask for your location after you tap this.</p><div class="cta">Find runs near me</div></div><div class="home"></div></div>
+    </div>
+  </div>
+  <script>document.body.dataset.state = new URLSearchParams(location.search).get("state") || "before";</script>
+</body>
+</html>

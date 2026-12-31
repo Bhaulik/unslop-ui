@@ -1,15 +1,11 @@
 ---
 name: unslop-ui
 description: >
-  Audit and fix AI-generated or generic UI so it stops looking AI-slopped.
-  Applies 50 rules from Gokhan's five-part series: decoration (glows, sparkles,
-  emoji icons, beige pages, grid backgrounds, fade-ins), copy (extra text, AI
-  words, greetings, vague errors), structure (nested modals, badges, toasts,
-  separators, one primary button, one visual anchor), and consistency
-  (alignment, page width, dates and numbers, spacing, corners). Use when the
-  user says "unslop", "this looks AI-generated", "clean up the UI", "make this
-  look designed", "remove slop", or asks to improve a screen, list, form, modal,
-  or loading state.
+  The original all-in-one UI cleanup skill: 50 rules for screens that look
+  AI-generated. Kept for people who installed it before it was split. Prefer
+  unslop-web for websites, unslop-mobile for phone apps and unslop-video for
+  videos when they are installed. Otherwise use this when the user says "unslop",
+  "this looks AI-generated" or "clean up the UI".
 ---
 
 # Unslop UI
@@ -23,13 +19,13 @@ Sources: @gkurttech [part 1](https://x.com/gkurttech/status/2136014514784989589)
 ## How to work
 
 1. **Identify the target.** Work on the screen(s) or files the user named. If none are named, work on the UI files changed in this conversation or the main screens of the project.
-2. **Read the code** (and render/preview if possible). Layout shift, loading, scrollbars, and click targets often only appear when the page is live.
+2. **Read the code and the live page.** A saved snapshot can be an empty loading shell, a bot-check page, or HTML without its CSS. Layout shift, loading, scrollbars, and click targets often only appear when the page is live. If the snapshot is a shell, open the live page.
 3. **Apply the rules below in order.** Note which ones are violated and where. Skip a rule if it is not broken.
 4. **Do the critique pass (rule 5) last.** After the other fixes, delete more.
 5. **Use the project's own components, tokens, and conventions.** This is a cleanup, not a redesign. Rule 20 is the same idea: reuse what the product already has.
 6. **Preserve function.** After changes, verify every needed action and fact is still reachable. Report (do not silently remove) anything that looks like a real product decision rather than decoration.
 7. **Study real apps (rule 9).** If the user has referenced real products or you can see existing good screens in the codebase, prefer those patterns over generic ones.
-8. **Do not rebrand.** Rules 41, 42 and 49 change a product's imagery, palette or typeface. On an existing brand, suggest those and let the user decide. On a new or unbranded screen, apply them.
+8. **Do not rebrand.** Rules 41, 42 and 49 change a product's imagery, palette or typeface. On an existing brand, suggest those and let the user decide. On a new or unbranded screen, apply them. A live marketing site, a public design system, or a house style is a brand: leave house CTAs, slogans, chosen type, two-tone headlines, and ambient brand motion, and say so. Mock product UI, customer screenshots, and community gallery cards are not the page chrome.
 9. **Read extensions if present.** If the project or this skill has extra rules in `extensions/` or `references/`, apply them after the 50 core rules. See [references/extend.md](references/extend.md).
 
 If the user asked only for a review, report findings and change nothing.
@@ -48,7 +44,7 @@ Before deleting: decoration and repeated words can go. If something does a job (
 **Tell:** Sentences under titles that restate the page, helper text that repeats the label, notes under buttons that say what the button does.  
 **Fix:** Delete it. A label + control is usually enough.  
 **Test:** If a person who only reads the label and control would make the same choice, the extra sentence goes.  
-**Keep:** Information people cannot guess (limits, costs, irreversible consequences, format requirements, legal text, real errors). Keep every real field label. Do not replace labels with placeholders.
+**Keep:** Information people cannot guess (limits, costs, irreversible consequences, format requirements, legal text, real errors). Keep every real field label. Do not replace labels with placeholders (search boxes can use an icon and placeholder with a screen-reader label). On a marketing homepage, a short line under a section title can stay if it adds a fact the heading does not.
 
 ### 3. Never nest modals
 **Tell:** A dialog that opens another dialog.  
@@ -59,18 +55,18 @@ Before deleting: decoration and repeated words can go. If something does a job (
 ### 4. Write plain copy
 **Tell:** Headings that sound like ads, slogans, "X, not Y" phrasing, cute labels, or jargon leaked from the codebase.  
 **Fix:** Name the thing literally. Use words customers understand and one term per concept.  
-**Keep:** A deliberately chosen brand voice on marketing pages (still prefer specific over clever).
+**Keep:** A deliberately chosen brand voice on marketing pages.
 
 ### 5. Critique it, then delete more
 Do this as a separate final pass after the other fixes.  
 Say in one sentence what the person came to this screen to do. Then examine every element and ask what they would lose without it.  
-Typical leftovers: greetings ("Welcome back…"), stat cards nobody acts on, unnecessary filter pills, extra metadata lines, low-value timestamps or counts.  
-A clean list screen often needs only a title, a primary action, and rows with the essential facts.
+Typical leftovers: greetings ("Welcome back…"), repeated facts, extra metadata lines, timestamps and counts nobody uses. Delete those. Stat cards and filters nobody seems to use are the user's call, so suggest cutting them.  
+A clean list screen often needs only a title, a primary action, and rows with the essential facts. On a marketing homepage, do not strip the page down to a product-UI skeleton.
 
 ### 6. Badges are for exceptions
 **Tell:** A colored badge/pill on every row so nothing stands out.  
 **Fix:** Badge only the rows that need attention. Put the normal state in ordinary secondary text ("Delivered Dec 18").  
-**Keep the information:** Before removing a badge, make sure the state still appears in the row. If people need to compare many normal statuses, use a plain text column instead of badges.
+**Keep the information:** Before removing a badge, make sure the state still appears in the row. If people need to compare many normal statuses, use a plain text column instead of badges. If every row has the same normal state, say it once above the list.
 
 ### 7. No layout shift
 **Tell:** Content loads and pushes the page (buttons move under the cursor, images pop in and reflow).  
@@ -98,7 +94,7 @@ Prefer patterns that already exist in well-regarded products or in the rest of t
 ### 11. No glows or gradients
 **Tell:** Purple-to-pink gradient cards, gradient text, glowing buttons, colored shadows.  
 **Fix:** Solid surfaces, solid text, one quiet accent if needed. Depth comes from spacing and a hairline, not a glow.  
-**Keep:** A brand that already owns a restrained gradient, or a chart series that needs more than one hue.
+**Keep:** A brand that already owns its gradient or house palette, including a loud one, or a chart series that needs more than one hue.
 
 ### 12. Emoji are not icons
 **Tell:** 💰 🚀 🔥 📈 used as nav or row icons.  
@@ -113,7 +109,7 @@ Prefer patterns that already exist in well-regarded products or in the rest of t
 ### 14. No eyebrow labels
 **Tell:** A small pill or tracked-out label above the heading ("THE RULE", "POTTERY, REIMAGINED").  
 **Fix:** Delete it. The heading is enough.  
-**Keep:** A real category the user needs in order to scan, set as ordinary text rather than a decorative chip.
+**Keep:** A real category the user needs in order to scan, set as ordinary text rather than a decorative chip. A campaign chip, a NEW pill, or a product label that names a real offer stays.
 
 ### 15. Fix your scrollbar
 **Tell:** A thick default OS scrollbar cutting through a card or inner list.  
@@ -123,7 +119,7 @@ Prefer patterns that already exist in well-regarded products or in the rest of t
 ### 16. Buttons name the action
 **Tell:** Submit, OK, Confirm, Get started.  
 **Fix:** The button says the exact action: "Send invite", "Create term", "Archive class".  
-**Keep:** A dialog whose action is already named in the title and the button is a standard system control the platform owns.
+**Keep:** A dialog whose action is already named in the title and the button is a standard system control the platform owns. On an established brand, house CTAs such as "Learn more", "Get started", or "Buy" stay, and you list them.
 
 ### 17. Use fewer font sizes
 **Tell:** A stack of 22, 26, 30, 34, 36, 40, 45, 55, 56px on one card.  
@@ -136,9 +132,9 @@ Prefer patterns that already exist in well-regarded products or in the rest of t
 **Keep:** Characters that are the content (code, a quoted passage, a legal citation).
 
 ### 19. Don't invent numbers
-**Tell:** "6,545+ happy customers", "65.4% uptime", "7x faster" with no source.  
+**Tell:** "6,545+ happy customers", "65.4% uptime", "7x faster", "10x", "2 billion+", "1,000 times" with no source.  
 **Fix:** Show real product data, or remove the stats. A shop tool can show "Oat milk, 6 left".  
-**Keep:** Real metrics from the product, clearly labeled.
+**Keep:** Real metrics from the product, clearly labeled. Catalog counts, footnoted company figures, named customer claims, and a figure inside a customer quote stay. List an unsourced brand claim; do not strip it as if it were product UI. Invented testimonials, logos, and urgency go here too.
 
 ### 20. Reuse components
 **Tell:** The same setting rendered as a toggle, then a Yes/No dropdown, then an On/Off segment.  
@@ -153,9 +149,9 @@ Prefer patterns that already exist in well-regarded products or in the rest of t
 **Keep:** Illustration that is the brand's own style, initials for avatars, charts and maps.
 
 ### 22. Never use the sparkles icon
-**Tell:** ✨ or a four-point star on anything that uses AI, or on anything that wants to look clever.  
+**Tell:** ✨ or a four-point star on anything that uses AI, or on anything that wants to look clever. Icon IDs such as `wand-magic-sparkles` count.  
 **Fix:** Delete the icon and name the action: "Summarize", "Shorten". People care what the button does, not what runs it.  
-**Keep:** Nothing. If people must know content was generated, say so in words.
+**Keep:** Nothing on a new screen. On an established brand, list a house AI mark and leave it. If people must know content was generated, say so in words.
 
 ### 23. Write dates and numbers one way
 **Tell:** "Jan 4, 2027", "01/05/27" and "7th of January" in one column. "$1.4k" next to "980 USD".  
@@ -165,7 +161,7 @@ Prefer patterns that already exist in well-regarded products or in the rest of t
 ### 24. Use color only for meaning
 **Tell:** Every icon, tag and avatar gets its own hue and none of them mean anything.  
 **Fix:** Make the default neutral. Spend color on state that needs attention, such as overdue or failed, and pair it with words so it is not the only signal.  
-**Keep:** Chart series, calendar categories, and one brand accent on the primary action.
+**Keep:** Chart series, calendar categories, one brand accent on the primary action, and category colors a brand already uses on marketing cards.
 
 ### 25. Highlight rows on hover
 **Tell:** Rows that open something but do not react to the pointer.  
@@ -178,9 +174,9 @@ Prefer patterns that already exist in well-regarded products or in the rest of t
 **Keep:** Separate cards that each hold their own decision, such as a list of plans.
 
 ### 27. Delete AI words
-**Tell:** Seamlessly, effortless, supercharge, elevate, unlock, empower, leverage, cutting-edge, game-changing.  
+**Tell:** Seamlessly, effortless, supercharge, superpowers, stunning, elevate, unlock, empower, leverage, cutting-edge, game-changing.  
 **Fix:** Delete the word and read the sentence again. It usually still works: "Seamlessly plan the week" becomes "Plan the week". If nothing is left, the sentence said nothing.  
-**Keep:** The rare case where the word is literal, such as "Unlock door".
+**Keep:** The rare case where the word is literal, such as "Unlock door". On an established marketing brand, list house AI words and leave the voice. Still flag them on a new or unbranded page.
 
 ### 28. Use fewer borders
 **Tell:** A box in a box in a box: page, section, row and value each outlined.  
@@ -222,22 +218,22 @@ Prefer patterns that already exist in well-regarded products or in the rest of t
 ### 35. No arrows on buttons
 **Tell:** "Book now →", "Get a quote →", "Learn more →".  
 **Fix:** Delete the arrow. The label is enough.  
-**Keep:** A chevron on a row that opens a page, back and next in a pager, and ↗ on a link that leaves the site.
+**Keep:** A chevron on a row that opens a page, back and next in a pager, and ↗ on a link that leaves the site. On an established brand, list house CTA chevrons and leave them.
 
 ### 36. Use words customers know
 **Tell:** Internal names on the customer's screen: "Unit-01", "DISCONNECTED", "Initiate retrieval". Also "utilize".  
 **Fix:** Use the words a customer would say on the phone: "Living room vacuum", "Unplugged", "Send home". Turn raw values into meaning, so 04:58 becomes "5 minutes left".  
-**Keep:** Expert terms in an expert's tool. A pilot, a nurse and a developer each have real vocabulary.
+**Keep:** Expert terms in an expert's tool. A pilot, a nurse and a developer each have real vocabulary. Leaked translation keys such as `sections.analytics.title` are internal names: replace them with the words on the screen. Screen-reader text that leaks a suffix such as "a11y text suffix" is the same kind of leak.
 
 ### 37. No grid backgrounds
 **Tell:** Faint graph paper, dots or blueprint lines behind a hero.  
 **Fix:** Delete it and use a plain background. If the page then feels empty, it needs real content or a visual anchor (rule 41), not texture.  
-**Keep:** Canvases where the grid does a job, such as design tools, floor plans and charts.
+**Keep:** Canvases where the grid does a job, such as design tools, floor plans and charts. A grid inside a product illustration or card stays. A page-wide dot field behind a graph product is still decoration.
 
 ### 38. Stop fading everything in
 **Tell:** Sections start invisible and drift up as you scroll, so fast scrollers see a blank page.  
 **Fix:** Render content visible. Delete scroll reveals and staggered entrances.  
-**Keep:** Motion that explains a change the person just caused, kept short and turned off for `prefers-reduced-motion`.
+**Keep:** Motion that explains a change the person just caused, kept short and turned off for `prefers-reduced-motion`. Ambient motion a brand already owns, such as a live ticker or a signature film, stays.
 
 ### 39. Number only real steps
 **Tell:** 01, 02, 03 on a list of benefits that has no order.  
@@ -294,7 +290,7 @@ Prefer patterns that already exist in well-regarded products or in the rest of t
 ### 49. Change the default font and icons
 **Tell:** The stock sans and stock line icons every generated app ships with, untouched.  
 **Fix:** Choose a typeface that suits the subject and an icon set whose weight and corners match it. Change both together, and make sure the font has tabular figures and the languages you need.  
-**Keep:** A product that chose its font on purpose, and system fonts in a native app.
+**Keep:** A product that chose its font on purpose, and system fonts in native apps or standalone utility pages.
 
 ### 50. Show logos, skip the names
 **Tell:** A text list of well-known apps, each with its own "Connect" button.  

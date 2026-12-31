@@ -1,3 +1,5 @@
+@font-face { font-family: "Barlow Condensed"; src: url("../fonts/BarlowCondensed-700.woff2") format("woff2"); font-weight: 700; font-display: block; }
+@font-face { font-family: "EB Garamond"; src: url("../fonts/EBGaramond-400.woff2") format("woff2"); font-weight: 400; font-display: block; }
 @font-face {
   font-family: "Inter";
   src: url("../fonts/Inter-400.woff2") format("woff2");

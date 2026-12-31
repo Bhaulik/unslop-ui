@@ -32,4 +32,49 @@ Open `gallery/index.html` or the files in `examples/`. Each screen is a before/a
 | `examples/19-invented-numbers.html` | Don't invent numbers | Stockroom retail inventory |
 | `examples/20-reuse-components.html` | Reuse components | BistroDesk notifications |
 
+## Part 3
+
+| File | Rule | Product |
+| --- | --- | --- |
+| `examples/21-real-photos.html` | Don't draw your photos | Longstay |
+| `examples/22-sparkles.html` | Never use the sparkles icon | Minutes |
+| `examples/23-one-format.html` | Write dates and numbers one way | Copperline |
+| `examples/24-color-meaning.html` | Use color only for meaning | Toolshed |
+| `examples/25-row-hover.html` | Highlight rows on hover | Harborview Dental |
+| `examples/26-one-primary.html` | One primary button | Halyard Roofing |
+| `examples/27-ai-words.html` | Delete AI words | Shiftwell |
+| `examples/28-fewer-borders.html` | Use fewer borders | Tidewater |
+| `examples/29-same-width.html` | Keep every page the same width | Pinebank |
+| `examples/30-align.html` | Align everything exactly | Ledgerly |
+
+## Part 4
+
+| File | Rule | Product |
+| --- | --- | --- |
+| `examples/31-one-app.html` | Make it feel like one app | Northside Gym |
+| `examples/32-obvious-toast.html` | No toast for the obvious | Greenway Allotments |
+| `examples/33-say-what-went-wrong.html` | Say what went wrong | Tidal Records |
+| `examples/34-line-up-numbers.html` | Line up your numbers | Tallybook |
+| `examples/35-button-arrows.html` | No arrows on buttons | Ridgeline Tours |
+| `examples/36-customer-words.html` | Use words customers know | Sprig |
+| `examples/37-grid-background.html` | No grid backgrounds | Tallow Tax |
+| `examples/38-fade-in.html` | Stop fading everything in | Loft Cinema |
+| `examples/39-real-steps.html` | Number only real steps | Boxwood Movers |
+| `examples/40-nested-corners.html` | Match nested corners | Longstay |
+
+## Part 5
+
+| File | Rule | Product |
+| --- | --- | --- |
+| `examples/41-visual-anchor.html` | One strong visual anchor | Pier Aquarium |
+| `examples/42-beige.html` | Beige is the new AI slop | Spoke Street |
+| `examples/43-filters-in-url.html` | Keep filters in the URL | Fernpath |
+| `examples/44-separators.html` | No separator characters | Keystone Rentals |
+| `examples/45-squeezed-text.html` | Don't squeeze text | Attic |
+| `examples/46-controls-nearby.html` | Put controls next to what they change | Millrace |
+| `examples/47-greeting.html` | Skip the greeting | Keyring |
+| `examples/48-group-related.html` | Group related things | Kite Air |
+| `examples/49-default-font.html` | Change the default font and icons | Little Fins |
+| `examples/50-logos.html` | Show logos, skip the names | Relaybox |
+
 When you unslop a real product, match the *structure* of the after screens. Do not paste these palettes into an existing brand.

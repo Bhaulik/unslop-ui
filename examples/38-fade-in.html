@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Loft Cinema: Stop fading everything in</title>
+  <link rel="stylesheet" href="runtime.css" />
+  <link rel="stylesheet" href="kit.css" />
+  <style>
+    .r { padding: 19px 0; } h1 { font-size: 38px !important; }
+    /* Before is frozen mid-scroll: this is what a fast scroller sees. */
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <section class="pane before">
+      <div class="k">
+        <header><b>Loft Cinema</b><nav><span class=on>Films</span><span>Visit</span></nav></header>
+        <h1>This week</h1><div class="r" style="opacity: .5; transform: translateY(8px)"><div><b>The Long Harbor</b><small>Screen 1</small></div><span class="v">Tonight, 7:30 PM</span></div>
+        <div class="r" style="opacity: .22; transform: translateY(18px)"><div><b>Night Train North</b><small>Screen 2</small></div><span class="v">Friday, 9:00 PM</span></div>
+        <div class="r" style="opacity: .07; transform: translateY(26px)"><div><b>A Quiet Orchard</b><small>Screen 1</small></div><span class="v">Sunday, 4:00 PM</span></div>
+        <div class="r" style="opacity: 0"><div><b>Paper Boats</b><small>Screen 1</small></div><span class="v">Sunday, 6:30 PM</span></div>
+        <div class="r" style="opacity: 0"><div><b>Salt Road</b><small>Screen 2</small></div><span class="v">Monday, 8:00 PM</span></div>
+      </div>
+    </section>
+
+    <section class="pane after">
+      <div class="k">
+        <header><b>Loft Cinema</b><nav><span class=on>Films</span><span>Visit</span></nav></header>
+        <h1>This week</h1><div class="r" ><div><b>The Long Harbor</b><small>Screen 1</small></div><span class="v">Tonight, 7:30 PM</span></div>
+        <div class="r" ><div><b>Night Train North</b><small>Screen 2</small></div><span class="v">Friday, 9:00 PM</span></div>
+        <div class="r" ><div><b>A Quiet Orchard</b><small>Screen 1</small></div><span class="v">Sunday, 4:00 PM</span></div>
+        <div class="r" ><div><b>Paper Boats</b><small>Screen 1</small></div><span class="v">Sunday, 6:30 PM</span></div>
+        <div class="r" ><div><b>Salt Road</b><small>Screen 2</small></div><span class="v">Monday, 8:00 PM</span></div>
+      </div>
+    </section>
+
+    <div class="wipe"></div>
+    <div class="caption">Before</div>
+  </div>
+  <script src="runtime.js"></script>
+</body>
+</html>

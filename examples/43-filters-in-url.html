@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Fernpath: Keep filters in the URL</title>
+  <link rel="stylesheet" href="runtime.css" />
+  <link rel="stylesheet" href="kit.css" />
+  <style>
+    .k { --ac: #1b4332; } .bar { flex: none; margin: 0 -64px; background: #e4e6e9; padding: 14px 24px; display: flex; align-items: center; gap: 16px; } .bar span { flex: 1; background: #fff; border-radius: 99px; padding: 9px 20px; font-size: 17px; color: #64666b; } .bar b { color: #14532d; font-weight: 650; }
+    .ch { display: flex; gap: 10px; margin-bottom: 20px; } .ch span { padding: 8px 17px; border-radius: 99px; background: #eeeff1; font-size: 15px; font-weight: 550; } .ch .on { background: #1b4332; color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <section class="pane before">
+      <div class="k">
+        <div class="bar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#64666b" stroke-width="2" stroke-linecap="round"><path d="M20 12a8 8 0 11-2.300-5.600M20 3v4.500h-4.500"/></svg><span>fernpath.example/walks</span></div><header><b>Fernpath</b><nav><span class=on>Walks</span><span>Saved</span></nav></header>
+        <h1>Walks</h1><div class="ch"><span class="on">Dogs allowed</span><span class="on">Up to 10 km</span><span>Step-free</span></div><div class="r"><div><b>Birch Loop</b><small>60 m climb</small></div><span class="v">6 km</span></div>
+        <div class="r"><div><b>Mill Pond</b><small>85 m climb</small></div><span class="v">4 km</span></div>
+        <div class="r"><div><b>Heron Marsh</b><small>10 m climb</small></div><span class="v">9 km</span></div>
+        <div class="r"><div><b>Fern Hollow</b><small>190 m climb</small></div><span class="v">7 km</span></div>
+      </div>
+    </section>
+
+    <section class="pane after">
+      <div class="k">
+        <div class="bar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#64666b" stroke-width="2" stroke-linecap="round"><path d="M20 12a8 8 0 11-2.300-5.600M20 3v4.500h-4.500"/></svg><span>fernpath.example/walks<b>?dogs=yes&amp;max=10</b></span></div><header><b>Fernpath</b><nav><span class=on>Walks</span><span>Saved</span></nav></header>
+        <h1>Walks</h1><div class="ch"><span class="on">Dogs allowed</span><span class="on">Up to 10 km</span><span>Step-free</span></div><div class="r"><div><b>Birch Loop</b><small>60 m climb</small></div><span class="v">6 km</span></div>
+        <div class="r"><div><b>Mill Pond</b><small>85 m climb</small></div><span class="v">4 km</span></div>
+        <div class="r"><div><b>Heron Marsh</b><small>10 m climb</small></div><span class="v">9 km</span></div>
+        <div class="r"><div><b>Fern Hollow</b><small>190 m climb</small></div><span class="v">7 km</span></div>
+      </div>
+    </section>
+
+    <div class="wipe"></div>
+    <div class="caption">Before</div>
+  </div>
+  <script src="runtime.js"></script>
+</body>
+</html>

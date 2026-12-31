@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Attic: Don't squeeze text</title>
+  <link rel="stylesheet" href="runtime.css" />
+  <link rel="stylesheet" href="kit.css" />
+  <style>
+    .before .r { padding: 11px 0; align-items: center; } .before .r > div:first-child { width: 128px; flex: none; line-height: 1.25; } .sg { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); background: #eeeff1; border-radius: 11px; padding: 4px; } .sg span { text-align: center; padding: 11px; border-radius: 8px; font-weight: 550; } .sg .on { background: #17181a; color: #fff; }
+    .after .r { padding: 21px 0; } .se { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 9px; background: #eeeff1; font-weight: 550; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <section class="pane before">
+      <div class="k">
+        <header><b>Attic</b><nav><span class=on>Settings</span><span>Albums</span></nav></header>
+        <h1>Privacy</h1><div class="r"><div><b>Shared albums</b><small>Who can open the albums you add to your profile</small></div><div class="sg"><span>Everyone</span><span class=on>Friends</span><span>Only me</span></div></div>
+        <div class="r"><div><b>Photo comments</b><small>Who can write under the photos you share</small></div><div class="sg"><span class=on>Everyone</span><span>Friends</span><span>Only me</span></div></div>
+        <div class="r"><div><b>Photo downloads</b><small>Who can save full size copies of a photo</small></div><div class="sg"><span>Everyone</span><span>Friends</span><span class=on>Only me</span></div></div>
+        <div class="r"><div><b>Faces and names</b><small>Who can see the names of people in photos</small></div><div class="sg"><span>Everyone</span><span class=on>Friends</span><span>Only me</span></div></div>
+      </div>
+    </section>
+
+    <section class="pane after">
+      <div class="k">
+        <header><b>Attic</b><nav><span class=on>Settings</span><span>Albums</span></nav></header>
+        <h1>Privacy</h1><div class="r"><div><b>Shared albums</b><small>Who can open the albums you add to your profile</small></div><span class="se">Friends<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+        <div class="r"><div><b>Photo comments</b><small>Who can write under the photos you share</small></div><span class="se">Everyone<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+        <div class="r"><div><b>Photo downloads</b><small>Who can save full size copies of a photo</small></div><span class="se">Only me<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+        <div class="r"><div><b>Faces and names</b><small>Who can see the names of people in photos</small></div><span class="se">Friends<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
+      </div>
+    </section>
+
+    <div class="wipe"></div>
+    <div class="caption">Before</div>
+  </div>
+  <script src="runtime.js"></script>
+</body>
+</html>

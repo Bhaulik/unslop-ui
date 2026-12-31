@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Ledgerly: Align everything exactly</title>
+  <link rel="stylesheet" href="runtime.css" />
+  <link rel="stylesheet" href="kit.css" />
+  <style>
+    .f { display: flex; flex-direction: column; align-items: flex-start; }
+    label { font-size: 15px; font-weight: 600; margin-bottom: 7px; }
+    .i { width: 560px; height: 48px; border: 1px solid #cfd1d6; border-radius: 9px; padding: 12px 14px; margin-bottom: 20px; }
+    .g { margin-top: 6px; }
+    .before .a { padding-left: 21px; } .before .l0 { margin-left: 5px; } .before .i0 { margin-left: 13px; } .before .l1 { margin-left: 26px; } .before .i1 { margin-left: 30px; padding-left: 22px; } .before .l2 { margin-left: 11px; } .before .i2 { margin-left: 8px; width: 536px; } .before .g { margin-left: 2px; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <section class="pane before">
+      <div class="k">
+        <header><b>Ledgerly</b><nav><span class=on>Clients</span><span>Invoices</span></nav></header>
+        <h1 class="a">New client</h1><div class="f"><label class="l0">Company</label><div class="i i0">Aster Dental</div><label class="l1">Contact</label><div class="i i1">Nadia Brandt</div><label class="l2">Phone</label><div class="i i2">555 0186</div><button class="btn g">Add client</button></div>
+      </div>
+    </section>
+
+    <section class="pane after">
+      <div class="k">
+        <header><b>Ledgerly</b><nav><span class=on>Clients</span><span>Invoices</span></nav></header>
+        <h1 class="a">New client</h1><div class="f"><label class="l0">Company</label><div class="i i0">Aster Dental</div><label class="l1">Contact</label><div class="i i1">Nadia Brandt</div><label class="l2">Phone</label><div class="i i2">555 0186</div><button class="btn g">Add client</button></div>
+      </div>
+    </section>
+
+    <div class="wipe"></div>
+    <div class="caption">Before</div>
+  </div>
+  <script src="runtime.js"></script>
+</body>
+</html>

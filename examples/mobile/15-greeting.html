@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Mobile 15: Skip the greeting</title>
+  <link rel="stylesheet" href="mobile.css" />
+  <style>
+    .body { padding: 8px 20px 36px; }
+    .nav { display: flex; justify-content: space-between; font-size: 15px; color: #6e6e73; margin-bottom: 20px; }
+    .nav b { color: #1d1d1f; font-weight: 600; }
+    h1 { margin: 0 0 14px; font-size: 32px; line-height: 1.08; font-weight: 700; letter-spacing: -0.03em; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 17px 0; border-top: 1px solid #ececf0; }
+    .row b { display: block; font-size: 17px; font-weight: 600; }
+    .row small { display: block; font-size: 14px; color: #6e6e73; margin-top: 2px; }
+    .val { font-size: 15px; color: #6e6e73; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .cta { width: 100%; height: 52px; border: 0; border-radius: 12px; background: #1d1d1f; color: #fff; font: inherit; font-size: 17px; font-weight: 600; }
+    .m-before h1 { font-size: 52px; line-height: 1; margin: 6px 0 14px; } .lead { margin: 0 0 22px; font-size: 18px; line-height: 1.4; color: #6e6e73; } .m-after h1 { font-size: 40px; margin-bottom: 18px; } .m-after .row { padding: 20px 0; }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <div class="pane before m-before">
+      <div class="status"><span>9:41</span><span>LTE</span></div>
+      <div class="body">
+        <div class="nav"><b>Keyring</b><span>Today</span></div>
+        <h1>Good morning, Dave! <span class="wave">👋</span></h1>
+        <p class="lead">Here’s what’s happening with your properties today.</p>
+        <div class="row"><div><b>No hot water</b><small>Unit 2, Oak Lane</small></div><span class="val">9:00 AM</span></div>
+        <div class="row"><div><b>Broken window</b><small>Unit 11, Mill Street</small></div><span class="val">10:30 AM</span></div>
+        <div class="row"><div><b>Leaking tap</b><small>Unit 4, Mill Street</small></div><span class="val">1:00 PM</span></div>
+        <div class="row"><div><b>Front door sticks</b><small>Unit 7, Oak Lane</small></div><span class="val">2:30 PM</span></div>
+        <div class="row"><div><b>Loud bathroom fan</b><small>Unit 9, Harbor Road</small></div><span class="val">4:00 PM</span></div>
+      </div>
+      <div class="home"></div>
+    </div>
+    <div class="pane after m-after">
+      <div class="status"><span>9:41</span><span>LTE</span></div>
+      <div class="body">
+        <div class="nav"><b>Keyring</b><span>Today</span></div>
+        <h1>5 repairs today</h1>
+        <div class="row"><div><b>No hot water</b><small>Unit 2, Oak Lane</small></div><span class="val">9:00 AM</span></div>
+        <div class="row"><div><b>Broken window</b><small>Unit 11, Mill Street</small></div><span class="val">10:30 AM</span></div>
+        <div class="row"><div><b>Leaking tap</b><small>Unit 4, Mill Street</small></div><span class="val">1:00 PM</span></div>
+        <div class="row"><div><b>Front door sticks</b><small>Unit 7, Oak Lane</small></div><span class="val">2:30 PM</span></div>
+        <div class="row"><div><b>Loud bathroom fan</b><small>Unit 9, Harbor Road</small></div><span class="val">4:00 PM</span></div>
+      </div>
+      <div class="home"></div>
+    </div>
+  </div>
+  <script>document.body.dataset.state = new URLSearchParams(location.search).get("state") || "before";</script>
+</body>
+</html>

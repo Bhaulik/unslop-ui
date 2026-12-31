@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Mobile 14: No separator characters</title>
+  <link rel="stylesheet" href="mobile.css" />
+  <style>
+    .body { padding: 8px 20px 36px; }
+    .nav { display: flex; justify-content: space-between; font-size: 15px; color: #6e6e73; margin-bottom: 20px; }
+    .nav b { color: #1d1d1f; font-weight: 600; }
+    h1 { margin: 0 0 14px; font-size: 32px; line-height: 1.08; font-weight: 700; letter-spacing: -0.03em; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 17px 0; border-top: 1px solid #ececf0; }
+    .row b { display: block; font-size: 17px; font-weight: 600; }
+    .row small { display: block; font-size: 14px; color: #6e6e73; margin-top: 2px; }
+    .val { font-size: 15px; color: #6e6e73; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .cta { width: 100%; height: 52px; border: 0; border-radius: 12px; background: #1d1d1f; color: #fff; font: inherit; font-size: 17px; font-weight: 600; }
+    .home-b, .home-a { border-top: 1px solid #ececf0; padding: 17px 0; } .home-b > b, .home-a b { font-size: 18px; font-weight: 600; } .home-b p { margin: 4px 0 0; font-size: 15px; line-height: 1.45; color: #6e6e73; } .home-b p b { color: #1d1d1f; font-weight: 600; } .home-b i { font-style: normal; color: #1d1d1f; }
+    .home-a { padding: 20px 0; } .home-a div { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; } .home-a .facts { display: grid; grid-template-columns: 66px 72px 1fr auto; margin-top: 6px; font-size: 15px; color: #6e6e73; }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <div class="pane before m-before">
+      <div class="status"><span>9:41</span><span>LTE</span></div>
+      <div class="body">
+        <div class="nav"><b>Keystone</b><span>Homes</span></div>
+        <h1>Homes to rent</h1>
+        <div class="home-b"><b>14 Canal Street</b><p>2 beds <i>•</i> 64 m² <i>•</i> Floor 3 <i>|</i> <b>$1,450 per month</b> <i>•</i> Free from Feb 1</p></div>
+        <div class="home-b"><b>8 Mill Lane</b><p>3 beds <i>•</i> 92 m² <i>•</i> Ground <i>|</i> <b>$2,100 per month</b> <i>•</i> Free from Mar 15</p></div>
+        <div class="home-b"><b>31 Harbor Road</b><p>1 bed <i>•</i> 41 m² <i>•</i> Floor 12 <i>|</i> <b>$980 per month</b> <i>•</i> Free from Jan 20</p></div>
+        <div class="home-b"><b>5 Orchard Way</b><p>4 beds <i>•</i> 118 m² <i>•</i> Top floor <i>|</i> <b>$2,650 per month</b> <i>•</i> Free from Apr 1</p></div>
+      </div>
+      <div class="home"></div>
+    </div>
+    <div class="pane after m-after">
+      <div class="status"><span>9:41</span><span>LTE</span></div>
+      <div class="body">
+        <div class="nav"><b>Keystone</b><span>Homes</span></div>
+        <h1>Homes to rent</h1>
+        <div class="home-a"><div><b>14 Canal Street</b><b>$1,450</b></div><div class="facts"><span>2 beds</span><span>64 m²</span><span>Floor 3</span><span>Free Feb 1</span></div></div>
+        <div class="home-a"><div><b>8 Mill Lane</b><b>$2,100</b></div><div class="facts"><span>3 beds</span><span>92 m²</span><span>Ground</span><span>Free Mar 15</span></div></div>
+        <div class="home-a"><div><b>31 Harbor Road</b><b>$980</b></div><div class="facts"><span>1 bed</span><span>41 m²</span><span>Floor 12</span><span>Free Jan 20</span></div></div>
+        <div class="home-a"><div><b>5 Orchard Way</b><b>$2,650</b></div><div class="facts"><span>4 beds</span><span>118 m²</span><span>Top floor</span><span>Free Apr 1</span></div></div>
+      </div>
+      <div class="home"></div>
+    </div>
+  </div>
+  <script>document.body.dataset.state = new URLSearchParams(location.search).get("state") || "before";</script>
+</body>
+</html>

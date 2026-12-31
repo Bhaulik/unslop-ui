@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Halyard Roofing: One primary button</title>
+  <link rel="stylesheet" href="runtime.css" />
+  <link rel="stylesheet" href="kit.css" />
+  <style>
+    .k { --ac: #0b4f6c; }
+    .r b { font-weight: 500; } .tot b { font-weight: 700; font-size: 18px; }
+    .bs { display: flex; gap: 10px; margin-top: 26px; }
+    .before .bs .btn { flex: 1; } .after .send { margin-left: auto; padding: 0 34px; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <section class="pane before">
+      <div class="k">
+        <header><b>Halyard Roofing</b><nav><span class=on>Quotes</span><span>Jobs</span></nav></header>
+        <div class="hd"><div><h1>Quote for 14 Mill Lane</h1></div><button class="btn">Edit</button></div><div class="r"><div><b>Site survey</b></div><span class="v">$240</span></div>
+        <div class="r"><div><b>Scaffold, 6 weeks</b></div><span class="v">$3,850</span></div>
+        <div class="r"><div><b>Slate and battens</b></div><span class="v">$7,120</span></div>
+        <div class="r"><div><b>Labour</b></div><span class="v">$5,400</span></div>
+        <div class="r tot"><b>Total</b><b>$16,610</b></div><div class="bs"><button class="btn">Download</button><button class="btn">Duplicate</button><button class="btn send">Send quote</button></div>
+      </div>
+    </section>
+
+    <section class="pane after">
+      <div class="k">
+        <header><b>Halyard Roofing</b><nav><span class=on>Quotes</span><span>Jobs</span></nav></header>
+        <div class="hd"><div><h1>Quote for 14 Mill Lane</h1></div><button class="btn q">Edit</button></div><div class="r"><div><b>Site survey</b></div><span class="v">$240</span></div>
+        <div class="r"><div><b>Scaffold, 6 weeks</b></div><span class="v">$3,850</span></div>
+        <div class="r"><div><b>Slate and battens</b></div><span class="v">$7,120</span></div>
+        <div class="r"><div><b>Labour</b></div><span class="v">$5,400</span></div>
+        <div class="r tot"><b>Total</b><b>$16,610</b></div><div class="bs"><button class="btn q">Download</button><button class="btn q">Duplicate</button><button class="btn send">Send quote</button></div>
+      </div>
+    </section>
+
+    <div class="wipe"></div>
+    <div class="caption">Before</div>
+  </div>
+  <script src="runtime.js"></script>
+</body>
+</html>

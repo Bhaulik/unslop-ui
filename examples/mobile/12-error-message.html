@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Mobile 12: Say what went wrong</title>
+  <link rel="stylesheet" href="mobile.css" />
+  <style>
+    .body { padding: 8px 20px 36px; }
+    .nav { display: flex; justify-content: space-between; font-size: 15px; color: #6e6e73; margin-bottom: 20px; }
+    .nav b { color: #1d1d1f; font-weight: 600; }
+    h1 { margin: 0 0 14px; font-size: 32px; line-height: 1.08; font-weight: 700; letter-spacing: -0.03em; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 17px 0; border-top: 1px solid #ececf0; }
+    .row b { display: block; font-size: 17px; font-weight: 600; }
+    .row small { display: block; font-size: 14px; color: #6e6e73; margin-top: 2px; }
+    .val { font-size: 15px; color: #6e6e73; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .cta { width: 100%; height: 52px; border: 0; border-radius: 12px; background: #1d1d1f; color: #fff; font: inherit; font-size: 17px; font-weight: 600; }
+    .paycard { border: 2px solid #dcdce1; border-radius: 14px; padding: 16px 18px; }
+    .paycard b, .paycard small, .err b, .err span { display: block; } .paycard b { font-size: 17px; font-weight: 600; } .paycard small { font-size: 14px; color: #6e6e73; margin-top: 2px; }
+    .paycard.bad { border-color: #b42318; } .paycard.bad small { color: #b42318; }
+    .err { background: #fdeceb; color: #8f1d14; border-radius: 14px; padding: 16px 18px; margin: 12px 0 16px; font-size: 15px; } .err b { font-size: 17px; margin-bottom: 2px; }
+    .row { font-size: 16px; padding: 14px 0; } .err + .row { border-top: 0; } .total { margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <div class="pane before m-before">
+      <div class="status"><span>9:41</span><span>LTE</span></div>
+      <div class="body">
+        <div class="nav"><b>Tidal Records</b><span>Cart</span></div>
+        <h1>Payment</h1>
+        <div class="paycard"><b>Visa ending in 4417</b><small>Expired 11/26</small></div>
+        <div class="err"><b>Oops! Something went wrong</b><span>Please try again later.</span></div>
+        <div class="row"><span>Harbour Lights, LP</span><span class="val">$34.00</span></div>
+        <div class="row"><span>Delivery</span><span class="val">$4.00</span></div>
+        <div class="row total"><b>Total</b><b>$38.00</b></div>
+        <button class="cta">Try again</button>
+      </div>
+      <div class="home"></div>
+    </div>
+    <div class="pane after m-after">
+      <div class="status"><span>9:41</span><span>LTE</span></div>
+      <div class="body">
+        <div class="nav"><b>Tidal Records</b><span>Cart</span></div>
+        <h1>Payment</h1>
+        <div class="paycard bad"><b>Visa ending in 4417</b><small>Expired 11/26</small></div>
+        <div class="err"><b>Your card expired in November</b><span>Pay with another card.</span></div>
+        <div class="row"><span>Harbour Lights, LP</span><span class="val">$34.00</span></div>
+        <div class="row"><span>Delivery</span><span class="val">$4.00</span></div>
+        <div class="row total"><b>Total</b><b>$38.00</b></div>
+        <button class="cta">Change card</button>
+      </div>
+      <div class="home"></div>
+    </div>
+  </div>
+  <script>document.body.dataset.state = new URLSearchParams(location.search).get("state") || "before";</script>
+</body>
+</html>

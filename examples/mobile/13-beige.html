@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Mobile 13: Beige is the new AI slop</title>
+  <link rel="stylesheet" href="mobile.css" />
+  <style>
+    .body { padding: 8px 20px 36px; }
+    .nav { display: flex; justify-content: space-between; font-size: 15px; color: #6e6e73; margin-bottom: 20px; }
+    .nav b { color: #1d1d1f; font-weight: 600; }
+    h1 { margin: 0 0 14px; font-size: 32px; line-height: 1.08; font-weight: 700; letter-spacing: -0.03em; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 17px 0; border-top: 1px solid #ececf0; }
+    .row b { display: block; font-size: 17px; font-weight: 600; }
+    .row small { display: block; font-size: 14px; color: #6e6e73; margin-top: 2px; }
+    .val { font-size: 15px; color: #6e6e73; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .cta { width: 100%; height: 52px; border: 0; border-radius: 12px; background: #1d1d1f; color: #fff; font: inherit; font-size: 17px; font-weight: 600; }
+    p { margin: 0 0 24px; font-size: 18px; line-height: 1.4; } .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .alt { height: 52px; border: 0; font: inherit; font-size: 17px; font-weight: 600; }
+    .facts { display: grid; grid-template-columns: 1fr 1fr; margin-top: 40px; padding-top: 20px; } .facts b, .facts small { display: block; } .facts small { font-size: 15px; }
+    .m-before { background: #f5efe4; color: #3a3029; } .m-before .nav, .m-before p, .m-before small { color: #85776a; } .m-before .nav b { color: #3a3029; }
+    .m-before h1 { font-family: "EB Garamond", serif; font-weight: 400; font-size: 56px; line-height: 1.02; margin: 34px 0 18px; } .m-before .cta { background: #c0603c; border-radius: 99px; } .m-before .alt { background: #e6dac6; color: #3a3029; border-radius: 99px; } .m-before .facts { border-top: 1px solid #dccfb9; } .m-before .facts b { font-family: "EB Garamond", serif; font-weight: 400; font-size: 36px; }
+    .m-after { background: #ffd60a; color: #111; } .m-after .nav, .m-after .nav b { color: #111; }
+    .m-after h1 { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 92px; line-height: 0.84; letter-spacing: -0.02em; text-transform: uppercase; margin: 26px 0 18px; } .m-after .cta { background: #111; color: #ffd60a; border-radius: 4px; } .m-after .alt { background: #fff; color: #111; border-radius: 4px; } .m-after .facts { border-top: 4px solid #111; margin-top: 30px; padding-top: 14px; } .m-after .facts b { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 46px; line-height: 1; }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <div class="pane before m-before">
+      <div class="status"><span>9:41</span><span>LTE</span></div>
+      <div class="body">
+        <div class="nav"><b>Spoke Street</b><span>Repairs</span></div>
+        <h1>Bike fixed by tomorrow</h1>
+        <p>Drop it off before 6 PM. We ring you when it is ready.</p>
+        <div class="btns"><button class="cta">Book a repair</button><button class="alt">See prices</button></div>
+        <div class="facts"><div><b>$35</b><small>basic service</small></div><div><b>$12</b><small>puncture repair</small></div></div>
+      </div>
+      <div class="home"></div>
+    </div>
+    <div class="pane after m-after">
+      <div class="status"><span>9:41</span><span>LTE</span></div>
+      <div class="body">
+        <div class="nav"><b>Spoke Street</b><span>Repairs</span></div>
+        <h1>Bike fixed by tomorrow</h1>
+        <p>Drop it off before 6 PM. We ring you when it is ready.</p>
+        <div class="btns"><button class="cta">Book a repair</button><button class="alt">See prices</button></div>
+        <div class="facts"><div><b>$35</b><small>basic service</small></div><div><b>$12</b><small>puncture repair</small></div></div>
+      </div>
+      <div class="home"></div>
+    </div>
+  </div>
+  <script>document.body.dataset.state = new URLSearchParams(location.search).get("state") || "before";</script>
+</body>
+</html>

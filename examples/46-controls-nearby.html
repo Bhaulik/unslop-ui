@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Millrace: Put controls next to what they change</title>
+  <link rel="stylesheet" href="runtime.css" />
+  <link rel="stylesheet" href="kit.css" />
+  <style>
+    .k { --ac: #17181a; } .qa { border: 1px solid #dadce0; border-radius: 14px; padding: 18px; margin-bottom: 14px; } .qa b { display: block; margin-bottom: 12px; } .qa div { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .before .r { padding: 13px 0; } .after .r { padding: 21px 0; } .after .btn { height: 38px; min-width: 92px; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <section class="pane before">
+      <div class="k">
+        <header><b>Millrace</b><nav><span class=on>Account</span><span>Bookings</span></nav></header>
+        <h1>Account</h1><div class="qa"><b>Quick actions</b><div><button class="btn q">Change plan</button><button class="btn q">Replace card</button><button class="btn q">Edit address</button><button class="btn q">Add member</button></div></div><div class="r"><div><b>Plan</b><small>Two desks, $420 a month</small></div></div>
+        <div class="r"><div><b>Payment</b><small>Visa ending in 4417</small></div></div>
+        <div class="r"><div><b>Billing address</b><small>52 Weir Street, Portland</small></div></div>
+        <div class="r"><div><b>Members</b><small>Mina, Tomas and June</small></div></div>
+      </div>
+    </section>
+
+    <section class="pane after">
+      <div class="k">
+        <header><b>Millrace</b><nav><span class=on>Account</span><span>Bookings</span></nav></header>
+        <h1>Account</h1><div class="r"><div><b>Plan</b><small>Two desks, $420 a month</small></div><button class="btn q">Change</button></div>
+        <div class="r"><div><b>Payment</b><small>Visa ending in 4417</small></div><button class="btn q">Replace</button></div>
+        <div class="r"><div><b>Billing address</b><small>52 Weir Street, Portland</small></div><button class="btn q">Edit</button></div>
+        <div class="r"><div><b>Members</b><small>Mina, Tomas and June</small></div><button class="btn q">Add</button></div>
+      </div>
+    </section>
+
+    <div class="wipe"></div>
+    <div class="caption">Before</div>
+  </div>
+  <script src="runtime.js"></script>
+</body>
+</html>

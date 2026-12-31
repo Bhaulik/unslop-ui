@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Harborview Dental: Highlight rows on hover</title>
+  <link rel="stylesheet" href="runtime.css" />
+  <link rel="stylesheet" href="kit.css" />
+  <style>
+    .r { position: relative; margin: 0 -18px; padding: 17px 18px; }
+    .hi { background: #eef1f4; border-radius: 10px; border-color: transparent; }
+    .hi + .r { border-color: transparent; }
+    .cur { position: absolute; left: 560px; top: 38px; z-index: 2; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <section class="pane before">
+      <div class="k">
+        <header><b>Harborview Dental</b><nav><span class=on>Today</span><span>Patients</span></nav></header>
+        <h1>Today</h1><div class="r"><div><b>Tessa Marin</b><small>Check-up</small></div><span class="v">8:30 AM</span></div>
+        <div class="r"><div><b>Omar Haddad</b><small>Filling, upper left</small></div><span class="v">9:15 AM</span></div>
+        <div class="r"><div><b>June Alvarez</b><small>Cleaning</small></div><span class="v">10:00 AM</span><svg class="cur" viewBox="0 0 24 24" width="30" height="30"><path d="M5 3l14 11.500-6.200.6 3.600 6.700-2.700 1.400-3.500-6.800L5 20.500z" fill="#111" stroke="#fff" stroke-width="1.500"/></svg></div>
+        <div class="r"><div><b>Pavel Novak</b><small>Crown fitting</small></div><span class="v">10:45 AM</span></div>
+        <div class="r"><div><b>Ruth Adeyemi</b><small>Check-up</small></div><span class="v">11:30 AM</span></div>
+      </div>
+    </section>
+
+    <section class="pane after">
+      <div class="k">
+        <header><b>Harborview Dental</b><nav><span class=on>Today</span><span>Patients</span></nav></header>
+        <h1>Today</h1><div class="r"><div><b>Tessa Marin</b><small>Check-up</small></div><span class="v">8:30 AM</span></div>
+        <div class="r"><div><b>Omar Haddad</b><small>Filling, upper left</small></div><span class="v">9:15 AM</span></div>
+        <div class="r hi"><div><b>June Alvarez</b><small>Cleaning</small></div><span class="v">10:00 AM</span><svg class="cur" viewBox="0 0 24 24" width="30" height="30"><path d="M5 3l14 11.500-6.200.6 3.600 6.700-2.700 1.400-3.500-6.800L5 20.500z" fill="#111" stroke="#fff" stroke-width="1.500"/></svg></div>
+        <div class="r"><div><b>Pavel Novak</b><small>Crown fitting</small></div><span class="v">10:45 AM</span></div>
+        <div class="r"><div><b>Ruth Adeyemi</b><small>Check-up</small></div><span class="v">11:30 AM</span></div>
+      </div>
+    </section>
+
+    <div class="wipe"></div>
+    <div class="caption">Before</div>
+  </div>
+  <script src="runtime.js"></script>
+</body>
+</html>

@@ -63,7 +63,7 @@
   </header>
   <main id="app"></main>
   <footer>
-    Rules adapted from <a href="https://x.com/gkurttech/status/2136014514784989589">part 1</a> and <a href="https://x.com/gkurttech/status/2136422260567314558">part 2</a>.
+    Rules adapted from <a href="https://x.com/gkurttech/status/2136014514784989589">part 1</a>, <a href="https://x.com/gkurttech/status/2136422260567314558">2</a>, <a href="https://x.com/gkurttech/status/2137095387035128179">3</a>, <a href="https://x.com/gkurttech/status/2137453999968153607">4</a> and <a href="https://x.com/gkurttech/status/2137800281685471526">5</a> of @gkurttech’s series. <a href="../examples/photos/CREDITS.md">Photo credits</a>.
   </footer>
   <script>
     const desktopItems = [
@@ -86,20 +86,55 @@
       ["17-font-sizes.html", "Use fewer font sizes", "Linden Studio"],
       ["18-unusual-chars.html", "Avoid unusual characters", "Harborline Footwear"],
       ["19-invented-numbers.html", "Don't invent numbers", "Stockroom"],
-      ["20-reuse-components.html", "Reuse components", "BistroDesk"]
+      ["20-reuse-components.html", "Reuse components", "BistroDesk"],
+      ["21-real-photos.html", "Don't draw your photos", "Longstay"],
+      ["22-sparkles.html", "Never use the sparkles icon", "Minutes"],
+      ["23-one-format.html", "Write dates and numbers one way", "Copperline"],
+      ["24-color-meaning.html", "Use color only for meaning", "Toolshed"],
+      ["25-row-hover.html", "Highlight rows on hover", "Harborview Dental"],
+      ["26-one-primary.html", "One primary button", "Halyard Roofing"],
+      ["27-ai-words.html", "Delete AI words", "Shiftwell"],
+      ["28-fewer-borders.html", "Use fewer borders", "Tidewater"],
+      ["29-same-width.html", "Keep every page the same width", "Pinebank"],
+      ["30-align.html", "Align everything exactly", "Ledgerly"],
+      ["31-one-app.html", "Make it feel like one app", "Northside Gym"],
+      ["32-obvious-toast.html", "No toast for the obvious", "Greenway Allotments"],
+      ["33-say-what-went-wrong.html", "Say what went wrong", "Tidal Records"],
+      ["34-line-up-numbers.html", "Line up your numbers", "Tallybook"],
+      ["35-button-arrows.html", "No arrows on buttons", "Ridgeline Tours"],
+      ["36-customer-words.html", "Use words customers know", "Sprig"],
+      ["37-grid-background.html", "No grid backgrounds", "Tallow Tax"],
+      ["38-fade-in.html", "Stop fading everything in", "Loft Cinema"],
+      ["39-real-steps.html", "Number only real steps", "Boxwood Movers"],
+      ["40-nested-corners.html", "Match nested corners", "Longstay"],
+      ["41-visual-anchor.html", "One strong visual anchor", "Pier Aquarium"],
+      ["42-beige.html", "Beige is the new AI slop", "Spoke Street"],
+      ["43-filters-in-url.html", "Keep filters in the URL", "Fernpath"],
+      ["44-separators.html", "No separator characters", "Keystone Rentals"],
+      ["45-squeezed-text.html", "Don't squeeze text", "Attic"],
+      ["46-controls-nearby.html", "Put controls next to what they change", "Millrace"],
+      ["47-greeting.html", "Skip the greeting", "Keyring"],
+      ["48-group-related.html", "Group related things", "Kite Air"],
+      ["49-default-font.html", "Change the default font and icons", "Little Fins"],
+      ["50-logos.html", "Show logos, skip the names", "Relaybox"]
     ];
 
     const mobileItems = [
-      ["01-left-borders.html", "No colored left borders", "Northline Clinic"],
-      ["02-glows-gradients.html", "No glows or gradients", "Keystone Studio"],
-      ["03-emoji-icons.html", "Emoji are not icons", "Ledgerly"],
-      ["04-nested-modals.html", "Never nest modals", "Calendar event"],
-      ["05-badges.html", "Badges are for exceptions", "Freightline"],
-      ["06-live-dots.html", "No fake live dots", "Switchboard"],
-      ["07-eyebrows.html", "No eyebrow labels", "Kiln & Wheel"],
-      ["08-study-apps.html", "Study real apps", "Fieldwork checkout"],
-      ["09-invented-numbers.html", "Don't invent numbers", "Stockroom"],
-      ["10-reuse-components.html", "Reuse components", "BistroDesk"]
+      [1, "01-left-borders.html", "No colored left borders", "Northline Clinic"],
+      [11, "02-glows-gradients.html", "No glows or gradients", "Keystone Studio"],
+      [12, "03-emoji-icons.html", "Emoji are not icons", "Ledgerly"],
+      [3, "04-nested-modals.html", "Never nest modals", "Calendar event"],
+      [6, "05-badges.html", "Badges are for exceptions", "Freightline"],
+      [13, "06-live-dots.html", "No fake live dots", "Switchboard"],
+      [14, "07-eyebrows.html", "No eyebrow labels", "Kiln & Wheel"],
+      [9, "08-study-apps.html", "Study real apps", "Fieldwork checkout"],
+      [19, "09-invented-numbers.html", "Don't invent numbers", "Stockroom"],
+      [20, "10-reuse-components.html", "Reuse components", "BistroDesk"],
+      [32, "11-toasts.html", "No toast for the obvious", "Greenway Allotments"],
+      [33, "12-error-message.html", "Say what went wrong", "Tidal Records"],
+      [42, "13-beige.html", "Beige is the new AI slop", "Spoke Street"],
+      [44, "14-separators.html", "No separator characters", "Keystone Rentals"],
+      [47, "15-greeting.html", "Skip the greeting", "Keyring"]
     ];
 
     const app = document.getElementById("app");
@@ -108,19 +143,18 @@
       if (view === "desktop") {
         for (const [file, rule, product] of desktopItems) {
           const n = Number(file.slice(0, 2));
-          if (n === 1) app.insertAdjacentHTML("beforeend", "<h2>Part 1</h2>");
-          if (n === 11) app.insertAdjacentHTML("beforeend", "<h2>Part 2</h2>");
+          if (n % 10 === 1) app.insertAdjacentHTML("beforeend", `<h2>Part ${(n - 1) / 10 + 1}</h2>`);
           app.insertAdjacentHTML("beforeend", `
             <section class="entry">
               <p class="rule">${n}. ${rule}<span>${product}</span></p>
               <div class="pair">
                 <div class="card">
                   <div class="card-hd"><span>Before</span><a href="../examples/${file}?state=before" target="_blank">Open</a></div>
-                  <div class="frame-box"><iframe src="../examples/${file}?state=before&chrome=0" title="${rule} before"></iframe></div>
+                  <div class="frame-box"><iframe loading="lazy" src="../examples/${file}?state=before&chrome=0" title="${rule} before"></iframe></div>
                 </div>
                 <div class="card">
                   <div class="card-hd"><span>After</span><a href="../examples/${file}?state=after" target="_blank">Open</a></div>
-                  <div class="frame-box"><iframe src="../examples/${file}?state=after&chrome=0" title="${rule} after"></iframe></div>
+                  <div class="frame-box"><iframe loading="lazy" src="../examples/${file}?state=after&chrome=0" title="${rule} after"></iframe></div>
                 </div>
               </div>
             </section>
@@ -128,19 +162,18 @@
         }
       } else {
         app.insertAdjacentHTML("beforeend", "<h2>Phone screens</h2>");
-        for (const [file, rule, product] of mobileItems) {
-          const n = Number(file.slice(0, 2));
+        for (const [n, file, rule, product] of mobileItems) {
           app.insertAdjacentHTML("beforeend", `
             <section class="entry">
               <p class="rule">${n}. ${rule}<span>${product}</span></p>
               <div class="pair mobile">
                 <div class="card">
                   <div class="card-hd"><span>Before</span><a href="../examples/mobile/${file}?state=before" target="_blank">Open</a></div>
-                  <div class="phone-box"><iframe src="../examples/mobile/${file}?state=before" title="${rule} mobile before"></iframe></div>
+                  <div class="phone-box"><iframe loading="lazy" src="../examples/mobile/${file}?state=before" title="${rule} mobile before"></iframe></div>
                 </div>
                 <div class="card">
                   <div class="card-hd"><span>After</span><a href="../examples/mobile/${file}?state=after" target="_blank">Open</a></div>
-                  <div class="phone-box"><iframe src="../examples/mobile/${file}?state=after" title="${rule} mobile after"></iframe></div>
+                  <div class="phone-box"><iframe loading="lazy" src="../examples/mobile/${file}?state=after" title="${rule} mobile after"></iframe></div>
                 </div>
               </div>
             </section>

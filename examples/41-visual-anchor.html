@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Pier Aquarium: One strong visual anchor</title>
+  <link rel="stylesheet" href="runtime.css" />
+  <link rel="stylesheet" href="kit.css" />
+  <style>
+    .fc { display: flex; gap: 54px; } .fc small { display: block; font-size: 14px; color: #64666b; } .fc b { font-weight: 600; }
+    .before h2 { font-size: 17px; margin: 22px 0 4px; } .before p { color: #55575c; max-width: 760px; }
+    .after .k { padding: 0; } .hero { position: relative; height: 452px; background: url("photos/jellyfish.jpg") center 45% / cover; color: #fff; padding: 0 64px; } .hero::before { content: ""; position: absolute; inset: 0 0 auto; height: 130px; background: linear-gradient(#0009, transparent); } .hero header { position: relative; } .hero nav, .hero nav .on { color: #fff; }
+    .ft { flex: 1; padding: 0 64px; display: flex; align-items: center; justify-content: space-between; } .ft h1 { margin: 0 0 14px; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <section class="pane before">
+      <div class="k">
+        <header><b>Pier Aquarium</b><nav><span class=on>Events</span><span>Visit</span></nav></header>
+        <div class="hd"><h1>Jellyfish after dark</h1><button class="btn">Book a place</button></div><div class="fc"><div><small>When</small><b>Friday, 8 PM</b></div><div><small>Ends</small><b>Midnight</b></div><div><small>Age</small><b>18 and over</b></div><div><small>Ticket</small><b>$24</b></div></div><h2>What you will see</h2><p>Six tanks of jellyfish, lit from below. The largest are the sea nettles, which are orange and trail long arms behind them.</p><h2>What to bring</h2><p>A coat. The tank hall is kept cool and there is nowhere to sit for long.</p><h2>Getting here</h2><p>Tram 4 stops at the pier. The car park closes at 7 PM.</p><h2>Food and drink</h2><p>The cafe is open until 11 PM.</p>
+      </div>
+    </section>
+
+    <section class="pane after">
+      <div class="k">
+        <div class="hero"><header><b>Pier Aquarium</b><nav><span class=on>Events</span><span>Visit</span></nav></header>
+        </div><div class="ft"><div><h1>Jellyfish after dark</h1><div class="fc"><div><small>When</small><b>Friday, 8 PM</b></div><div><small>Ends</small><b>Midnight</b></div><div><small>Age</small><b>18 and over</b></div><div><small>Ticket</small><b>$24</b></div></div></div><button class="btn">Book a place</button></div>
+      </div>
+    </section>
+
+    <div class="wipe"></div>
+    <div class="caption">Before</div>
+  </div>
+  <script src="runtime.js"></script>
+</body>
+</html>

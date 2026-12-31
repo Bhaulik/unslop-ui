@@ -1,0 +1,23 @@
+/* Shared base for examples 21 to 50. Each file sets its own type and color on top. */
+@font-face { font-family: "Nunito"; src: url("fonts/Nunito.woff2") format("woff2"); font-weight: 400 800; font-display: block; }
+@font-face { font-family: "Barlow Condensed"; src: url("fonts/BarlowCondensed-700.woff2") format("woff2"); font-weight: 700; font-display: block; }
+
+.k { height: 100%; padding: 0 64px; display: flex; flex-direction: column; background: var(--bg, #fff); color: var(--ink, #17181a); font-family: var(--f, Geist, sans-serif); font-size: 16px; line-height: 1.4; }
+.k header { flex: none; height: 72px; display: flex; justify-content: space-between; align-items: center; font-size: 15px; }
+.k header b { font-weight: 650; }
+.k nav { display: flex; gap: 24px; color: var(--mut, #64666b); }
+.k nav .on { color: inherit; color: var(--ink, #17181a); }
+.k h1 { margin: 12px 0 20px; font-size: 32px; line-height: 1.1; font-weight: 650; letter-spacing: -0.025em; }
+.k h2 { margin: 28px 0 8px; font-size: 19px; font-weight: 650; letter-spacing: -0.01em; }
+.k p { margin: 0; }
+.hd { display: flex; justify-content: space-between; align-items: center; }
+.r { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 15px 0; border-top: 1px solid var(--line, #e7e8ea); }
+.r b { display: block; font-weight: 600; }
+.r small { display: block; font-size: 14px; color: var(--mut, #64666b); }
+.v { color: var(--mut, #64666b); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 42px; padding: 0 18px; border: 0; border-radius: 9px; background: var(--ac, #17181a); color: var(--on, #fff); font: inherit; font-size: 15px; font-weight: 600; white-space: nowrap; }
+.btn.q { background: var(--q, #eeeff1); color: var(--ink, #17181a); }
+.sw { flex: none; width: 46px; height: 28px; border-radius: 99px; background: var(--ac, #17181a); position: relative; }
+.sw::after { content: ""; position: absolute; right: 3px; top: 3px; width: 22px; height: 22px; border-radius: 99px; background: #fff; }
+.sw.off { background: #c9cbd0; }
+.sw.off::after { right: auto; left: 3px; }

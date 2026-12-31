@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Toolshed: Use color only for meaning</title>
+  <link rel="stylesheet" href="runtime.css" />
+  <link rel="stylesheet" href="kit.css" />
+  <style>
+    .l { display: flex; align-items: center; gap: 16px; }
+    .ic { width: 42px; height: 42px; border-radius: 10px; display: grid; place-items: center; background: #eeeff1; }
+    .before { --ac: #7c3aed; }
+    .before .ic { background: var(--c); color: #fff; }
+    .before .tag { background: color-mix(in srgb, var(--c) 16%, #fff); color: var(--c); padding: 5px 13px; border-radius: 99px; font-size: 14px; font-weight: 600; }
+    .late { color: #b42318; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <section class="pane before">
+      <div class="k">
+        <header><b>Toolshed</b><nav><span class=on>Loans</span><span>Members</span></nav></header>
+        <div class="hd"><h1>On loan</h1><button class="btn">Lend a tool</button></div><div class="r" style="--c: #7c3aed"><div class="l"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M14.500 6.500a4 4 0 015-3.800l-2.700 2.700 1.800 1.800 2.700-2.700a4 4 0 01-5.300 4.800L7.500 17.800a2 2 0 01-2.800-2.800l8.500-8.500z"/></svg></span><div><b>Hammer drill</b><small>Maya Okafor</small></div></div><span class="tag">Back Jan 12</span></div>
+        <div class="r" style="--c: #0d9488"><div class="l"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M14.500 6.500a4 4 0 015-3.800l-2.700 2.700 1.800 1.800 2.700-2.700a4 4 0 01-5.300 4.800L7.500 17.800a2 2 0 01-2.800-2.800l8.500-8.500z"/></svg></span><div><b>Tile cutter</b><small>Leo Brandt</small></div></div><span class="tag">Overdue, was Jan 3</span></div>
+        <div class="r" style="--c: #ea580c"><div class="l"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M14.500 6.500a4 4 0 015-3.800l-2.700 2.700 1.800 1.800 2.700-2.700a4 4 0 01-5.300 4.800L7.500 17.800a2 2 0 01-2.800-2.800l8.500-8.500z"/></svg></span><div><b>Pressure washer</b><small>Iris Chen</small></div></div><span class="tag">Back Jan 14</span></div>
+        <div class="r" style="--c: #2563eb"><div class="l"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M14.500 6.500a4 4 0 015-3.800l-2.700 2.700 1.800 1.800 2.700-2.700a4 4 0 01-5.300 4.800L7.500 17.800a2 2 0 01-2.800-2.800l8.500-8.500z"/></svg></span><div><b>Sash clamps</b><small>Sam Whitaker</small></div></div><span class="tag">Back Jan 15</span></div>
+        <div class="r" style="--c: #db2777"><div class="l"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M14.500 6.500a4 4 0 015-3.800l-2.700 2.700 1.800 1.800 2.700-2.700a4 4 0 01-5.300 4.800L7.500 17.800a2 2 0 01-2.800-2.800l8.500-8.500z"/></svg></span><div><b>Orbital sander</b><small>Nadia Kim</small></div></div><span class="tag">Back Jan 20</span></div>
+      </div>
+    </section>
+
+    <section class="pane after">
+      <div class="k">
+        <header><b>Toolshed</b><nav><span class=on>Loans</span><span>Members</span></nav></header>
+        <div class="hd"><h1>On loan</h1><button class="btn">Lend a tool</button></div><div class="r"><div class="l"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M14.500 6.500a4 4 0 015-3.800l-2.700 2.700 1.800 1.800 2.700-2.700a4 4 0 01-5.300 4.800L7.500 17.800a2 2 0 01-2.800-2.800l8.500-8.500z"/></svg></span><div><b>Hammer drill</b><small>Maya Okafor</small></div></div><span class="v">Back Jan 12</span></div>
+        <div class="r"><div class="l"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M14.500 6.500a4 4 0 015-3.800l-2.700 2.700 1.800 1.800 2.700-2.700a4 4 0 01-5.300 4.800L7.500 17.800a2 2 0 01-2.800-2.800l8.500-8.500z"/></svg></span><div><b>Tile cutter</b><small>Leo Brandt</small></div></div><span class="v late">Overdue, was Jan 3</span></div>
+        <div class="r"><div class="l"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M14.500 6.500a4 4 0 015-3.800l-2.700 2.700 1.800 1.800 2.700-2.700a4 4 0 01-5.300 4.800L7.500 17.800a2 2 0 01-2.800-2.800l8.500-8.500z"/></svg></span><div><b>Pressure washer</b><small>Iris Chen</small></div></div><span class="v">Back Jan 14</span></div>
+        <div class="r"><div class="l"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M14.500 6.500a4 4 0 015-3.800l-2.700 2.700 1.800 1.800 2.700-2.700a4 4 0 01-5.300 4.800L7.500 17.800a2 2 0 01-2.800-2.800l8.500-8.500z"/></svg></span><div><b>Sash clamps</b><small>Sam Whitaker</small></div></div><span class="v">Back Jan 15</span></div>
+        <div class="r"><div class="l"><span class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M14.500 6.500a4 4 0 015-3.800l-2.700 2.700 1.800 1.800 2.700-2.700a4 4 0 01-5.300 4.800L7.500 17.800a2 2 0 01-2.800-2.800l8.500-8.500z"/></svg></span><div><b>Orbital sander</b><small>Nadia Kim</small></div></div><span class="v">Back Jan 20</span></div>
+      </div>
+    </section>
+
+    <div class="wipe"></div>
+    <div class="caption">Before</div>
+  </div>
+  <script src="runtime.js"></script>
+</body>
+</html>

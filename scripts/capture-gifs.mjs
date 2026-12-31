@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { spawn } from "node:child_process";
-import { mkdir, rm } from "node:fs/promises";
+import { mkdir, readdir, rm } from "node:fs/promises";
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, join } from "node:path";
@@ -11,34 +11,22 @@ const root = join(fileURLToPath(new URL(".", import.meta.url)), "..");
 const media = join(root, "media");
 const tmp = join(root, "tmp", "frames");
 
-const examples = [
-  "01-left-borders",
-  "02-extra-text",
-  "03-nested-modals",
-  "04-plain-copy",
-  "05-critique-delete",
-  "06-badges",
-  "07-layout-shift",
-  "08-full-row",
-  "09-study-apps",
-  "10-one-skeleton",
-  "11-glows-gradients",
-  "12-emoji-icons",
-  "13-live-dots",
-  "14-eyebrows",
-  "15-scrollbar",
-  "16-button-labels",
-  "17-font-sizes",
-  "18-unusual-chars",
-  "19-invented-numbers",
-  "20-reuse-components",
-];
+// node scripts/capture-gifs.mjs          every example
+// node scripts/capture-gifs.mjs 21 22    only these
+const only = process.argv.slice(2);
+const examples = (await readdir(join(root, "examples")))
+  .filter((f) => /^\d\d-.*\.html$/.test(f))
+  .map((f) => f.replace(".html", ""))
+  .filter((f) => !only.length || only.includes(f.slice(0, 2)))
+  .sort();
 
 const mime = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
   ".woff2": "font/woff2",
+  ".svg": "image/svg+xml",
+  ".jpg": "image/jpeg",
 };
 
 function serve() {
@@ -72,7 +60,7 @@ await mkdir(media, { recursive: true });
 await rm(tmp, { recursive: true, force: true });
 await mkdir(tmp, { recursive: true });
 
-const browser = await chromium.launch();
+const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL });
 const page = await browser.newPage({ viewport: { width: 960, height: 640 }, deviceScaleFactor: 1 });
 
 for (const name of examples) {

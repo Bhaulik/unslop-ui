@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Longstay: Don't draw your photos</title>
+  <link rel="stylesheet" href="runtime.css" />
+  <link rel="stylesheet" href="kit.css" />
+  <style>
+    .g { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .g b, .g small, .g span { display: block; }
+    .g small { font-size: 15px; color: #64666b; margin: 2px 0 10px; }
+    .im { display: block; width: 100%; height: 300px; border-radius: 12px; margin-bottom: 16px; object-fit: cover; }
+    .d0 { background: radial-gradient(circle at 70% 34%, #fde047 0 34px, transparent 35px), linear-gradient(#7c3aed, #ec4899); }
+    .d1 { background: radial-gradient(circle at 34% 36%, #fff 0 26px, transparent 27px), linear-gradient(165deg, transparent 62%, #312e81 63%), linear-gradient(#1e1b4b, #6366f1); }
+    .d2 { background: radial-gradient(circle at 50% 62%, #fdba74 0 46px, transparent 47px), linear-gradient(transparent 66%, #0e7490 67%), linear-gradient(#f43f5e, #fb923c); }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <section class="pane before">
+      <div class="k">
+        <header><b>Longstay</b><nav><span class=on>Places</span><span>Trips</span></nav></header>
+        <h1>Three places to stay</h1><div class="g"><div><span class="im d0"></span><b>Harbour loft</b><small>Third floor, sleeps 2</small><span>$160 a night</span></div><div><span class="im d1"></span><b>Pine cabin</b><small>In the forest, sleeps 4</small><span>$120 a night</span></div><div><span class="im d2"></span><b>Boathouse</b><small>On the water, sleeps 3</small><span>$210 a night</span></div></div>
+      </div>
+    </section>
+
+    <section class="pane after">
+      <div class="k">
+        <header><b>Longstay</b><nav><span class=on>Places</span><span>Trips</span></nav></header>
+        <h1>Three places to stay</h1><div class="g"><div><img class="im" src="photos/loft.jpg" alt="Harbour loft" /><b>Harbour loft</b><small>Third floor, sleeps 2</small><span>$160 a night</span></div><div><img class="im" src="photos/cabin.jpg" alt="Pine cabin" /><b>Pine cabin</b><small>In the forest, sleeps 4</small><span>$120 a night</span></div><div><img class="im" src="photos/boathouse.jpg" alt="Boathouse" /><b>Boathouse</b><small>On the water, sleeps 3</small><span>$210 a night</span></div></div>
+      </div>
+    </section>
+
+    <div class="wipe"></div>
+    <div class="caption">Before</div>
+  </div>
+  <script src="runtime.js"></script>
+</body>
+</html>

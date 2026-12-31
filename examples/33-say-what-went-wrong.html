@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Tidal Records: Say what went wrong</title>
+  <link rel="stylesheet" href="runtime.css" />
+  <link rel="stylesheet" href="kit.css" />
+  <style>
+    .k > *:not(header) { max-width: 640px; }
+    .cd { border: 1px solid #cfd1d6; border-radius: 12px; padding: 18px 20px; } .cd b, .cd small { display: block; } .cd small { color: #64666b; font-size: 15px; }
+    .bad { border: 2px solid #b42318; padding: 17px 19px; } .bad small { color: #b42318; }
+    .er { background: #fdeceb; color: #8f1d14; border-radius: 12px; padding: 18px 20px; margin: 16px 0 14px; } .er b { display: block; font-size: 18px; }
+    .r { border: 0; font-size: 18px; } .btn { height: 52px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <section class="pane before">
+      <div class="k">
+        <header><b>Tidal Records</b><nav><span class=on>Cart</span><span>Shop</span></nav></header>
+        <h1>Payment</h1><div class="cd"><b>Visa ending in 4417</b><small>Expired 11/26</small></div><div class="er"><b>Oops! Something went wrong</b><span>Please try again later.</span></div><div class="r"><b>Total</b><b>$38.00</b></div><button class="btn">Try again</button>
+      </div>
+    </section>
+
+    <section class="pane after">
+      <div class="k">
+        <header><b>Tidal Records</b><nav><span class=on>Cart</span><span>Shop</span></nav></header>
+        <h1>Payment</h1><div class="cd bad"><b>Visa ending in 4417</b><small>Expired 11/26</small></div><div class="er"><b>Your card expired in November</b><span>Pay with another card and your order goes through.</span></div><div class="r"><b>Total</b><b>$38.00</b></div><button class="btn">Change card</button>
+      </div>
+    </section>
+
+    <div class="wipe"></div>
+    <div class="caption">Before</div>
+  </div>
+  <script src="runtime.js"></script>
+</body>
+</html>

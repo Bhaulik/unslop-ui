@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Tallybook: Line up your numbers</title>
+  <link rel="stylesheet" href="runtime.css" />
+  <link rel="stylesheet" href="kit.css" />
+  <style>
+    table { width: 100%; border-collapse: collapse; font-size: 16.5px; }
+    th { text-align: left; font-size: 14px; font-weight: 500; color: #64666b; padding: 0 0 10px; }
+    td { padding: 17px 0; border-top: 1px solid #e7e8ea; }
+    td:first-child { font-weight: 600; }
+    td { padding: 14px 0; font-size: 18px; } tr:last-child td { border-top: 2px solid #17181a; font-weight: 700; }
+    .before td:last-child, .before th:last-child { width: 210px; font-feature-settings: "pnum"; font-variant-numeric: proportional-nums; }
+    .after td:last-child, .after th:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <section class="pane before">
+      <div class="k">
+        <header><b>Tallybook</b><nav><span class=on>Invoices</span><span>Clients</span></nav></header>
+        <h1>January</h1><table class=""><tr><th>Client</th><th>Amount</th></tr>
+        <tr><td>Northwind Paper</td><td>$1,118.10</td></tr>
+        <tr><td>Alder Studio</td><td>$96.50</td></tr>
+        <tr><td>Quill and Co</td><td>$11,731.00</td></tr>
+        <tr><td>Fable Toys</td><td>$408.75</td></tr>
+        <tr><td>Juniper Dental</td><td>$2,111.15</td></tr>
+        <tr><td>Total</td><td>$15,465.50</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section class="pane after">
+      <div class="k">
+        <header><b>Tallybook</b><nav><span class=on>Invoices</span><span>Clients</span></nav></header>
+        <h1>January</h1><table class=""><tr><th>Client</th><th>Amount</th></tr>
+        <tr><td>Northwind Paper</td><td>$1,118.10</td></tr>
+        <tr><td>Alder Studio</td><td>$96.50</td></tr>
+        <tr><td>Quill and Co</td><td>$11,731.00</td></tr>
+        <tr><td>Fable Toys</td><td>$408.75</td></tr>
+        <tr><td>Juniper Dental</td><td>$2,111.15</td></tr>
+        <tr><td>Total</td><td>$15,465.50</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <div class="wipe"></div>
+    <div class="caption">Before</div>
+  </div>
+  <script src="runtime.js"></script>
+</body>
+</html>

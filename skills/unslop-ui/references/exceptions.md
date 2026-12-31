@@ -1,6 +1,6 @@
 # Exceptions and judgment
 
-Gokhan's note after the original video: none of these rules should be followed blindly. They exist for when an AI creates UI on autopilot and nobody checks whether it looks intentional.
+Gokhan's note after the first video: none of these rules should be followed blindly. They exist for when an AI creates UI on autopilot and nobody checks whether it looks intentional.
 
 ## Keep a "violation" when it carries meaning
 
@@ -12,6 +12,12 @@ Gokhan's note after the original video: none of these rules should be followed b
 | Nested overlay | Menus, comboboxes, date pickers, tooltips inside a modal |
 | Full-row click | The row leads nowhere; or the product needs text selection as the primary action |
 | Skeleton | A refetch can keep current content; do not replace live data with bones |
+| Toast | The result is out of sight, can be undone, or failed |
+| Arrow or chevron | A row that opens a page, a pager, a link that leaves the site |
+| Grid background | A canvas, floor plan or chart where the grid is used |
+| Motion on entry | It explains a change the person just caused |
+| Beige, serif or default font | The brand chose it and uses it elsewhere |
+| Numbered list | The order is real, or people refer to items by number |
 | Cute or branded copy | Marketing pages with a chosen voice. Product UI still prefers literal names |
 
 ## Do not "fix" these by moving the slop
@@ -19,6 +25,10 @@ Gokhan's note after the original video: none of these rules should be followed b
 - Removing a left border and adding a colored top border, status dot, or tinted icon.
 - Removing badges and replacing them with a rainbow of text colors.
 - Deleting helper text and stuffing the same sentence into a placeholder.
+- Replacing purple with beige, or beige with whatever default comes next.
+- Swapping `·` for `|`, or for an em dash.
+- Removing a toast and saying nothing when the save fails.
+- Dropping logo names without leaving an accessible name.
 - Un-nesting a modal by opening a second full-screen overlay that behaves the same way.
 
 ## Product decisions vs decoration

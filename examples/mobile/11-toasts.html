@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Mobile 11: No toast for the obvious</title>
+  <link rel="stylesheet" href="mobile.css" />
+  <style>
+    .body { padding: 8px 20px 36px; }
+    .nav { display: flex; justify-content: space-between; font-size: 15px; color: #6e6e73; margin-bottom: 20px; }
+    .nav b { color: #1d1d1f; font-weight: 600; }
+    h1 { margin: 0 0 14px; font-size: 32px; line-height: 1.08; font-weight: 700; letter-spacing: -0.03em; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 17px 0; border-top: 1px solid #ececf0; }
+    .row b { display: block; font-size: 17px; font-weight: 600; }
+    .row small { display: block; font-size: 14px; color: #6e6e73; margin-top: 2px; }
+    .val { font-size: 15px; color: #6e6e73; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .cta { width: 100%; height: 52px; border: 0; border-radius: 12px; background: #1d1d1f; color: #fff; font: inherit; font-size: 17px; font-weight: 600; }
+    .sw { flex: none; width: 51px; height: 31px; border-radius: 99px; background: #1f6b3a; position: relative; }
+    .sw i { position: absolute; right: 2px; top: 2px; width: 27px; height: 27px; border-radius: 99px; background: #fff; }
+    .sw.off { background: #d6d7dc; } .sw.off i { right: auto; left: 2px; }
+    .toasts { position: absolute; left: 14px; right: 14px; top: 378px; display: grid; gap: 9px; }
+    .toast { display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: #ecfdf3; border: 1px solid #a7e3bd; border-radius: 14px; box-shadow: 0 10px 24px rgba(16, 60, 30, 0.18); font-size: 14px; color: #14532d; }
+    .toast b { display: block; font-size: 15px; }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <div class="pane before m-before">
+      <div class="status"><span>9:41</span><span>LTE</span></div>
+      <div class="body">
+        <div class="nav"><b>Greenway</b><span>Settings</span></div>
+        <h1>Emails</h1>
+        <div class="row"><div><b>Frost warnings</b><small>The evening before</small></div><span class="sw"><i></i></span></div>
+        <div class="row"><div><b>Water turned off</b><small>As soon as we know</small></div><span class="sw"><i></i></span></div>
+        <div class="row"><div><b>Seed swap dates</b><small>Once a month</small></div><span class="sw"><i></i></span></div>
+        <div class="row"><div><b>Waiting list news</b><small>When a plot opens</small></div><span class="sw off"><i></i></span></div>
+        <div class="row"><div><b>Committee notes</b><small>After each meeting</small></div><span class="sw off"><i></i></span></div>
+        <div class="toasts">
+        <div class="toast"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="11" fill="#16a34a"/><path d="M7 12.5l3.500 3.500L17 9" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Success!</b>Setting updated successfully.</div></div>
+        <div class="toast"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="11" fill="#16a34a"/><path d="M7 12.5l3.500 3.500L17 9" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Success!</b>Setting updated successfully.</div></div>
+        <div class="toast"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="11" fill="#16a34a"/><path d="M7 12.5l3.500 3.500L17 9" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Success!</b>Setting updated successfully.</div></div>
+        </div>
+      </div>
+      <div class="home"></div>
+    </div>
+    <div class="pane after m-after">
+      <div class="status"><span>9:41</span><span>LTE</span></div>
+      <div class="body">
+        <div class="nav"><b>Greenway</b><span>Settings</span></div>
+        <h1>Emails</h1>
+        <div class="row"><div><b>Frost warnings</b><small>The evening before</small></div><span class="sw"><i></i></span></div>
+        <div class="row"><div><b>Water turned off</b><small>As soon as we know</small></div><span class="sw"><i></i></span></div>
+        <div class="row"><div><b>Seed swap dates</b><small>Once a month</small></div><span class="sw"><i></i></span></div>
+        <div class="row"><div><b>Waiting list news</b><small>When a plot opens</small></div><span class="sw off"><i></i></span></div>
+        <div class="row"><div><b>Committee notes</b><small>After each meeting</small></div><span class="sw off"><i></i></span></div>
+      </div>
+      <div class="home"></div>
+    </div>
+  </div>
+  <script>document.body.dataset.state = new URLSearchParams(location.search).get("state") || "before";</script>
+</body>
+</html>
